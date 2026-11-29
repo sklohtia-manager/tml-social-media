@@ -8,12 +8,14 @@
   "imageUrlX": "https://raw.githubusercontent.com/sklohtia-manager/tml-social-media/main/images/cards/card-tech-tech-work-v2-x.jpg",
   "facts": "Concept text, no statistics or product claims.",
   "captions": {
-    "facebook": "TECH UPDATE | EDUCATION\n\nAutomation changes tasks before it changes jobs\n\nMost jobs are bundles of tasks. Technology tends to change some tasks first.\n\nTasks that follow clear, repeatable rules are easier to automate than tasks that need judgement and trust.\n\nSeeing which of your tasks are routine and which are not is a practical first step in planning your skills.\n\nSkills that combine judgement, communication and technology tend to be worth building.\n\n#TechUpdate #TwoMarketLedger #Automation #FutureOfWork",
-    "instagram": "TECH UPDATE | EDUCATION\nAutomation changes tasks before it changes jobs\n\n1. Most jobs are bundles of tasks. Technology tends to change some tasks first.\n2. Tasks that follow clear, repeatable rules are easier to automate than tasks that need judgement and trust.\n3. Seeing which of your tasks are routine and which are not is a practical first step in planning your skills.\n\nSkills that combine judgement, communication and technology tend to be worth building.\n\n#TechUpdate #TwoMarketLedger #Automation #FutureOfWork #DigitalSkills #Australia",
-    "x": "TECH UPDATE | Education: Automation usually changes tasks before it changes whole jobs. Knowing which of your tasks are routine helps you plan which skills to build. #TechUpdate"
+    "facebook": "TECH UPDATE | EDUCATION\n\nAutomation changes tasks before it changes jobs\n\nMost jobs are bundles of tasks. Technology tends to change some tasks first.\n\nTasks that follow clear, repeatable rules are easier to automate than tasks that need judgement and trust.\n\nSeeing which of your tasks are routine and which are not is a practical first step in planning your skills.\n\nSkills that combine judgement, communication and technology tend to be worth building.\n\nFollow Two Market Ledger on YouTube: https://www.youtube.com/@TwoMarketLedger\n\n#TechUpdate #TwoMarketLedger #Automation #FutureOfWork",
+    "instagram": "TECH UPDATE | EDUCATION\nAutomation changes tasks before it changes jobs\n\n1. Most jobs are bundles of tasks. Technology tends to change some tasks first.\n2. Tasks that follow clear, repeatable rules are easier to automate than tasks that need judgement and trust.\n3. Seeing which of your tasks are routine and which are not is a practical first step in planning your skills.\n\nSkills that combine judgement, communication and technology tend to be worth building.\n\nFollow Two Market Ledger on YouTube: https://www.youtube.com/@TwoMarketLedger\n\n#TechUpdate #TwoMarketLedger #Automation #FutureOfWork #DigitalSkills #Australia",
+    "x": "TECH UPDATE | Education: Automation usually changes tasks before it changes whole jobs. Knowing which of your tasks are routine helps you plan which skills to build. https://www.youtube.com/@TwoMarketLedger #TechUpdate"
   },
   "approval": {
-    "owner": false,
-    "note": "Pending owner approval of the Tech Update series (29 Nov 2026 directive: draft/test first). Set owner true on activation."
+    "owner": true,
+    "approvedBy": "owner (29 Nov 2026: four evergreen reserve topics approved, subject to normal factual and editorial checks)",
+    "approvedAt": "2026-11-29T12:00:00+11:00",
+    "note": "Concept text with no statistics. Re-check before each use."
   }
 }

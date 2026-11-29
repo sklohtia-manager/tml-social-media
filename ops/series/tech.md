@@ -1,4 +1,4 @@
-# Tech Update Daily: 1:00 PM (run 12:30 PM; owner directive 29 Nov 2026; ACTIVATION PENDING OWNER APPROVAL)
+# Tech Update Daily: 1:00 PM (run 12:30 PM; owner directive 29 Nov 2026; ACTIVATION APPROVED 29 Nov 2026, first run Mon 30 Nov)
 
 Additional daily series; the Morning (9:30 AM), 3:15 PM and Evening (7:30 PM) series are unchanged. Policy: `ops/PUBLISHING_POLICY.md` v3.1 (ladder, evidence, language, lean workflow) applies in full. Channels: Instagram, Facebook, X only. LinkedIn is excluded (locked personal profile on the free plan; owner decision needed; no purchase). Weekends and public holidays are covered.
 
@@ -9,6 +9,6 @@ Additional daily series; the Morning (9:30 AM), 3:15 PM and Evening (7:30 PM) se
 **Instagram:** label line, headline, **3–5 precise bullets**, a "what to learn" line, source named, 5–8 hashtags (#TechUpdate #TwoMarketLedger plus topic tags).
 **X (≤ 280 characters, real link length counted in code):** label, one fact with date, one line of relevance, source and link if it fits, at most 2 hashtags.
 **Image:** card `card-tech-<topic><variant>-feed.jpg` / `-x.jpg` (topics `tech-ai`, `tech-work`, `tech-learn`, `tech-security`; dark green, cream, gold; no AI imagery; alt text "Two Market Ledger Tech Update card: <title>."). Bullets and the source reference are in the caption until a hosting path for custom per-story graphics exists (scheduled runs cannot upload images; `tools/render.py` already supports headline, bullets, figures and a compact source line for a pre-render route).
-**YouTube promotion:** only when `ops/config.json` `series.tech.youtubeChannelUrl` is set by the owner and the video is confirmed published (`queue/manual/` or the worker record). Otherwise omit; never claim a video is published unless confirmed.
+**YouTube promotion:** include a short line in relevant captions: "Follow Two Market Ledger on YouTube: https://www.youtube.com/@TwoMarketLedger" (verified channel URL, `series.tech.youtubeChannelUrl`). Reference the Tech Update series only as an ongoing social series; never claim a specific video or a Tech Update episode is published unless confirmed in `queue/manual/` or the worker record.
 **Repetition:** do not repeat a topic or subject within 14 days (check `list_posts` for the last 14 days on the three channels and the series log); do not reuse the morning's story.
 **Compliance:** no advice, no personalised career or investment advice, no price targets, no stock-tip framing, no unsupported causation, original wording, source named and linked, no automatic disclaimers (policy 6A).

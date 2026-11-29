@@ -56,7 +56,7 @@
       "label": "TECH UPDATE",
       "hashtag": "#TechUpdate",
       "projectLog": "claude/ledger-daily/log.md",
-      "authority": "Founder directive 29 Nov 2026 (Tech Update Daily); activation pending owner approval",
+      "authority": "Founder directive 29 Nov 2026 (Tech Update Daily); ACTIVATION APPROVED 29 Nov 2026, first run Mon 30 Nov 2026; unattended publishing after the live-selection dry run passes",
       "duplicateWindowMinutes": 45,
       "channels": [
         "instagram",
@@ -64,8 +64,8 @@
         "x"
       ],
       "linkedinNote": "LinkedIn is a locked personal profile on the free Buffer plan: excluded until the owner decides (no purchase).",
-      "youtubeChannelUrl": null,
-      "youtubeNote": "Add the verified channel URL here (owner) before any YouTube reference is used; never claim a video is published unless confirmed in queue/manual or the worker."
+      "youtubeChannelUrl": "https://www.youtube.com/@TwoMarketLedger",
+      "youtubeNote": "Verified channel URL supplied by the owner 29 Nov 2026. Include it in relevant Tech Update captions as 'Follow Two Market Ledger on YouTube'. Never claim a specific video or a Tech Update series episode is published unless confirmed in queue/manual or the worker record."
     }
   },
   "imageBaseUrl": "https://raw.githubusercontent.com/sklohtia-manager/tml-social-media/main/",

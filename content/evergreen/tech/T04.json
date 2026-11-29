@@ -8,12 +8,14 @@
   "imageUrlX": "https://raw.githubusercontent.com/sklohtia-manager/tml-social-media/main/images/cards/card-tech-tech-security-v2-x.jpg",
   "facts": "Concept text, no statistics or product claims.",
   "captions": {
-    "facebook": "TECH UPDATE | EDUCATION\n\nTwo simple habits that protect your accounts\n\nTurn on multi-factor authentication for email, banking and social accounts.\n\nUse a different password for each account, stored in a password manager.\n\nTreat urgent messages asking for codes or logins with suspicion, whoever they seem to be from.\n\nYour email account is the key to the others, so protect it first.\n\n#TechUpdate #TwoMarketLedger #CyberSecurity #OnlineSafety",
-    "instagram": "TECH UPDATE | EDUCATION\nTwo simple habits that protect your accounts\n\n1. Turn on multi-factor authentication for email, banking and social accounts.\n2. Use a different password for each account, stored in a password manager.\n3. Treat urgent messages asking for codes or logins with suspicion, whoever they seem to be from.\n\nYour email account is the key to the others, so protect it first.\n\n#TechUpdate #TwoMarketLedger #CyberSecurity #OnlineSafety #DigitalSkills #Australia",
-    "x": "TECH UPDATE | Education: Two habits that protect accounts: multi-factor authentication, and a different password for every account. Protect your email first. #TechUpdate"
+    "facebook": "TECH UPDATE | EDUCATION\n\nTwo simple habits that protect your accounts\n\nTurn on multi-factor authentication for email, banking and social accounts.\n\nUse a different password for each account, stored in a password manager.\n\nTreat urgent messages asking for codes or logins with suspicion, whoever they seem to be from.\n\nYour email account is the key to the others, so protect it first.\n\nFollow Two Market Ledger on YouTube: https://www.youtube.com/@TwoMarketLedger\n\n#TechUpdate #TwoMarketLedger #CyberSecurity #OnlineSafety",
+    "instagram": "TECH UPDATE | EDUCATION\nTwo simple habits that protect your accounts\n\n1. Turn on multi-factor authentication for email, banking and social accounts.\n2. Use a different password for each account, stored in a password manager.\n3. Treat urgent messages asking for codes or logins with suspicion, whoever they seem to be from.\n\nYour email account is the key to the others, so protect it first.\n\nFollow Two Market Ledger on YouTube: https://www.youtube.com/@TwoMarketLedger\n\n#TechUpdate #TwoMarketLedger #CyberSecurity #OnlineSafety #DigitalSkills #Australia",
+    "x": "TECH UPDATE | Education: Two habits that protect accounts: multi-factor authentication, and a different password for every account. Protect your email first. https://www.youtube.com/@TwoMarketLedger #TechUpdate"
   },
   "approval": {
-    "owner": false,
-    "note": "Pending owner approval of the Tech Update series (29 Nov 2026 directive: draft/test first). Set owner true on activation."
+    "owner": true,
+    "approvedBy": "owner (29 Nov 2026: four evergreen reserve topics approved, subject to normal factual and editorial checks)",
+    "approvedAt": "2026-11-29T12:00:00+11:00",
+    "note": "Concept text with no statistics. Re-check before each use."
   }
 }

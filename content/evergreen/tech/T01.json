@@ -8,12 +8,14 @@
   "imageUrlX": "https://raw.githubusercontent.com/sklohtia-manager/tml-social-media/main/images/cards/card-tech-tech-ai-v2-x.jpg",
   "facts": "Concept text, no statistics or product claims.",
   "captions": {
-    "facebook": "TECH UPDATE | EDUCATION\n\nWhat is an AI agent?\n\nAn AI agent is software that can plan a few steps and use tools, such as a browser or a calendar, to complete a task.\n\nA chatbot answers; an agent acts on your behalf within limits you set.\n\nAgents can make mistakes, so people still check the result.\n\nThe useful question is what task you would hand over, and what you would still check yourself.\n\n#TechUpdate #TwoMarketLedger #AIAgents #AI",
-    "instagram": "TECH UPDATE | EDUCATION\nWhat is an AI agent?\n\n1. An AI agent is software that can plan a few steps and use tools, such as a browser or a calendar, to complete a task.\n2. A chatbot answers; an agent acts on your behalf within limits you set.\n3. Agents can make mistakes, so people still check the result.\n\nThe useful question is what task you would hand over, and what you would still check yourself.\n\n#TechUpdate #TwoMarketLedger #AIAgents #AI #DigitalSkills #Australia",
-    "x": "TECH UPDATE | Education: What is an AI agent? Software that can plan steps and use tools to finish a task, not just answer a question. People still check the result. #TechUpdate"
+    "facebook": "TECH UPDATE | EDUCATION\n\nWhat is an AI agent?\n\nAn AI agent is software that can plan a few steps and use tools, such as a browser or a calendar, to complete a task.\n\nA chatbot answers; an agent acts on your behalf within limits you set.\n\nAgents can make mistakes, so people still check the result.\n\nThe useful question is what task you would hand over, and what you would still check yourself.\n\nFollow Two Market Ledger on YouTube: https://www.youtube.com/@TwoMarketLedger\n\n#TechUpdate #TwoMarketLedger #AIAgents #AI",
+    "instagram": "TECH UPDATE | EDUCATION\nWhat is an AI agent?\n\n1. An AI agent is software that can plan a few steps and use tools, such as a browser or a calendar, to complete a task.\n2. A chatbot answers; an agent acts on your behalf within limits you set.\n3. Agents can make mistakes, so people still check the result.\n\nThe useful question is what task you would hand over, and what you would still check yourself.\n\nFollow Two Market Ledger on YouTube: https://www.youtube.com/@TwoMarketLedger\n\n#TechUpdate #TwoMarketLedger #AIAgents #AI #DigitalSkills #Australia",
+    "x": "TECH UPDATE | Education: What is an AI agent? Software that can plan steps and use tools to finish a task, not just answer a question. People still check the result. https://www.youtube.com/@TwoMarketLedger #TechUpdate"
   },
   "approval": {
-    "owner": false,
-    "note": "Pending owner approval of the Tech Update series (29 Nov 2026 directive: draft/test first). Set owner true on activation."
+    "owner": true,
+    "approvedBy": "owner (29 Nov 2026: four evergreen reserve topics approved, subject to normal factual and editorial checks)",
+    "approvedAt": "2026-11-29T12:00:00+11:00",
+    "note": "Concept text with no statistics. Re-check before each use."
   }
 }
