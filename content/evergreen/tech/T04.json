@@ -1,0 +1,19 @@
+{
+  "id": "TML-EVG-TECH-T04",
+  "series": "tech",
+  "type": "evergreen-education",
+  "title": "Two simple habits that protect your accounts",
+  "topicCard": "tech-security",
+  "imageUrl": "https://raw.githubusercontent.com/sklohtia-manager/tml-social-media/main/images/cards/card-tech-tech-security-v2-feed.jpg",
+  "imageUrlX": "https://raw.githubusercontent.com/sklohtia-manager/tml-social-media/main/images/cards/card-tech-tech-security-v2-x.jpg",
+  "facts": "Concept text, no statistics or product claims.",
+  "captions": {
+    "facebook": "TECH UPDATE | EDUCATION\n\nTwo simple habits that protect your accounts\n\nTurn on multi-factor authentication for email, banking and social accounts.\n\nUse a different password for each account, stored in a password manager.\n\nTreat urgent messages asking for codes or logins with suspicion, whoever they seem to be from.\n\nYour email account is the key to the others, so protect it first.\n\n#TechUpdate #TwoMarketLedger #CyberSecurity #OnlineSafety",
+    "instagram": "TECH UPDATE | EDUCATION\nTwo simple habits that protect your accounts\n\n1. Turn on multi-factor authentication for email, banking and social accounts.\n2. Use a different password for each account, stored in a password manager.\n3. Treat urgent messages asking for codes or logins with suspicion, whoever they seem to be from.\n\nYour email account is the key to the others, so protect it first.\n\n#TechUpdate #TwoMarketLedger #CyberSecurity #OnlineSafety #DigitalSkills #Australia",
+    "x": "TECH UPDATE | Education: Two habits that protect accounts: multi-factor authentication, and a different password for every account. Protect your email first. #TechUpdate"
+  },
+  "approval": {
+    "owner": false,
+    "note": "Pending owner approval of the Tech Update series (29 Nov 2026 directive: draft/test first). Set owner true on activation."
+  }
+}

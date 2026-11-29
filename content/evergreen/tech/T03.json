@@ -1,0 +1,19 @@
+{
+  "id": "TML-EVG-TECH-T03",
+  "series": "tech",
+  "type": "evergreen-education",
+  "title": "How to judge a free AI course",
+  "topicCard": "tech-learn",
+  "imageUrl": "https://raw.githubusercontent.com/sklohtia-manager/tml-social-media/main/images/cards/card-tech-tech-learn-v2-feed.jpg",
+  "imageUrlX": "https://raw.githubusercontent.com/sklohtia-manager/tml-social-media/main/images/cards/card-tech-tech-learn-v2-x.jpg",
+  "facts": "Concept text, no statistics or product claims.",
+  "captions": {
+    "facebook": "TECH UPDATE | EDUCATION\n\nHow to judge a free AI course\n\nCheck who runs it: a university, a public body or a known training provider.\n\nLook for what you will build or practise, not only what you will watch.\n\nCheck how long it takes and whether it is current, because tools change quickly.\n\nFree courses are a good start; confirm any certificate is accepted where you need it.\n\nStart small: one short course and one real task you apply it to.\n\n#TechUpdate #TwoMarketLedger #AILearning #Skills",
+    "instagram": "TECH UPDATE | EDUCATION\nHow to judge a free AI course\n\n1. Check who runs it: a university, a public body or a known training provider.\n2. Look for what you will build or practise, not only what you will watch.\n3. Check how long it takes and whether it is current, because tools change quickly.\n4. Free courses are a good start; confirm any certificate is accepted where you need it.\n\nStart small: one short course and one real task you apply it to.\n\n#TechUpdate #TwoMarketLedger #AILearning #Skills #DigitalSkills #Australia",
+    "x": "TECH UPDATE | Education: How to judge a free AI course: who runs it, what you will practise, how long it takes, and whether it is up to date. #TechUpdate"
+  },
+  "approval": {
+    "owner": false,
+    "note": "Pending owner approval of the Tech Update series (29 Nov 2026 directive: draft/test first). Set owner true on activation."
+  }
+}

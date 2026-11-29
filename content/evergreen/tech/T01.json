@@ -1,0 +1,19 @@
+{
+  "id": "TML-EVG-TECH-T01",
+  "series": "tech",
+  "type": "evergreen-education",
+  "title": "What is an AI agent?",
+  "topicCard": "tech-ai",
+  "imageUrl": "https://raw.githubusercontent.com/sklohtia-manager/tml-social-media/main/images/cards/card-tech-tech-ai-v2-feed.jpg",
+  "imageUrlX": "https://raw.githubusercontent.com/sklohtia-manager/tml-social-media/main/images/cards/card-tech-tech-ai-v2-x.jpg",
+  "facts": "Concept text, no statistics or product claims.",
+  "captions": {
+    "facebook": "TECH UPDATE | EDUCATION\n\nWhat is an AI agent?\n\nAn AI agent is software that can plan a few steps and use tools, such as a browser or a calendar, to complete a task.\n\nA chatbot answers; an agent acts on your behalf within limits you set.\n\nAgents can make mistakes, so people still check the result.\n\nThe useful question is what task you would hand over, and what you would still check yourself.\n\n#TechUpdate #TwoMarketLedger #AIAgents #AI",
+    "instagram": "TECH UPDATE | EDUCATION\nWhat is an AI agent?\n\n1. An AI agent is software that can plan a few steps and use tools, such as a browser or a calendar, to complete a task.\n2. A chatbot answers; an agent acts on your behalf within limits you set.\n3. Agents can make mistakes, so people still check the result.\n\nThe useful question is what task you would hand over, and what you would still check yourself.\n\n#TechUpdate #TwoMarketLedger #AIAgents #AI #DigitalSkills #Australia",
+    "x": "TECH UPDATE | Education: What is an AI agent? Software that can plan steps and use tools to finish a task, not just answer a question. People still check the result. #TechUpdate"
+  },
+  "approval": {
+    "owner": false,
+    "note": "Pending owner approval of the Tech Update series (29 Nov 2026 directive: draft/test first). Set owner true on activation."
+  }
+}

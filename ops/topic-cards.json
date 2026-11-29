@@ -1,72 +1,92 @@
 {
- "note": "Pre-rendered branded topic cards: the actual topic as the headline, one plain takeaway, no statistics (so they never go stale) and no signature question (owner rules, 27 Nov 2026). Rebuild with tools/build_cards.py. Facts, figures and sources go in the post text; a card whose title doesn't describe the post accurately must not be used.",
- "topics": {
-  "inflation": [
-   "Inflation and purchasing power",
-   "When prices rise faster than incomes, the same money buys less."
-  ],
-  "interest-rates": [
-   "Interest rates and central banks",
-   "Rate decisions affect mortgages, savings and the cost of borrowing."
-  ],
-  "jobs-wages": [
-   "Jobs and wages",
-   "Employment and pay growth shape household budgets."
-  ],
-  "growth": [
-   "Economic growth",
-   "How fast the economy grows affects jobs, incomes and government budgets."
-  ],
-  "housing": [
-   "Housing and rent",
-   "Housing costs are one of the largest parts of most household budgets."
-  ],
-  "energy": [
-   "Energy and fuel costs",
-   "Fuel and power prices flow through to transport, food and bills."
-  ],
-  "currency": [
-   "Currencies and remittances",
-   "Exchange rates change what money is worth across borders."
-  ],
-  "trade": [
-   "Trade and the global economy",
-   "Developments overseas can reach household costs at home."
-  ],
-  "budget-tax": [
-   "Budgets, tax and policy",
-   "Government decisions change what households pay and receive."
-  ],
-  "cost-of-living": [
-   "Cost of living",
-   "Understanding where money goes is the first step in planning."
-  ],
-  "retirement": [
-   "Retirement preparedness",
-   "Long-term planning starts with understanding today's choices."
-  ],
-  "education-costs": [
-   "Children's education costs",
-   "Planning early helps families prepare for rising costs."
-  ],
-  "resilience": [
-   "Financial resilience",
-   "Emergency savings and planning help households absorb shocks."
-  ],
-  "income-wealth": [
-   "Income vs net wealth",
-   "Income is what comes in. Net wealth is what you own minus what you owe.",
-   "MONEY BASICS"
-  ],
-  "beyond-property": [
-   "Finances beyond property",
-   "A home is one part of a household's finances, alongside savings, debt and super.",
-   "MONEY BASICS"
-  ],
-  "economic-history": [
-   "Lessons from economic history",
-   "Past crises show how borrowing, prices and jobs can change.",
-   "ECONOMIC HISTORY"
-  ]
- }
+  "note": "Pre-rendered branded topic cards: the actual topic as the headline, one plain takeaway, no statistics (so they never go stale) and no signature question (owner rules, 27 Nov 2026). Rebuild with tools/build_cards.py. Facts, figures and sources go in the post text; a card whose title doesn't describe the post accurately must not be used.",
+  "topics": {
+    "inflation": [
+      "Inflation and purchasing power",
+      "When prices rise faster than incomes, the same money buys less."
+    ],
+    "interest-rates": [
+      "Interest rates and central banks",
+      "Rate decisions affect mortgages, savings and the cost of borrowing."
+    ],
+    "jobs-wages": [
+      "Jobs and wages",
+      "Employment and pay growth shape household budgets."
+    ],
+    "growth": [
+      "Economic growth",
+      "How fast the economy grows affects jobs, incomes and government budgets."
+    ],
+    "housing": [
+      "Housing and rent",
+      "Housing costs are one of the largest parts of most household budgets."
+    ],
+    "energy": [
+      "Energy and fuel costs",
+      "Fuel and power prices flow through to transport, food and bills."
+    ],
+    "currency": [
+      "Currencies and remittances",
+      "Exchange rates change what money is worth across borders."
+    ],
+    "trade": [
+      "Trade and the global economy",
+      "Developments overseas can reach household costs at home."
+    ],
+    "budget-tax": [
+      "Budgets, tax and policy",
+      "Government decisions change what households pay and receive."
+    ],
+    "cost-of-living": [
+      "Cost of living",
+      "Understanding where money goes is the first step in planning."
+    ],
+    "retirement": [
+      "Retirement preparedness",
+      "Long-term planning starts with understanding today's choices."
+    ],
+    "education-costs": [
+      "Children's education costs",
+      "Planning early helps families prepare for rising costs."
+    ],
+    "resilience": [
+      "Financial resilience",
+      "Emergency savings and planning help households absorb shocks."
+    ],
+    "income-wealth": [
+      "Income vs net wealth",
+      "Income is what comes in. Net wealth is what you own minus what you owe.",
+      "MONEY BASICS"
+    ],
+    "beyond-property": [
+      "Finances beyond property",
+      "A home is one part of a household's finances, alongside savings, debt and super.",
+      "MONEY BASICS"
+    ],
+    "economic-history": [
+      "Lessons from economic history",
+      "Past crises show how borrowing, prices and jobs can change.",
+      "ECONOMIC HISTORY"
+    ],
+    "tech-ai": [
+      "AI in everyday life",
+      "New AI tools are changing how people search, write, learn and work.",
+      "AI AND YOU"
+    ],
+    "tech-work": [
+      "Automation and work",
+      "Automation changes tasks first; jobs change as tasks change.",
+      "WORK AND TECH"
+    ],
+    "tech-learn": [
+      "Learning new skills",
+      "Free and low-cost courses make it easier to build digital skills.",
+      "LEARN TECH"
+    ],
+    "tech-security": [
+      "Technology and security",
+      "Strong accounts and healthy scepticism protect people and businesses online.",
+      "STAY SAFE ONLINE"
+    ]
+  }
 }

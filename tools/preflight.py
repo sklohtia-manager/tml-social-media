@@ -52,9 +52,9 @@ def main(series):
     except Exception as error:  # noqa: BLE001
         check("logo decodes", False, str(error))
     cards = json.loads((ROOT / "ops/topic-cards.json").read_text())["topics"]
-    edition = series if series in ("morning", "ready", "evening") else "morning"
+    edition = series if series in ("morning", "ready", "evening", "tech") else "morning"
     kinds = ["feed", "x"] + (["story"] if edition == "ready" else [])
-    missing = [f"card-{edition}-{t}-{k}.jpg" for t in cards for k in kinds if not (ROOT / "images/cards" / f"card-{edition}-{t}-{k}.jpg").is_file()]
+    missing = [f"card-{edition}-{t}-{k}.jpg" for t in cards if (t.startswith("tech-") == (edition == "tech")) for k in kinds if not (ROOT / "images/cards" / f"card-{edition}-{t}-{k}.jpg").is_file()]
     check("topic cards present", not missing, f"{len(cards)} topics" if not missing else ",".join(missing[:5]))
     try:
         sys.path.insert(0, str(ROOT / "tools"))

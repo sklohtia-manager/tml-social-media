@@ -25,11 +25,12 @@ def main(only=None):
             continue
         title, line = entry[0], entry[1]
         kicker = entry[2] if len(entry) > 2 else None
-        for edition in ("morning", "ready", "evening"):
+        editions = ("tech",) if topic.startswith("tech-") else ("morning", "ready", "evening")
+        for edition in editions:
             for suffix, theme in VARIANTS.items():
                 spec = {"edition": edition, "date": "card", "dateLabel": "", "slug": topic, "headline": title, "takeaway": line,
                         "theme": theme}
-                if kicker and edition == "ready":
+                if kicker and edition in ("ready", "tech"):
                     spec["kicker"] = kicker
                 with tempfile.TemporaryDirectory() as tmp:
                     Path(tmp, "s.json").write_text(json.dumps(spec))

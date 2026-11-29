@@ -65,3 +65,6 @@ Never access or modify private users' financial information, holdings, savings p
 
 ## 9. Records
 One row per edition in the series log (outcome, tier, ladder reason, category, card, sources, post IDs and statuses); misses in `ops/MISSED_EDITIONS_LOG.md`; `content/history.json` when an interactive session reconciles.
+
+## 10. Additional series: Tech Update Daily (1:00 PM; directive 29 Nov 2026; activation pending owner approval)
+See `ops/series/tech.md` and `ops/config.json` `series.tech`. It follows this policy in full, adds no change to the Morning, 3:15 PM and Evening series, publishes to Instagram, Facebook and X only (LinkedIn excluded until the owner decides), and uses `content/evergreen/tech/` as its tier D reserve.
