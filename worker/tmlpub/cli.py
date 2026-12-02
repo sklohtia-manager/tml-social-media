@@ -1,4 +1,4 @@
-"""tmlpub CLI: run | health | report | status | playlists | pause [platform] | resume [platform]."""
+"""tmlpub CLI: run | health | report | status | playlists [--items] | uploads | pause [platform] | resume [platform]."""
 import json
 import sys
 
@@ -17,7 +17,17 @@ def main(argv=None):
         if yt is None:
             print(json.dumps({"error": "no YouTube credentials on this host"}))
             return 2
-        print(json.dumps(yt.playlists(), ensure_ascii=False, indent=1))
+        lists = yt.playlists()
+        if "--items" in args:
+            for p in lists:
+                p["videoIds"] = yt.playlist_video_ids(p["id"])
+        print(json.dumps(lists, ensure_ascii=False, indent=1))
+    elif cmd == "uploads":  # read-only: every upload incl. private/scheduled, for the upload register
+        yt = worker.default_adapters()["youtube"]
+        if yt is None:
+            print(json.dumps({"error": "no YouTube credentials on this host"}))
+            return 2
+        print(json.dumps(yt.uploads(), ensure_ascii=False, indent=1))
     elif cmd == "report":
         text = worker.daily_report()
         print(text)

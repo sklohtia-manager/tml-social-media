@@ -1,0 +1,32 @@
+{
+ "_about": "Facts already verified in shared records, merged into tools/upload_register.py output. Owner-confirmed dates come from the owner's YouTube screenshots (2-3 Dec 2026); public IDs from Codex's read-only Studio check on issue #17 (27 Nov 2026). Private or scheduled YouTube IDs never go in this public file.",
+ "youtubeKnown": [
+  {"id": "dldwN1ELwIE", "title": "Why a Pay Rise Can Still Leave You With Less Buying Power", "privacy": "public", "duration": "PT3M16S", "source": "Codex, issue #17, 27 Nov 2026"},
+  {"id": "V1cPA8_Mj4Q", "title": "English purchasing-power Short (public)", "privacy": "public", "duration": "PT48S", "source": "Codex, issue #17, 27 Nov 2026"}
+ ],
+ "ownerConfirmedSchedule": [
+  {"date": "2026-12-15", "format": "long", "contentId": "AI-C03"}, {"date": "2026-12-16", "format": "short", "contentId": "AI-C03-S"},
+  {"date": "2026-12-18", "format": "long", "contentId": "AI-C04"}, {"date": "2026-12-19", "format": "short", "contentId": "AI-C04-S"},
+  {"date": "2026-12-21", "format": "long", "contentId": "AI-C05"}, {"date": "2026-12-22", "format": "short", "contentId": "AI-C05-S"},
+  {"date": "2026-12-26", "format": "long", "contentId": "AI-C09"}, {"date": "2026-12-27", "format": "short", "contentId": "AI-C09-S1"},
+  {"date": "2026-12-29", "format": "short", "contentId": "AI-C09-S2"}
+ ],
+ "doNotUpload": {
+  "AI-C07": "superseded by Future of Your Working Life (owner): never reproduce or publish",
+  "AI-C08": "superseded by Future of Your Working Life (owner): never reproduce or publish",
+  "TML-YT-001": "channel introduction, already published manually: never repost",
+  "TML-YT-002": "Episode 01, already published manually: never repost",
+  "TML-TEST-20261128-01": "test ID; the rice-pack Short is released only as TML-HI-20261205-01 after owner approval (Codex, 27 Nov)"
+ },
+ "holds": {
+  "Psychology of Money": "duplicate-upload hold: exact originals unverified (Codex, 28 Nov); verify against YouTube before any upload"
+ },
+ "notes": {
+  "AI-C10": "rendered and packaged, awaiting owner approval (confirmed 3 Dec); review only, do not modify or re-render"
+ },
+ "seriesPriority": ["AI-C10", "AI-C06", "AI Career", "AI-C", "Future of", "Financial Awareness", "Tech Update", "Book Summar", "Phone", "Car", "TikTok", "Premium", "Everyday AI", "Price of Our Choices", "PC-"],
+ "campaigns": {
+  "Price of Our Choices": {"from": "2027-01-20", "to": "2027-02-28"},
+  "PC-": {"from": "2027-01-20", "to": "2027-02-28"}
+ }
+}

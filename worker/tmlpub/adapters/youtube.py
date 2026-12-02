@@ -73,6 +73,32 @@ class YouTube:
                 return out
             page = "&pageToken=" + token
 
+    def playlist_video_ids(self, playlist_id):
+        """Read-only: video IDs in one playlist (all pages)."""
+        ids, page = [], ""
+        while True:
+            data, _ = self.http.call("GET", f"{API}/playlistItems?part=contentDetails&maxResults=50&playlistId={playlist_id}{page}", self._auth())
+            ids += [i["contentDetails"]["videoId"] for i in data.get("items") or []]
+            if not data.get("nextPageToken"):
+                return ids
+            page = "&pageToken=" + data["nextPageToken"]
+
+    def uploads(self):
+        """Read-only inventory of every upload on the confirmed channel, including private and scheduled ones
+        (youtube.readonly): id, title, duration, privacy, scheduled publishAt, publishedAt, processing status."""
+        self.check_channel()
+        data, _ = self.http.call("GET", f"{API}/channels?part=contentDetails&mine=true", self._auth())
+        uploads_id = data["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        ids, out = self.playlist_video_ids(uploads_id), []
+        for i in range(0, len(ids), 50):
+            data, _ = self.http.call("GET", f"{API}/videos?part=snippet,contentDetails,status&id={','.join(ids[i:i + 50])}", self._auth())
+            for v in data.get("items") or []:
+                st = v.get("status", {})
+                out.append({"id": v["id"], "title": v.get("snippet", {}).get("title"), "duration": v.get("contentDetails", {}).get("duration"),
+                            "privacy": st.get("privacyStatus"), "publishAt": st.get("publishAt"), "uploadStatus": st.get("uploadStatus"),
+                            "publishedAt": v.get("snippet", {}).get("publishedAt"), "url": "https://www.youtube.com/watch?v=" + v["id"]})
+        return out
+
     def upload(self, item, shorts=False):
         self.check_channel()
         size = os.path.getsize(item["asset_path"])

@@ -199,6 +199,26 @@ class WorkerTests(unittest.TestCase):
         with self.assertRaises(Exception):
             other.playlists()
 
+    def test_uploads_inventory_is_read_only(self):
+        fake = Fake()
+        inner = fake.__call__
+        def call(method, url, headers, body):
+            fake.calls.append((method, url))
+            if "channels?part=contentDetails" in url:
+                return 200, {}, json.dumps({"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UUTML"}}}]}).encode()
+            if "playlistItems" in url:
+                return 200, {}, json.dumps({"items": [{"contentDetails": {"videoId": "V1"}}, {"contentDetails": {"videoId": "V2"}}]}).encode()
+            if "videos?part=snippet,contentDetails,status" in url:
+                return 200, {}, json.dumps({"items": [
+                    {"id": "V1", "snippet": {"title": "Public one", "publishedAt": "2026-11-26T00:00:00Z"}, "contentDetails": {"duration": "PT3M16S"}, "status": {"privacyStatus": "public", "uploadStatus": "processed"}},
+                    {"id": "V2", "snippet": {"title": "Scheduled one"}, "contentDetails": {"duration": "PT48S"}, "status": {"privacyStatus": "private", "publishAt": "2026-12-15T08:30:00Z"}}]}).encode()
+            return inner(method, url, headers, body)
+        yt = YouTube(Http(call), {"client_id": "a", "client_secret": "b", "refresh_token": "c", "channel_id": "UCTML"})
+        rows = yt.uploads()
+        self.assertEqual([r["privacy"] for r in rows], ["public", "private"])
+        self.assertEqual(rows[1]["publishAt"], "2026-12-15T08:30:00Z")
+        self.assertTrue(all(m in ("GET", "POST") for m, u in fake.calls) and not [u for m, u in fake.calls if m == "POST" and "oauth2" not in u])
+
     def test_unconfirmed_channel_id_blocks(self):
         self.manifest()
         http = Http(Fake())
