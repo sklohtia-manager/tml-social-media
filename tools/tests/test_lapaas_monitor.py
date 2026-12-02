@@ -29,32 +29,49 @@ FEED = """<?xml version="1.0" encoding="UTF-8"?>
 </feed>"""
 
 
+HANDLE = """<html><head><link rel="canonical" href="https://www.youtube.com/channel/UCaaaaaaaaaaaaaaaaaaaaaa">
+<meta property="og:title" content="Synthetic Channel"></head></html>"""
+
+
 def run(*args):
     proc = subprocess.run([sys.executable, str(ROOT / "tools/lapaas_monitor.py"), *args], capture_output=True, text=True)
     return proc.returncode, json.loads(proc.stdout)
 
 
-def test_parse_window_and_register():
+def test_verify_then_collect():
     with tempfile.TemporaryDirectory() as tmp:
         feed = Path(tmp, "feed.xml"); feed.write_text(FEED)
+        page = Path(tmp, "page.html"); page.write_text(HANDLE)
         reg = Path(tmp, "reg.json"); reg.write_text(json.dumps({"videos": []}))
-        code, out = run("--file", str(feed), "--register", str(reg), "--now", "2026-12-02T08:00:00+00:00")
-        assert code == 0 and out["access"] == "ok" and out["entries"] == 2
-        assert [v["videoId"] for v in out["new"]] == ["AAAAAAAAAAA"]
-        v = out["new"][0]
-        assert v["views"] == 1234 and [c["t"] for c in v["chapters"]] == ["00:00", "01:15", "1:02:03"]
-        assert out["old"][0]["videoId"] == "BBBBBBBBBBB"
-        reg.write_text(json.dumps({"videos": [{"videoId": "AAAAAAAAAAA"}]}))
-        code, out = run("--file", str(feed), "--register", str(reg), "--now", "2026-12-02T08:00:00+00:00")
-        assert out["new"] == [] and out["seen"] == ["AAAAAAAAAAA"]
+        now = "2026-12-02T08:00:00+00:00"
+        code, out = run("--file", str(feed), "--handle-file", str(page), "--register", str(reg), "--now", now, "--update-register")
+        assert code == 0 and out["channelId"] == "UCaaaaaaaaaaaaaaaaaaaaaa" and out["verification"]["matchesFounderSuppliedId"] is False
+        data = json.loads(reg.read_text())
+        assert data["channel"]["verifiedChannelId"] == "UCaaaaaaaaaaaaaaaaaaaaaa" and data["lastRefresh"] == now
+        assert {v["videoId"] for v in data["videos"]} == {"AAAAAAAAAAA", "BBBBBBBBBBB"} and data["videos"][0]["collectedAt"] == now
+        assert [v["videoId"] for v in out["new"]] == ["AAAAAAAAAAA"] and [c["t"] for c in out["new"][0]["chapters"]] == ["00:00", "01:15", "1:02:03"]
+        code, out = run("--file", str(feed), "--register", str(reg), "--now", now)
+        assert code == 0 and out["new"] == [] and set(out["seen"]) == {"AAAAAAAAAAA", "BBBBBBBBBBB"}, "verified ID reused, no handle fetch"
 
 
-def test_unreadable_feed_is_blocked():
+def test_title_mismatch_is_not_verified():
     with tempfile.TemporaryDirectory() as tmp:
-        bad = Path(tmp, "bad.xml"); bad.write_text("<html>not a feed")
-        code, out = run("--file", str(bad))
-        assert code == 4 and out["access"] == "blocked"
+        feed = Path(tmp, "feed.xml"); feed.write_text(FEED)
+        page = Path(tmp, "page.html"); page.write_text(HANDLE.replace("Synthetic Channel", "Someone Else"))
+        reg = Path(tmp, "reg.json"); reg.write_text(json.dumps({"videos": []}))
+        code, out = run("--file", str(feed), "--handle-file", str(page), "--register", str(reg), "--update-register")
+        assert code == 4 and "does not match" in out["error"] and "channel" not in json.loads(reg.read_text())
+
+
+def test_blocked_is_recorded_without_refreshing():
+    with tempfile.TemporaryDirectory() as tmp:
+        bad = Path(tmp, "bad.html"); bad.write_text("<html>no channel here")
+        reg = Path(tmp, "reg.json"); reg.write_text(json.dumps({"videos": [], "lastRefresh": "2026-12-01T00:00:00+00:00"}))
+        code, out = run("--handle-file", str(bad), "--register", str(reg), "--update-register")
+        data = json.loads(reg.read_text())
+        assert code == 4 and out["access"] == "blocked" and data["access"] == "blocked"
+        assert data["lastRefresh"] == "2026-12-01T00:00:00+00:00", "a failed attempt never makes old leads look fresh"
 
 
 if __name__ == "__main__":
-    test_parse_window_and_register(); test_unreadable_feed_is_blocked(); print("ok")
+    test_verify_then_collect(); test_title_mismatch_is_not_verified(); test_blocked_is_recorded_without_refreshing(); print("ok")

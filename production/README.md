@@ -9,7 +9,11 @@
 4. `ops/templates/video_script.md`: voice, hook, labels, no automatic disclaimers.
 5. `ops/MODEL_EXPLAINER.md`: the model graphic layout.
 6. This file.
-`prodqueue.py claim` refuses to run without `--rules-read` and records which version of each file you read.
+7. On the production machine: the TML Media Studio master rulebook, the shared production skills, the visual originality registry and the approved narration configuration.
+
+**Mac and Windows use identical rules.** Both machines read the same files from this repository and identical copies of the Media Studio rules in item 7; a Windows agent never works from an older or edited copy. Quality control (`tools/video_qc.py` plus a full watch-through) is the same on both. `prodqueue.py claim` refuses to run without `--rules-read` and records which version of each repository file you read.
+
+**Verification gate:** if a package has `verification-*.md` with any item not marked VERIFIED (with source URL and date), do not record narration until it is completed from the official sources it names.
 
 ## What the cloud prepares (one folder per package: `production/queue/<packageId>/`)
 | File | Content |

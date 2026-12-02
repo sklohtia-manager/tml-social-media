@@ -13,7 +13,7 @@ These are the only product facts the scripts rely on. Verify each on OpenAI's ow
 | F2 | Minimum age 13; under 18 needs a parent or guardian's permission | openai.com/policies/terms-of-use | If wording differs, say "check the age rules on OpenAI's website" |
 | F3 | ChatGPT shows a notice that it can make mistakes and important information should be checked | the ChatGPT app itself | Paraphrase; don't put quotation marks unless copied exactly |
 | F4 | You can control whether your chats are used to improve models (Settings → Data controls) | help.openai.com, Data Controls article | If the menu name differs, say "check the privacy settings" |
-Research note: this interactive session could not reach openai.com (network policy), so F1–F4 are from general knowledge and are **unverified**. The production agent verifies them; if verification is impossible, use the fallback wording in the Notes column.
+Research note: cloud sessions could not reach openai.com on 2 Dec (network policy), so F1–F4 are **unverified**. **Recording gate:** `verification-openai.md` must show every item VERIFIED (or the line changed or dropped) from official OpenAI sources before narration is recorded.
 
 ## Neutrality and safety rules for this episode
 - Say once: "We're using ChatGPT because many people already have it. Other assistants, such as Google Gemini and Microsoft Copilot, work in a similar way. This isn't a recommendation of any product."

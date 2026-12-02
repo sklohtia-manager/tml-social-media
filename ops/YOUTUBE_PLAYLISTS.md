@@ -18,6 +18,15 @@
 | Everyday AI | none known | — | — | New series approved 2 Dec 2026. Create once in Studio when Episode 1 publishes **only if** the playlist list shows no Everyday AI playlist |
 | Start Here | Start Here: Everyday Money Explained | unknown | name only (Codex, 27 Nov) | |
 
+## Request to Claude Code (posted on issue #17, 3 Dec 2026)
+Claude Code on the VPS (the worker's repository checkout pulls `main` automatically; nothing is installed or restarted):
+```
+sudo -u tmlsocial git -C /var/lib/tml-social/repo pull --ff-only --quiet
+sudo -u tmlsocial env TMLPUB_SECRETS=/etc/tml-social PYTHONPATH=/var/lib/tml-social/repo/worker \
+  python3 -B -m tmlpub.cli playlists
+```
+Read-only (`playlists.list`, mine=true, `youtube.readonly`); it first checks the token belongs to the confirmed TML channel. Then record **every** playlist's title, ID and URL in the register table above (mark the Tech Update row Verified = yes, with the date), commit and push. Create nothing, change nothing on YouTube.
+
 ## How to fill it (either is enough)
 1. **Founder, 1 minute:** YouTube Studio → Content → Playlists → open "Tech Update" → copy the link (`https://www.youtube.com/playlist?list=PL…`) and send it, or paste it into this table.
 2. **Claude Code on the VPS:** update the worker checkout to this commit, then run `sudo -u tml-social python3 -m tmlpub.cli playlists` (read-only; no uploads, no changes) and record every playlist's title and URL here.

@@ -171,13 +171,15 @@
   "officialContact": "contact@twomarketledger.com",
   "discovery": {
     "lapaasTech": {
-      "channelId": "UCfhDCkEAONCjFI_cNzacAmw",
+      "channelId": "verified at runtime from the handle page; stored as channel.verifiedChannelId in the register (founder-supplied UCfhDCkEAONCjFI_cNzacAmw is only a candidate)",
       "channelUrl": "https://www.youtube.com/@lapaastech",
-      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCfhDCkEAONCjFI_cNzacAmw",
       "site": "https://lapaasvoice.com/",
       "tool": "tools/lapaas_monitor.py",
       "register": "content/research/lapaas-register.json",
-      "rules": "ops/LAPAAS_MONITORING.md"
+      "rules": "ops/LAPAAS_MONITORING.md",
+      "handleUrl": "https://youtube.com/@lapaastech",
+      "collector": "cloud routine 'Lapaas Tech daily collector', daily 15:52 Melbourne incl. weekends, lightweight model, environment 'Two Market Ledger'",
+      "freshness": "Daily Brief uses leads only if lastRefresh < 26 h and videos published < 30 h"
     }
   },
   "strategy": "ops/MEDIA_STRATEGY_V3.md (governs schedules from 3 Dec 2026)",

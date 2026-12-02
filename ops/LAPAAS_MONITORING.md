@@ -6,14 +6,14 @@
 - **Associated business news site:** https://lapaasvoice.com/
 - **Role:** discovery and research only. Not our news provider and never the evidence for a claim.
 
-## Method (low cost, permitted access only)
-1. **Feed:** the public channel feed `https://www.youtube.com/feeds/videos.xml?channel_id=UCfhDCkEAONCjFI_cNzacAmw`, read by `tools/lapaas_monitor.py` (Python standard library; no API key, no watch-page scraping). It returns the latest videos (normally about 15) with video ID, title, URL, publication and update dates, the public description, chapter timestamps found in the description, and the public view count.
-2. **Window:** Tech Update package 72 h (it runs in the environment where YouTube can be allowed, and records every reviewed video in `content/research/lapaas-register.json`, which it commits); Daily Brief 30 h (tries the feed, then reads the register). Already-registered video IDs are skipped.
-3. **Understanding the content:** use the title, description and chapters. Hindi and Hinglish technology terms are translated into plain English; product and company names are kept exactly.
-4. **Transcripts:** use only where an authorised, supported route exists. **None is configured.** The YouTube Data API's caption download works only for videos the API user owns, and we will not use unofficial transcript endpoints or scrapers. So: no transcript. Never fabricate one, never summarise a video as if watched, never claim to have watched an inaccessible video.
-5. **From lead to story:** identify the original reporting or announcement behind each lead (company release, regulator, research paper, credible outlet), verify it against authoritative sources, write original English TML content, record it in the research record with "lead: Lapaas Tech <videoId>", and check Buffer history so it isn't covered twice.
-6. **Attribution:** where the lead was meaningful, the Facebook source line says "Story lead: Lapaas Tech (YouTube)". Never copy scripts, footage, graphics, thumbnails, voice, music, personal opinions or editorial presentation.
-7. **lapaasvoice.com:** may be read as a lead source (same rules) when reachable; never as sole evidence.
+## Method (low cost, permitted access only; founder decisions 2 Dec 2026)
+1. **Channel verification from the original URL.** `tools/lapaas_monitor.py` opens https://youtube.com/@lapaastech (then www.youtube.com), reads the canonical channel ID on that page, fetches the public feed for that ID and requires the feed's channel title to match the page title. Only then is the ID stored as `channel.verifiedChannelId` (with the feed URL, method, time and whether it matches the founder-supplied `UCfhDCkEAONCjFI_cNzacAmw`) in `content/research/lapaas-register.json`. **An unverified ID is never used**: until verification succeeds, no feed is read.
+2. **Daily collection, weekends included (lightweight).** Cloud routine "Lapaas Tech daily collector" runs every day at 3:52 PM Melbourne in the "Two Market Ledger" environment on the lightweight model: it only runs `python3 tools/lapaas_monitor.py --update-register --hours 72`, commits the register and pushes it to `main`. No research, no writing, no publishing. The Mon/Wed/Fri package run also refreshes it.
+3. **Register fields:** `channel` (verification record), `lastAttempt`, `lastRefresh` (only set when the feed was actually read), `access`, `error`, and up to 60 `videos` (videoId, title, url, published, updated, public description, chapters, views, `collectedAt`, `leadsUsed`).
+4. **Freshness rule for the Daily Brief (4:30 PM):** it clones the repository fresh and uses Lapaas leads only if `lastRefresh` is within the last 26 hours, and only videos published in the last 30 hours. Otherwise it records "Lapaas leads stale/unavailable" and continues without them. Leads are never used from an old register.
+5. **Transcripts:** use only where an authorised, supported route exists; **none is configured** (the YouTube Data API's caption download works only for the channel owner's own videos; no unofficial transcript endpoints or scrapers). **This never blocks technology news production:** editors use titles, descriptions and chapters as leads and verify every story against independent primary sources. Never fabricate a transcript or describe a video as watched.
+6. **From lead to story:** identify the original announcement or reporting behind each lead, verify it, write original English TML content, and add the story headline to that video's `leadsUsed`. Hindi and Hinglish terms are translated into plain English.
+7. **Attribution:** where the lead was meaningful, the Facebook source line says "Story lead: Lapaas Tech (YouTube)". Never copy scripts, footage, graphics, thumbnails, voice, music, opinions or presentation. lapaasvoice.com may be read as a lead source under the same rules, never as sole evidence.
 
 ## Test results (2 Dec 2026, interactive cloud session)
 | Test | Result |
@@ -28,4 +28,4 @@
 
 Note on WebFetch: YouTube's robots rules disallow the feed path for that fetcher, so WebFetch is not a usable route even with the host allowed; the Python monitor (direct HTTP to the documented feed) is the route once `www.youtube.com` is allowed.
 
-**To unblock permanently:** allow `www.youtube.com` (and optionally `lapaasvoice.com`) in the cloud environment's network settings (environment menu → Edit → Network access → Allowed domains, keeping "Allow package managers" ticked). No cost.
+**To unblock permanently:** allow `youtube.com`, `www.youtube.com` and `lapaasvoice.com` in the cloud environment's network settings (environment menu → Edit → Network access → Allowed domains, keeping "Allow package managers" ticked). No cost.

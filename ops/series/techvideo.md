@@ -34,6 +34,9 @@ Written to `production/queue/PKG-techvideo-<YYYYMMDD>/` in the layout of `produc
 6. **Manual-upload package** for each platform: title; platform-specific caption (YouTube description with sources and chapters for B; Reels/TikTok captions; X text ≤ 280); hashtags (5–8; #TechUpdate #TwoMarketLedger plus topic tags); thumbnail brief; playlist; suggested publishing time (7:30 PM Melbourne today); the `Ref: <contentId>` line.
 Lint the scripts and captions once (`tools/preflight.py --lint`).
 
+## Device for 4 Dec and until Windows qualifies
+Packages set `preferredDevice: "mac"` on both outputs (Claude Code on the Mac). Vertical and landscape versions come from the same verified package.
+
 ## Wednesday: also the Everyday AI package
 The Wednesday run also writes the following Sunday's Everyday AI package (`ops/series/everydayai.md`) to `production/queue/PKG-everydayai-<YYYYMMDD>/` (evergreen, `expiresAt` null, release Sunday 7:30 PM, `backupAfter` Sunday 3:00 PM), after checking the queue, `content/history.json` and Buffer history for repeats. Episode 1 (6 Dec) already exists.
 
