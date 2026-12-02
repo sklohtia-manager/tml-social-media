@@ -1,5 +1,7 @@
 # Two Market Ledger: authoritative publishing and editorial policy (v3.1, 28 November 2026)
 
+> **Schedule update, 3 Dec 2026 (founder Master Workflow Revision v3.0): `ops/MEDIA_STRATEGY_V3.md` governs all daily news and technology schedules.** The Morning (9:30 AM), Tech Update Daily (1:00 PM) and Evening (7:30 PM) editions are replaced by one **TML Daily Brief at 6:30 PM** (`ops/series/brief.md`, 3–5 stories, run 4:30 PM, research budget 10 fetches / 4 searches) and a **Mon/Wed/Fri 7:30 PM Tech Update video** (`ops/series/techvideo.md`). The 3:15 PM education edition is unchanged. Everything below about evidence, the ladder, language, compliance and verification still applies; read "three daily editions" as the Daily Brief plus the 3:15 PM edition, and "Evening run" reports as the Daily Brief run.
+
 **Owner directives, 28 Nov 2026 (daily publishing; global news coverage).** This is the single policy for the three daily editions (9:30 AM Morning, 3:15 PM Ready/Education, 7:30 PM Evening; Australia/Melbourne, every day including weekends and public holidays) and for every platform and workflow that researches or publishes news or education. Where any other file conflicts with it, **this file wins**; the founding principles and the compliance rules in `policy/FINANCIAL_CONTENT_RULES.md` (as amended by the 28 Nov directives) still apply in full. An edition is complete only when it is scheduled or published to Instagram, Facebook and X **and its status is verified**.
 
 ## 0. What Two Market Ledger is

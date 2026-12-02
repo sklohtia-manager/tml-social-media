@@ -1,5 +1,7 @@
 # Scheduled run procedure: Two Market Ledger social editions (v2, 28 Nov 2026)
 
+> **3 Dec 2026:** series in use are `brief` (6:30 PM Daily Brief, `ops/series/brief.md`) and `ready` (3:15 PM). `ops/MEDIA_STRATEGY_V3.md` governs schedules. The Daily Brief's research budget is 10 page fetches and 4 web searches (one run replaces three).
+
 **Authority:** `ops/PUBLISHING_POLICY.md` is the single publishing policy; it overrides anything here or in `ops/series/*.md` that conflicts. Read in this order, once: `.claude/skills/tml-social-media/SKILL.md` (v1.0 plus the 28 Nov owner decision), `ops/PUBLISHING_POLICY.md`, this file, `ops/series/<series>.md`. The founding principles (`policy/FOUNDING_PRINCIPLES.md`) and `policy/FINANCIAL_CONTENT_RULES.md` compliance rules apply in full.
 
 Never: post to LinkedIn or any channel other than the three in `ops/config.json`; personal profiles; purchase anything or change Buffer or channel settings; modify other scheduled tasks or any other repository; publish private family/user investment information or paid materials; use photos, third-party graphics, regulator logos or images of real people; touch private My Ledger data.
@@ -36,7 +38,7 @@ Never: post to LinkedIn or any channel other than the three in `ops/config.json`
 
 ## 4. Images
 - Choose the topic key in `ops/topic-cards.json` whose title accurately describes the post (there is no generic "explainer" card: the legacy `card-*-explainer-*` files are retired and must not be used). Three variants per topic (`""` forest, `-v2` charcoal, `-v3` warm white); use the variant not used longest; never the same topic+variant twice in 7 days in any series.
-- URLs: `https://raw.githubusercontent.com/sklohtia-manager/tml-social-media/main/images/cards/card-<edition>-<topic><variant>-feed.jpg` (Instagram, Facebook) and `…-x.jpg` (X), where `<edition>` is `morning`, `ready` or `evening`. Confirm both files exist in the clone. altText: "Two Market Ledger <series label> card: <topic title>."
+- URLs: `https://raw.githubusercontent.com/sklohtia-manager/tml-social-media/main/images/cards/card-<edition>-<topic><variant>-feed.jpg` (Instagram, Facebook) and `…-x.jpg` (X), where `<edition>` is `brief` (TML Daily Brief, all topics including `tech-*`) or `ready` (legacy: `morning`, `evening`, `tech`). Confirm both files exist in the clone. altText: "Two Market Ledger <series label> card: <topic title>."
 - Do not upload or render other images (scheduled runs cannot push to GitHub). A missing card: choose the next closest accurate topic; only if none fits, notify.
 
 ## 5. Publish

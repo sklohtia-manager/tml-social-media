@@ -1,5 +1,7 @@
 # The Ledger Evening Recap: 7:30 PM (FE-01)
 
+> **SUPERSEDED on 3 Dec 2026** by the TML Daily Brief (6:30 PM, `ops/series/brief.md`) under `ops/MEDIA_STRATEGY_V3.md`. The routine is disabled, not deleted. Kept for history and for the Sunday weekly report format.
+
 **Scope (global; owner directive 28 Nov 2026):** the 2–4 most significant verified economic, business, technology and geopolitical-with-economic-consequence developments of the day from anywhere (all regions and topics in `ops/PUBLISHING_POLICY.md` §0–1), with particular relevance to Australian and Indian audiences; positive and negative stories. A credible attributed report is enough for routine facts; disputed or sensitive claims need independent corroboration. No major Australian item is never a reason to hold.
 - Drop any item that cannot be verified (the item, not the edition).
 - If fewer than 2 verify, publish a single-story recap; if none verifies, move down `ops/PUBLISHING_POLICY.md` §1 (tier B dated, tier C weekly summary, tier D labelled "EDUCATIONAL EXPLAINER" via `ops/templates/explainer.md`). Never hold the edition for lack of news.

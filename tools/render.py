@@ -3,7 +3,7 @@
 
 Usage: python3 tools/render.py spec.json OUTDIR
 spec = {
-  "edition": "morning" | "ready" | "evening" | "tech",
+  "edition": "morning" | "ready" | "evening" | "tech" | "brief",
   "date": "2026-11-26",
   "slug": "inflation-october",
   "headline": "Australia's annual inflation rose to 4.9% in October",
@@ -42,7 +42,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 FOREST, CHARCOAL, GOLD, WARM = "#153D2E", "#202622", "#B89A55", "#F8F7F2"
 LABELS = {"morning": "THE LEDGER MORNING", "evening": "THE LEDGER EVENING RECAP",
-          "ready": "FINANCIAL EDUCATION", "tech": "TECH UPDATE"}
+          "ready": "FINANCIAL EDUCATION", "tech": "TECH UPDATE", "brief": "TML DAILY BRIEF"}
 SIGNATURE = "Are you financially ready for tomorrow?"
 BANNED = re.compile(r"\b(buy now|sell now|don't miss out|once[- ]in[- ]a[- ]lifetime|guaranteed|sure[- ]shot|multibagger|"
                     r"penny stock|get[- ]rich|double your money|fast money|quick money|easy money|intraday|day trading|"

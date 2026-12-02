@@ -1,5 +1,7 @@
 # Tech Update Daily: 1:00 PM (run 12:30 PM; owner directive 29 Nov 2026; ACTIVATION APPROVED 29 Nov 2026, first run Mon 30 Nov)
 
+> **SUPERSEDED on 3 Dec 2026** by the Mon/Wed/Fri Tech Update video (`ops/series/techvideo.md`) and the daily technology story in the TML Daily Brief (`ops/series/brief.md`), under `ops/MEDIA_STRATEGY_V3.md`. The 1:00 PM routine is disabled, not deleted.
+
 Additional daily series; the Morning (9:30 AM), 3:15 PM and Evening (7:30 PM) series are unchanged. Policy: `ops/PUBLISHING_POLICY.md` v3.1 (ladder, evidence, language, lean workflow) applies in full. Channels: Instagram, Facebook, X only. LinkedIn is excluded (locked personal profile on the free plan; owner decision needed; no purchase). Weekends and public holidays are covered.
 
 **Audience and purpose:** ordinary Australians learning about technology, AI, agentic AI, automation and the future of work.

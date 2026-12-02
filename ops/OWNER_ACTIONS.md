@@ -23,3 +23,11 @@ Updated 27 Nov 2026. Items are removed when done. Completed items are not repeat
 9. **Links for published videos not yet recorded:** TML-YT-001 (all platforms), TML-YT-002 on YouTube and TikTok. This is needed so they can never be reposted.
 
 _Optional, no deadline:_ exception-email alerts from the VPS (the privacy wording already matches today's behaviour, so this isn't needed for Google).
+
+## Strategy v3.0 (added 2 Dec 2026)
+A. **Allow `www.youtube.com`** (and optionally `lapaasvoice.com`) in the cloud environment's network settings so the Lapaas Tech feed can be read (environment menu → Edit → Network access → Allowed domains; keep "Allow package managers" ticked). No cost. Until then Lapaas monitoring records "blocked".
+B. **Confirm the existing TML Tech Update YouTube playlist** (name or ID), so videos go into it and no duplicate is created.
+C. **Production machine:** confirm who renders the Mon/Wed/Fri Tech Update videos (Codex Media Studio or OpenCode on the Mac/Windows laptop) and that it reads `ops/MEDIA_STRATEGY_V3.md` and `ops/series/techvideo.md`. The cloud routine delivers the script package at 10:37 AM on those days.
+D. **Video distribution route (decision):** Instagram/Facebook Reels and X video through Buffer need a public file URL at publish time, but policy keeps unpublished videos out of the public repository. Choose: (1) manual upload from the package (current default), (2) commit the approved final file at release time, or (3) another free host you approve. YouTube public activation via the VPS worker also still needs your approval after the private test.
+E. **3:15 PM education edition:** kept daily and unchanged. Say if you want it reduced in line with "fewer repetitive daily posts".
+F. **Everyday AI:** confirm the weekly slot (proposed Sunday 7:30 PM) and the production owner.

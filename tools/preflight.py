@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Local preflight for a scheduled Two Market Ledger social run. Prints JSON; exit code 0 only if every check passes.
 
-  python3 tools/preflight.py SERIES            # morning | ready | evening
+  python3 tools/preflight.py SERIES            # brief | techvideo | ready (legacy: morning | evening | tech)
   python3 tools/preflight.py --lint FILE       # R10 / R02 wording check on a text file (exit 3 if held)
 """
 import hashlib
@@ -52,9 +52,10 @@ def main(series):
     except Exception as error:  # noqa: BLE001
         check("logo decodes", False, str(error))
     cards = json.loads((ROOT / "ops/topic-cards.json").read_text())["topics"]
-    edition = series if series in ("morning", "ready", "evening", "tech") else "morning"
+    edition = {"techvideo": "tech"}.get(series, series if series in ("morning", "ready", "evening", "tech", "brief") else "morning")
     kinds = ["feed", "x"] + (["story"] if edition == "ready" else [])
-    missing = [f"card-{edition}-{t}-{k}.jpg" for t in cards if (t.startswith("tech-") == (edition == "tech")) for k in kinds if not (ROOT / "images/cards" / f"card-{edition}-{t}-{k}.jpg").is_file()]
+    wanted = lambda t: edition == "brief" or (t.startswith("tech-") == (edition == "tech"))  # noqa: E731
+    missing = [f"card-{edition}-{t}-{k}.jpg" for t in cards if wanted(t) for k in kinds if not (ROOT / "images/cards" / f"card-{edition}-{t}-{k}.jpg").is_file()]
     check("topic cards present", not missing, f"{len(cards)} topics" if not missing else ",".join(missing[:5]))
     try:
         sys.path.insert(0, str(ROOT / "tools"))

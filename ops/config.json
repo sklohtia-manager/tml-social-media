@@ -22,7 +22,8 @@
       "hashtag": "#TheLedgerMorning",
       "projectLog": "claude/ledger-daily/log.md",
       "authority": "FE-01",
-      "duplicateWindowMinutes": 45
+      "duplicateWindowMinutes": 45,
+      "status": "SUPERSEDED 3 Dec 2026 by ops/MEDIA_STRATEGY_V3.md (routine disabled after the TML Daily Brief dry run passed; not deleted)"
     },
     "ready": {
       "run": "14:30",
@@ -37,7 +38,8 @@
         "ARE YOU FINANCIALLY READY"
       ],
       "hashtagNote": "#TMLEducation is the standard education hashtag. #AreYouFinanciallyReady is reserved for relevant preparedness campaigns (owner decision, 27 Nov 2026).",
-      "duplicateWindowMinutes": 45
+      "duplicateWindowMinutes": 45,
+      "status": "active, unchanged by strategy v3.0 (financial awareness programme)"
     },
     "evening": {
       "run": "19:00",
@@ -47,7 +49,8 @@
       "hashtag": "#TheLedgerEvening",
       "projectLog": "claude/ledger-daily/log.md",
       "authority": "FE-01",
-      "duplicateWindowMinutes": 45
+      "duplicateWindowMinutes": 45,
+      "status": "SUPERSEDED 3 Dec 2026 by ops/MEDIA_STRATEGY_V3.md (routine disabled after the TML Daily Brief dry run passed; not deleted)"
     },
     "tech": {
       "run": "12:30",
@@ -65,7 +68,80 @@
       ],
       "linkedinNote": "LinkedIn is a locked personal profile on the free Buffer plan: excluded until the owner decides (no purchase).",
       "youtubeChannelUrl": "https://www.youtube.com/@TwoMarketLedger",
-      "youtubeNote": "Verified channel URL supplied by the owner 29 Nov 2026. Include it in relevant Tech Update captions as 'Follow Two Market Ledger on YouTube'. Never claim a specific video or a Tech Update series episode is published unless confirmed in queue/manual or the worker record."
+      "youtubeNote": "Verified channel URL supplied by the owner 29 Nov 2026. Include it in relevant Tech Update captions as 'Follow Two Market Ledger on YouTube'. Never claim a specific video or a Tech Update series episode is published unless confirmed in queue/manual or the worker record.",
+      "status": "SUPERSEDED 3 Dec 2026 by ops/MEDIA_STRATEGY_V3.md (routine disabled after the TML Daily Brief dry run passed; not deleted)"
+    },
+    "brief": {
+      "run": "16:30",
+      "publish": "18:30",
+      "lastCatchUp": "19:15",
+      "label": "TML DAILY BRIEF",
+      "hashtag": "#TMLDailyBrief",
+      "projectLog": "claude/ledger-daily/log.md",
+      "authority": "Founder Master Workflow Revision v3.0 (2 Dec 2026, effective 3 Dec 2026)",
+      "duplicateWindowMinutes": 45,
+      "channels": [
+        "instagram",
+        "facebook",
+        "x"
+      ],
+      "stories": {
+        "typical": "3-5",
+        "max": 5,
+        "min": 1,
+        "note": "publish fewer rather than pad"
+      },
+      "researchBudget": {
+        "pageFetches": 10,
+        "webSearches": 4
+      },
+      "cards": "card-brief-<topic><variant>-feed.jpg / -x.jpg (all topics in ops/topic-cards.json, including tech-*)",
+      "status": "active from 3 Dec 2026",
+      "series": "ops/series/brief.md"
+    },
+    "techvideo": {
+      "days": [
+        "Mon",
+        "Wed",
+        "Fri"
+      ],
+      "run": "10:37",
+      "publish": "19:30",
+      "label": "TECH UPDATE",
+      "hashtag": "#TechUpdate",
+      "authority": "Founder Master Workflow Revision v3.0 (2 Dec 2026, effective 3 Dec 2026)",
+      "outputs": {
+        "A": {
+          "size": "1080x1920",
+          "aspect": "9:16",
+          "seconds": "60-90",
+          "contentId": "TML-EN-<YYYYMMDD>-01",
+          "platforms": [
+            "tiktok_manual",
+            "instagram_reels",
+            "facebook_reels",
+            "youtube_shorts",
+            "x"
+          ]
+        },
+        "B": {
+          "size": "1920x1080 minimum",
+          "aspect": "16:9",
+          "minutes": "4-7",
+          "contentId": "TML-EN-<YYYYMMDD>-02",
+          "platforms": [
+            "youtube"
+          ]
+        }
+      },
+      "youtubePlaylist": "existing approved TML Tech Update playlist (ID to be confirmed by the founder; never create a duplicate)",
+      "researchBudget": {
+        "pageFetches": 8,
+        "webSearches": 3
+      },
+      "releaseGate": "owner approval of the exact file (SKILL.md); a video counts as published only when the platform confirms it",
+      "status": "package routine active from Fri 4 Dec 2026; rendering on the production machine; distribution per ops/MEDIA_STRATEGY_V3.md section 6",
+      "series": "ops/series/techvideo.md"
     }
   },
   "imageBaseUrl": "https://raw.githubusercontent.com/sklohtia-manager/tml-social-media/main/",
@@ -78,5 +154,17 @@
     "reuseDays": 30,
     "newsSeriesFallback": "ladder: tier A news, B dated 24-72h, C weekly summary, D educational explainer (ops/PUBLISHING_POLICY.md); never HOLD for lack of news"
   },
-  "officialContact": "contact@twomarketledger.com"
+  "officialContact": "contact@twomarketledger.com",
+  "discovery": {
+    "lapaasTech": {
+      "channelId": "UCfhDCkEAONCjFI_cNzacAmw",
+      "channelUrl": "https://www.youtube.com/@lapaastech",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCfhDCkEAONCjFI_cNzacAmw",
+      "site": "https://lapaasvoice.com/",
+      "tool": "tools/lapaas_monitor.py",
+      "register": "content/research/lapaas-register.json",
+      "rules": "ops/LAPAAS_MONITORING.md"
+    }
+  },
+  "strategy": "ops/MEDIA_STRATEGY_V3.md (governs schedules from 3 Dec 2026)"
 }

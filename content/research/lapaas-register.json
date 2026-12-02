@@ -1,0 +1,4 @@
+{
+ "_about": "Lapaas Tech videos already reviewed as leads (ops/LAPAAS_MONITORING.md). One row per video: videoId, title, url, published, reviewedAt, leadsUsed (story headlines), tmlEditions. Updated by interactive sessions; scheduled runs also check Buffer history.",
+ "videos": []
+}

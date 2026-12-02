@@ -12,3 +12,11 @@ Read `ops/PUBLISHING_POLICY.md` first: it is the single authoritative daily publ
 
 ## Professional language and branding (owner, 28 Nov 2026, permanent)
 No automatic disclaimers on ordinary content; standing disclosures in profiles/About and on the website; mainstream-publication voice; content labels; richer graphics. Compliance and verification unchanged. See `ops/PUBLISHING_POLICY.md` §6A and `brand/PLATFORM_DISCLOSURES.md`.
+
+## Owner decision, 2 December 2026: Master Workflow Revision v3.0 (effective 3 Dec 2026; supersedes earlier daily news and technology schedules where they conflict)
+`ops/MEDIA_STRATEGY_V3.md` governs. Quality-first, video-first.
+- **One consolidated TML Daily Brief at 6:30 PM** Melbourne (research 4:30 PM, verification and production from 5:00 PM, one run) on Instagram, Facebook and X: 3–5 stories, fewer when news is thin. `ops/series/brief.md`. It replaces the 9:30 AM Morning, 1:00 PM Tech Update Daily and 7:30 PM Evening editions (disabled, not deleted) and takes over the daily operational report and the Sunday weekly report.
+- **Tech Update video, Mon/Wed/Fri 7:30 PM:** Output A vertical 60–90 s (TikTok, Reels, Shorts, X) and Output B 4–7 min YouTube, from one verified package. `ops/series/techvideo.md`. Owner approval of the exact file still applies; a video counts as published only when the platform confirms it; manual-upload packages where no authorised automation exists.
+- **Lapaas Tech** is a permanent discovery source (`ops/LAPAAS_MONITORING.md`, `tools/lapaas_monitor.py`): leads only, independently verified, original English content, attribution where meaningful, no copying, no fabricated transcripts.
+- **Unchanged:** 3:15 PM education edition; book summaries, Price of Our Choices, documentaries, phone/consumer tech, car and household finance; Everyday AI stays a separate series (one video a week target). English-first; Hindi production stays paused unless the founder approves.
+- 14-day trial 3–16 Dec 2026, review 17 Dec (`ops/TRIAL_2026-12-03_EVALUATION.md`). No new spend.

@@ -2,7 +2,9 @@
 """Rebuild the pre-rendered branded topic cards from ops/topic-cards.json (owner template rules, 27 Nov 2026).
 
 Cards carry the actual topic as the headline and one plain takeaway. No statistics (so they never go stale), no
-signature question. Usage: python3 tools/build_cards.py [--only <topic>]  (overwrites images/cards/card-*.jpg)
+signature question. Usage: python3 tools/build_cards.py [--only <topic>] [--edition <edition>]
+(overwrites images/cards/card-*.jpg). The "brief" edition (TML Daily Brief, strategy v3.0) covers every topic,
+including the tech-* topics, so the Daily Brief can use the card that fits its lead story.
 """
 import json
 import sys
@@ -16,7 +18,7 @@ import render  # noqa: E402
 VARIANTS = {"": "forest", "-v2": "charcoal", "-v3": "warm"}
 
 
-def main(only=None):
+def main(only=None, only_edition=None):
     cfg = json.loads((ROOT / "ops/topic-cards.json").read_text())
     out = ROOT / "images" / "cards"
     written = 0
@@ -25,8 +27,10 @@ def main(only=None):
             continue
         title, line = entry[0], entry[1]
         kicker = entry[2] if len(entry) > 2 else None
-        editions = ("tech",) if topic.startswith("tech-") else ("morning", "ready", "evening")
+        editions = ("tech", "brief") if topic.startswith("tech-") else ("morning", "ready", "evening", "brief")
         for edition in editions:
+            if only_edition and edition != only_edition:
+                continue
             for suffix, theme in VARIANTS.items():
                 spec = {"edition": edition, "date": "card", "dateLabel": "", "slug": topic, "headline": title, "takeaway": line,
                         "theme": theme}
@@ -44,4 +48,6 @@ def main(only=None):
 
 
 if __name__ == "__main__":
-    main(sys.argv[2] if len(sys.argv) > 2 and sys.argv[1] == "--only" else None)
+    args = sys.argv[1:]
+    opt = lambda name: args[args.index(name) + 1] if name in args and args.index(name) + 1 < len(args) else None  # noqa: E731
+    main(opt("--only"), opt("--edition"))
