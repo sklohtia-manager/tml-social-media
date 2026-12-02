@@ -15,6 +15,9 @@ shots = render.build_shots(mod, T)
 out = []
 for i, s in enumerate(shots, 1):
     e = {"id": f"S{i:02d}", "start": round(s["t0"], 2), "end": round(s["t1"], 2), "key": s["key"], "chapter": s["chapter"]}
+    if s["ov"].get("marks"):
+        e["marks"] = [round(s["t0"] + x, 2) for x in s["ov"]["marks"]]      # V4 reveal moments (absolute seconds)
+    e["beat"] = s["beat"]
     if s["kind"] == "v":
         e.update(type="screen", file=f"demos/rec/{s['key']}.mp4", licence="Original TML screen recording (own work, 2 Dec 2026)",
                  source_url="local: " + {"market": "demos/model/market_output.txt", "market_b": "demos/model/market_output.txt",

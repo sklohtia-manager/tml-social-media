@@ -1,5 +1,5 @@
-TML Windows Production Kit 1.1.0 (3 Dec 2026)
-Repository part: production/windows-kit/ (this folder, including from-mac/ and narration-profile.json) + the files listed in MANIFEST.json
-Assets part (1.0.0, unchanged): TML-Windows-Kit-1.0.0-assets.zip, sha256 6a5696d6d8ac52b06aa0d7d0f482747464dadaf55476c965f384bf3fbc26c489
-Media part (new, private, founder only): TML-Windows-Kit-1.1.0-media.zip, sha256 8395ad7a4670c1d8f20357600ec2616e16df2f93158796a0e2c53ea5cb4df60b (354,661,874 bytes; 162 files + MEDIA_MANIFEST.csv)
-Status: COMPLETE ON THE MAC SIDE. Migration is NOT complete until the acceptance test in from-mac/WINDOWS_SETUP.md passes on the Windows laptop.
+TML Windows Production Kit 1.1.1 (3 Dec 2026, WO-06)
+Repository part (this folder): from-mac/ holds the live Mac code, tests, skills, brand fonts and logo; every file in from-mac/MANIFEST_1.1.1.csv and from-mac/SHA256SUMS.txt.
+Private part (founder only, not in Git): TML-Windows-Kit-1.1.1.zip, sha256 a1468103e11abf877c7ed7a3c70c7ad8bb2fae337951ed2bf9ad21f638d4f63a (383,519,619 bytes): Kokoro model, registry database, rulebook.
+Loudness: narration stem -16 LUFS; final mix -14 LUFS on Windows (TML_FINAL_LUFS=-14, set by from-mac/setup-studio-1.1.1.ps1).
+Status: Mac side complete. Migration is complete only when the acceptance test in from-mac/WINDOWS_SETUP_1.1.1.md passes on the laptop.

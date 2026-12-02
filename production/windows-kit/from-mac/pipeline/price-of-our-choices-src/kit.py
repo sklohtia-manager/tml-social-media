@@ -367,3 +367,15 @@ class C:
         lg = _I.open(BRAND / "tml-logo-primary-white-1200.png")
         h = w * lg.height / lg.width
         self.image(lg, x - w / 2, y - h / 2, w, h, a)
+
+
+def M(i, fallback):
+    """V4: time (s from shot start) of the i-th spoken mark for this shot, else the fallback. Use as A(t, M(0, .4)) or smooth((t - M(1, 2)) / .6)."""
+    import graphics
+    m = graphics.PARAM.get("marks") or []
+    return m[i] if i < len(m) else fallback
+
+
+def SAY(t, i, fallback, dur=.35):
+    """V4: 0 -> 1 as the narrator says mark i (exact time, no compression). Use for progressive bars, numbers and labels."""
+    return ease((t - M(i, fallback)) / dur)

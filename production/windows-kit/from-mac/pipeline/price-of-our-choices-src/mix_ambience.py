@@ -1,5 +1,9 @@
 """Voice C mix (V3 section 21.9): narration + scene-matched ambience (tools/editing-toolkit), ducked about 9 dB under speech,
 J/L offsets at chapter changes, one loudness target of -16 LUFS. No score. Writes audio/<kind>/mix_master.wav (stereo)."""
+import os
+# final video master target. Mac default -16 (V3 section 21.9); the Windows kit sets TML_FINAL_LUFS=-14 (owner instruction, 3 Dec 2026). Narration stem stays -16 either way.
+FINAL_LUFS = float(os.environ.get("TML_FINAL_LUFS", "-16"))
+
 import importlib, json, os, re, subprocess, sys
 from pathlib import Path
 import numpy as np
@@ -36,12 +40,12 @@ def build(kind):
     spans = [(c["start"], c["end"]) for c in T["cues"]]
     out = P / f"audio/{kind}"
     mono = out / "mix_mono.wav"
-    mixer.build(voice, spans, mix_shots, T["total"], mono, target_lufs=-16.0, bed_db=-34, duck_db=-9)
+    mixer.build(voice, spans, mix_shots, T["total"], mono, target_lufs=FINAL_LUFS, bed_db=-34, duck_db=-9)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mono), "-ac", "2", "-c:a", "pcm_s16le", str(out / "mix_master.wav")], check=True)
     beds = {}
     for m in mix_shots:
         beds[m["bed"]] = beds.get(m["bed"], 0) + 1
-    print(f"ambience mix -16 LUFS; beds {beds}; no score")
+    print(f"ambience mix {FINAL_LUFS:g} LUFS; beds {beds}; no score")
 
 
 if __name__ == "__main__":

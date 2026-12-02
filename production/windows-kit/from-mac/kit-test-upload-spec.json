@@ -1,0 +1,31 @@
+{
+ "root": "price-of-our-choices/episodes/KIT-TEST",
+ "videos": [
+  {
+   "folder": "01-ACCEPTANCE-TEST",
+   "project_id": "KIT-TEST",
+   "kind": "long",
+   "video": "price-of-our-choices/episodes/KIT-TEST/output/KIT-TEST_long_1920x1080_v1.mp4",
+   "title": "Windows kit acceptance test (not for publication)",
+   "description": "Acceptance test only.",
+   "tags": [],
+   "playlist": "",
+   "checks": {
+    "acceptance": "Windows kit 1.1.1"
+   },
+   "outstanding": [
+    "Test file: never upload"
+   ],
+   "hold": "Acceptance test, never upload",
+   "thumbnail": "price-of-our-choices/episodes/KIT-TEST/output/KIT-TEST_thumbnail.jpg",
+   "subtitles": "price-of-our-choices/episodes/KIT-TEST/build/kt01/kt01.srt",
+   "settings": {
+    "visibility": "private",
+    "made_for_kids": false
+   },
+   "publish_at": "",
+   "publish_basis": "acceptance test: never published",
+   "narration": "C-emma-humanised"
+  }
+ ]
+}

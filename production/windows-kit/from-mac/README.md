@@ -1,4 +1,35 @@
-# From the Mac: TML Media Studio export for Windows (kit 1.1.0, WO-06)
+# From the Mac: TML Media Studio export for Windows (kit 1.1.1, WO-06, 3 December 2026)
+
+**1.1.1 is the current export.** Start with `WINDOWS_SETUP_1.1.1.md` and `setup-studio-1.1.1.ps1`. Every file below this folder is listed with its SHA-256 in `MANIFEST_1.1.1.csv` and `SHA256SUMS.txt`.
+
+## Requested items: where each one is
+| Item | Status | Path (under `production/windows-kit/`) |
+|---|---|---|
+| narration-profile.json (C-emma-humanised, model hashes) | transferred | `narration-profile.json` |
+| voice_profiles.json (approved: `C-emma-humanised`; byte-identical to the Mac) | transferred | `from-mac/tools/narration/voice_profiles.json` |
+| narrate_profile.py, kokoro_tts.py, patch.py | transferred | `from-mac/tools/narration/` |
+| registry.py (+ test, README) | transferred | `from-mac/tools/visual-registry/` |
+| Registry **data** (`visual_assets.sqlite`, 33.6 MB, 5,463 assets with Mac file paths) | **not in Git** (private record): private ZIP `TML-Windows-Kit-1.1.1.zip`, `registry/` | — |
+| mixer.py (and ambience, grade, moves, phrases) | transferred | `from-mac/tools/editing-toolkit/` |
+| defects.py | transferred | `from-mac/tools/media-qc/` |
+| upload_ready.py | transferred | `from-mac/tools/upload-ready/` |
+| **VISUAL_QUALITY_GATE.md** | **does not exist.** Searched the whole Mac (Documents, Desktop, Downloads) and this repository's history on 3 Dec 2026: no file by that name was ever created. The visual gates that exist are code: registry prerender/postrender, `defects.py`, `pacing_check.py` | — |
+| Acceptance and qualification tests | transferred | `from-mac/tools/visual-registry/test_registry.py`; `from-mac/pipeline/price-of-our-choices-src/{script_kt01,script_kt01s,gfx_kt01}.py`; `from-mac/examples/acceptance-test/episodes/`; Mac reference renders and pacing reports in `from-mac/examples/acceptance-reference/`; `from-mac/kit-test-upload-spec.json` |
+| Render/edit pipeline incl. V4 (`v4.py`, `pacing_check.py`) | transferred (live Mac versions, 3 Dec) | `from-mac/pipeline/price-of-our-choices-src/` |
+| Brand fonts (Inter, Source Serif 4: SIL Open Font License) and logo | transferred (new in 1.1.1) | `from-mac/brand/` |
+| Ten production skills | transferred (unchanged since 1.1.0; identical to the Mac) | `from-mac/skills/` |
+| Dependencies | transferred | `from-mac/requirements-studio.txt`, `from-mac/requirements-asr.txt` |
+| Kokoro model files (325 MB) | **not in Git** (model): private ZIP, or `onnx-community/Kokoro-82M-ONNX`; hashes enforced | — |
+| Loudness | -16 LUFS narration stem; **-14 LUFS final mix on Windows** via `TML_FINAL_LUFS` | `from-mac/AUDIO_LOUDNESS_STANDARD.md` |
+
+Known issue, unchanged from 1.1.0: `pipeline/price-of-our-choices-src/precheck.py` has a syntax error on the Mac too (line 29) and no script calls it; ignore it.
+`test_registry.py` now generates its own test clips when the Mac's AI-C footage is absent (Windows); verified 3 Dec: PASS without footage (twice) and PASS on the Mac with real footage.
+
+`setup-studio.ps1` and `WINDOWS_SETUP.md` are the 1.1.0 versions, kept for the record; do not use them.
+
+---
+
+## Kit 1.1.0 notes (superseded)
 
 Exported by Claude Code on the Mac, 3 December 2026, between renders. Text only: no secrets, no founder-private files, no rendered media, no models.
 

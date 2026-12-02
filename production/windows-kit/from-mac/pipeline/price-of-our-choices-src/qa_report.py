@@ -1,5 +1,6 @@
 """Write <ID>_quality_assurance_report.md for one finished version (keeps the previous report as _<prev>.md).
 usage: qa_report.py PROJECT KIND VERSION PREV_VERSION        (needs output/<ID>_defects_<VERSION>.json from gate_render.sh)"""
+import os
 import json, shutil, sys, os
 from pathlib import Path
 
@@ -32,7 +33,7 @@ rep.write_text(f"""# {pid} quality assurance report ({ver})
 |---|---|
 | File | `{mp4.name}`: {q['duration']} s, {q['video']}, {q['audio']} |
 | Decode | {q['decode']} |
-| Loudness / true peak | {q['lufs']} LUFS / {q['true_peak']} dBTP (target about -16 LUFS) |
+| Loudness / true peak | {q['lufs']} LUFS / {q['true_peak']} dBTP (target {os.environ.get('TML_FINAL_LUFS', '-16')} LUFS final mix) |
 | Defect gate (`tools/media-qc/defects.py`) | {g['result']}{(' (warnings: ' + '; '.join(w['detail'] for w in g.get('warnings', [])) + ')') if g.get('warnings') else ''} |
 | Subtitles (also burned in) | {q['subtitle_cues']} cues, {q['overlaps']} overlaps, max {q['max_lines']} lines, median {q['median_cps']} cps, {q['cues_over_22cps']} over 22 cps; timed from recogniser word timings |
 | Speech recogniser | {' · '.join(asr) or 'not recorded'} (not a listening check) |

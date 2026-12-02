@@ -27,11 +27,24 @@ import graphics
 
 
 # ---------------------------------------------------------------- timeline
-def build_shots(mod, T):
+def build_shots(mod, T, words=None):
+    import v4
+    if words is None:
+        words = v4.load_words(P, mod.__name__[len("script_"):])
     shots, bi = [], 0
     for ci, ch in enumerate(mod.CHAPTERS):
         for b in ch["beats"]:
             w = T["beats"][bi]
+            if v4.uses_v4(b):                      # narration-driven editing V4: cuts and reveals on spoken words
+                ws = v4.beat_words(T, words, bi)
+                for (s, ov), (t, e) in zip(b["shots"], v4.anchored(b, w, ws)):
+                    kind, key = s.split(":")
+                    ov = dict(ov)
+                    if "marks" in ov:
+                        ov["marks"] = v4.marks(ov, t, ws)
+                    shots.append(dict(kind=kind, key=key, ov=ov, t0=t, t1=e, chapter=ci, beat=bi, title=ch["title"]))
+                bi += 1
+                continue
             weights = [1.35 if s.startswith("g:") else 1.0 for s, _ in b["shots"]]
             t = w["start"]
             for (s, ov), k in zip(b["shots"], weights):
