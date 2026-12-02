@@ -178,7 +178,7 @@
       "register": "content/research/lapaas-register.json",
       "rules": "ops/LAPAAS_MONITORING.md",
       "handleUrl": "https://youtube.com/@lapaastech",
-      "collector": "cloud routine 'Lapaas Tech daily collector', daily 15:52 Melbourne incl. weekends, lightweight model, environment 'Two Market Ledger'",
+      "collector": "package routine trig_01WXGX4exDUfh5sMUSvGxisf, daily 10:37 Melbourne incl. weekends (light run on Tue/Thu/Sat/Sun), environment 'Two Market Ledger'",
       "freshness": "Daily Brief uses leads only if lastRefresh < 26 h and videos published < 30 h"
     }
   },

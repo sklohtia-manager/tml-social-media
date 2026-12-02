@@ -11,6 +11,9 @@
 | Upload records (`queue/manual/`, `content/history.json`) | No playlist placement recorded for TML-YT-001/002 or the English wages episode (`dldwN1ELwIE`). |
 | Live check from cloud sessions | Not possible: `www.youtube.com` is blocked by the cloud network policy. |
 
+## Owner information (3 Dec 2026)
+The owner's screenshots show **18 distinct playlists**, including **two overlapping Tech Update playlists**; The Price of Our Choices has an English and a Hindi playlist (new documentaries use the English one). Record every playlist from the listing; recommend a consolidated structure; delete nothing, move nothing, change no visibility without approval. Until the owner chooses between the two Tech Update playlists, upload packages name both and the owner picks at upload.
+
 ## Register
 | Series | Playlist name | Playlist ID / URL | Verified | Notes |
 |---|---|---|---|---|

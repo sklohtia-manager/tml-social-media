@@ -77,7 +77,7 @@ Every production agent reads the master branding, editing and media rules first 
 | Routine | ID | State | Tested |
 |---|---|---|---|
 | TML Daily Brief, daily 4:30 PM → 6:30 PM (IG/FB/X) | `trig_01NY3TULwKV9BgRG91qhfqSe` | **Active**, first live run Thu 3 Dec | Dry run passed 2 Dec (3 stories, carousel, X thread; drafts deleted); X thread image fix applied. Lapaas blocked in its built-in environment |
-| Tech Update / Everyday AI package, Mon/Wed/Fri 10:37 AM | `trig_01WXGX4exDUfh5sMUSvGxisf` | **Active**, first run Fri 4 Dec | Test 2 Dec: push to `main` works; research **blocked** by network until the founder allows the hosts (OWNER_ACTIONS A) |
+| Tech Update / Everyday AI package Mon/Wed/Fri + daily Lapaas refresh, every day 10:37 AM | `trig_01WXGX4exDUfh5sMUSvGxisf` | **Active**: light Lapaas run Thu 3 Dec; first package Fri 4 Dec | Test 2 Dec: push to `main` works; research **blocked** by network until the founder allows the hosts (OWNER_ACTIONS A) |
 | The Ledger Morning 9:30 AM | `trig_01CYJmXQrTzB7cJywAcnTps5` | Disabled | — |
 | 3:15 PM financial education | `trig_01VbAYAKk19zNcHoFP9dT4yq` | Disabled (discontinued) | — |
 | Ledger Daily Morning / Evening Edition (draft-only) | `trig_01R645GwFPoepsGoou6bnnQx`, `trig_017M5bmRUrGn82TvdSKcVH1s` | Disabled | — |
