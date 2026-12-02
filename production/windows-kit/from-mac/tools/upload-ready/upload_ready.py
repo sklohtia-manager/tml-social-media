@@ -38,6 +38,19 @@ def text(v, status):
     return "\n".join(lines) + "\n"
 
 
+def quality_v5(video):
+    """Standard V5 (3 Dec 2026): the post-render quality record written by editorial_qa.py beside the video. A video is
+    READY_TO_PUBLISH only when technical and editorial checks (automated + signed per-shot review) all passed for this exact file."""
+    v = Path(video).resolve()
+    q = v.parent / f"{v.stem}.v5_quality.json"
+    if not q.exists():
+        return dict(overall="NOT_READY", reason="no V5 quality record (run editorial_qa.py)")
+    r = json.loads(q.read_text())
+    if r.get("sha256") != sha(v):
+        return dict(overall="NOT_READY", reason="V5 quality record is for a different version of this file (re-run editorial_qa.py)")
+    return {k: r.get(k) for k in ("overall", "technical", "editorial_automated", "editorial_review", "reviewer", "sha256")}
+
+
 def build(spec_path):
     spec = json.loads(Path(spec_path).read_text())
     root = Path(spec["dir"]).resolve() if spec.get("dir") else Path(spec["root"]).resolve() / "UPLOAD-READY"
@@ -73,13 +86,17 @@ def build(spec_path):
             digest = sha(dst)
             assert digest == sha(src)
             files[r] = dict(name=dst.name, source=str(src), sha256=digest, bytes=dst.stat().st_size)
-        (d / TXT).write_text(text(v, "AWAITING OWNER APPROVAL. Do not upload yet."))
+        q5 = quality_v5(v["video"])
+        (d / TXT).write_text(text(v, "AWAITING OWNER APPROVAL. Do not upload yet. V5 quality: " + (
+            "READY_TO_PUBLISH (technical and editorial checks passed)" if q5["overall"] == "READY_TO_PUBLISH" else
+            f"NOT READY ({q5.get('reason') or 'technical ' + str(q5.get('technical')) + ', editorial ' + str(q5.get('editorial_automated')) + ', review ' + str(q5.get('editorial_review'))})")))
         man = dict(schema="tml.upload-ready/1", project_id=v["project_id"], kind=v["kind"], status="awaiting_owner_approval",
                    approval=dict(status="pending", approved_by=None, approved_at=None, approved_sha256=None),
                    built_at=dt.datetime.now().astimezone().isoformat(timespec="seconds"), files=files,
                    youtube=dict(title=v["title"], description=v["description"], tags=v["tags"], playlist=v["playlist"], settings=v["settings"]),
                    schedule=dict(recommended_publish_at=v["publish_at"], basis=v["publish_basis"], scheduled=False),
-                   checks=v["checks"], outstanding=v["outstanding"], hold=v.get("hold"), narration=v.get("narration", "not recorded"))
+                   checks=v["checks"], outstanding=v["outstanding"], hold=v.get("hold"), narration=v.get("narration", "not recorded"),
+                   quality_v5=q5)
         (d / MAN).write_text(json.dumps(man, indent=2) + "\n")
         print("packaged", v["project_id"], "->", d)
     if not queue:      # a queue carries one status note at its top level instead
@@ -99,6 +116,9 @@ def approve(folder, by):
     now = fingerprint(d, man)
     if any(now[r] != man["files"][r]["sha256"] for r in ROLES):
         sys.exit("files differ from the manifest; rebuild the package first")
+    q5 = quality_v5(man["files"]["video"]["source"])        # Standard V5: never approve a video that is not READY_TO_PUBLISH
+    if q5["overall"] != "READY_TO_PUBLISH" or q5.get("sha256") != man["files"]["video"]["sha256"]:
+        sys.exit(f"not READY_TO_PUBLISH under Standard V5: {q5.get('reason') or q5}. Finish the technical and editorial checks first.")
     if not sys.stdin.isatty():
         sys.exit("approval must be typed by the owner in a terminal")
     if input(f"Type {man['project_id']} to approve it for publishing: ").strip() != man["project_id"]:

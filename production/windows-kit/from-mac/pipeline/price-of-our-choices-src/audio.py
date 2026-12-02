@@ -120,7 +120,7 @@ def narrate_profile_c(kind, mod, out):
             beats.append(dict(index=bi, chapter=ci, start=b0, end=t))
             bi += 1
         print("chapter", ci, ch["title"], f"{t:.1f}s", flush=True)
-    silence(1.5)   # calm ending: at least 1.5 s of picture after the last spoken word
+    silence(getattr(mod, "END_HOLD", 1.5))   # calm ending (default 1.5 s); a script may set END_HOLD (OS-01 V3: logo about 2 s, owner)
     wav_write(out / "narration_raw.wav", np.concatenate(parts))
     # highpass only, then one gain change to -16 LUFS (no compressor, no loudnorm dynamics)
     run("ffmpeg", "-y", "-i", out / "narration_raw.wav", "-af", "highpass=f=70", "-c:a", "pcm_s16le", out / "narration_hp.wav")

@@ -90,7 +90,9 @@ def video_frames(s, W, H, count):
 
 def clip_path(key):
     import os
-    hits = sorted(Path(os.environ.get("TML_FOOTAGE_DIR", P / "assets/footage")).glob(f"{key}_pixabay-*.mp4"))
+    d = Path(os.environ.get("TML_FOOTAGE_DIR", P / "assets/footage"))
+    # 3 Dec 2026: licensed archival clips (built by archival_os01.py from Wikimedia Commons sources with recorded licences)
+    hits = sorted(d.glob(f"{key}_pixabay-*.mp4")) + sorted(d.glob(f"{key}_archival-*.mp4"))
     if not hits:
         raise SystemExit(f"missing footage: {key}")
     return hits[0]
@@ -117,6 +119,8 @@ def clip_frames(s, W, H, count):
     x = SHORT_X.get(s["clip"], .5) if H > W else .5
     vf = (f"{slow}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}:(iw-{W})*{x}:(ih-{H})*0.5,"
           f"fps={FPS},eq=contrast=1.05:saturation=0.88:gamma={LIFT.get(s['clip'], 1.0)},colorbalance=rs=0.045:gs=0.012:bs=-0.04:rm=0.02:bm=-0.025,vignette=PI/5,setsar=1")
+    if "_archival-sa-" in path.name:      # CC BY-SA archival still: shown as published (no crop, grade or vignette)
+        vf = f"{slow}scale={W}:{H},fps={FPS},setsar=1"
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-stream_loop", "-1", "-ss", f"{off:.2f}", "-i", str(path), "-an",
                           "-vf", vf, "-frames:v", str(count), "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
     last = None

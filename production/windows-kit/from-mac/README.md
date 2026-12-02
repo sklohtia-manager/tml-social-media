@@ -1,6 +1,19 @@
-# From the Mac: TML Media Studio export for Windows (kit 1.1.1, WO-06, 3 December 2026)
+# From the Mac: TML Media Studio export for Windows (kit 1.1.2, Production Standard V5, 3 December 2026)
 
-**1.1.1 is the current export.** Start with `WINDOWS_SETUP_1.1.1.md` and `setup-studio-1.1.1.ps1`. Every file below this folder is listed with its SHA-256 in `MANIFEST_1.1.1.csv` and `SHA256SUMS.txt`.
+**1.1.2 is the current export.** Setup is unchanged: `WINDOWS_SETUP_1.1.1.md` and `setup-studio-1.1.1.ps1` (it copies the whole pipeline, so the V5 tools install with it). Every file below this folder is listed with its SHA-256 in `MANIFEST_1.1.2.csv` and `SHA256SUMS.txt` (`MANIFEST_1.1.1.csv` is kept as the record of 1.1.1).
+
+## 1.1.2: Production Standard V5 (read `PRODUCTION_STANDARD_V5.md`)
+| File | What changed |
+|---|---|
+| `pipeline/price-of-our-choices-src/storyboard.py` | **new**: pre-render storyboard and visual-coverage gate (essential imagery, progressive figures, holds, coverage, timestamps); blocks the render on FAIL |
+| `pipeline/price-of-our-choices-src/editorial_qa.py` | **new**: independent post-render editorial QA measured on the MP4; per-shot signed review; writes the READY_TO_PUBLISH record |
+| `pipeline/price-of-our-choices-src/gate_render.sh` | runs both V5 gates; `pipefail` so a failing step stops the gate |
+| `pipeline/price-of-our-choices-src/render.py`, `manifest.py` | licensed archival clips (`*_archival-*.mp4` with a licence sidecar `.json`); CC BY-SA clips shown unaltered |
+| `pipeline/price-of-our-choices-src/audio.py` | optional per-script `END_HOLD` (default unchanged, 1.5 s) |
+| `tools/upload-ready/upload_ready.py` | `approve` refuses any video that is not READY_TO_PUBLISH under V5 (`ready` for n8n unchanged) |
+| `tests/test_v5_regression.py` | the Mac regression benchmarks (PC-06, OS-01); needs Mac renders, reference only on Windows |
+
+Tested on the Mac before export: regression ALL EXPECTATIONS MET (PC-06 v1 and OS-01 v4 FAIL; PC-06 V4 sample and OS-01 v7 pass); gate stops a failing plan before rendering; full gated render PASS (PC-17-S v3); approve refuses NOT_READY and tampered records; KIT-TEST-S storyboard 0 FAIL.
 
 ## Requested items: where each one is
 | Item | Status | Path (under `production/windows-kit/`) |

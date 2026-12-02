@@ -26,9 +26,14 @@ for i, s in enumerate(shots, 1):
                                          "reminders": "demos/workflow/reminders.py"}.get(s["key"], "demos/"))
     elif s["kind"] == "c":
         f = render.clip_path(s["key"])
-        pid = f.stem.rsplit("pixabay-", 1)[1]
-        e.update(type="footage", file=str(f.resolve()), provider_key=f"pixabay:{pid}", licence="Pixabay Content License",
-                 source_url=f"https://pixabay.com/videos/id-{pid}/")
+        if "_archival-" in f.name:          # 3 Dec 2026: licensed archival clip; its licence sidecar is mandatory
+            side = json.loads(f.with_suffix(".json").read_text())
+            e.update(type="footage", file=str(f.resolve()), provider_key=side["provider_key"], licence=side["licence"],
+                     source_url=side["source_url"], attribution=side["attribution"])
+        else:
+            pid = f.stem.rsplit("pixabay-", 1)[1]
+            e.update(type="footage", file=str(f.resolve()), provider_key=f"pixabay:{pid}", licence="Pixabay Content License",
+                     source_url=f"https://pixabay.com/videos/id-{pid}/")
     elif s["key"].startswith("end_card") or s["key"] in ("s1_end", "s2_end"):
         e.update(type="brand", licence="TML branding (exempt)")
     else:
