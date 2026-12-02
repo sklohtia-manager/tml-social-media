@@ -90,7 +90,10 @@ def eligible(data, out, agent, device, agents):
     ag = agents["agents"].get(agent)
     if not dev or not ag:
         return False, f"unknown agent/device {agent}/{device}"
-    if out["format"] not in dev["formats"] and not out.get("qualificationTest"):
+    owner = agents.get("seriesOwnership", {}).get(data.get("series"))
+    if owner and owner != device:
+        return False, f"series {data.get('series')} is owned by {owner}; {device} must not duplicate it"
+    if out["format"] not in dev["formats"] and not out.get("qualificationTest") and owner != device:
         return False, f"{device} is not qualified for {out['format']} ({dev['status']})"
     if data.get("expiresAt") and now() > datetime.fromisoformat(data["expiresAt"]):
         return False, "package expired (news no longer fresh)"

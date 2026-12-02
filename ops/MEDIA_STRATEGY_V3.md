@@ -66,7 +66,7 @@ Independent financial education, economic news and technology education; no pers
 | **OpenCode** (local, backup) | Takes a package only after its `backupAfter` time if Claude Code hasn't; routine file processing |
 | Ollama (production machine) | First-pass classification and duplicate detection where the machine runs it |
 | Codex Media Studio | Existing series it already produces (book summaries, documentaries, financial awareness); not duplicated |
-| Windows laptop | Routine short-form technology videos after passing the qualification test (`production/README.md`) |
+| Windows laptop | **Owns the Everyday AI Sunday series** (founder, 3 Dec 2026); other routine short-form after passing the qualification test (`production/README.md`). Kit: `production/windows-kit/` |
 | Mac | Higher-quality long-form production |
 Every production agent reads the master branding, editing and media rules first (`production/README.md`, enforced by `prodqueue.py claim --rules-read`). No computer is assumed online; the queue holds packages until an eligible agent claims them, and one claim per content ID prevents double production. No subscriptions, API credits or new services without approval. One consolidated daily research run replaces three separate runs.
 

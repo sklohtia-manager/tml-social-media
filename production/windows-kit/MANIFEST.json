@@ -1,0 +1,201 @@
+{
+ "kit": "TML Windows Production Kit",
+ "version": "1.0.0",
+ "built": "2026-12-03",
+ "status": "partial (Mac-only items pending, see README)",
+ "repositoryFiles": [
+  {
+   "path": "CLAUDE.md",
+   "bytes": 5354,
+   "sha256": "af4366f4a22d55ed19a7c4fa2da00b2e8d7030bf35117e2c770a2fe2cd49e6ee",
+   "purpose": "Repository instructions (all agents)"
+  },
+  {
+   "path": ".claude/skills/tml-social-media/SKILL.md",
+   "bytes": 30532,
+   "sha256": "5f9c8c4e21d0bba6c7797dff428c8045bb02fdd874913edcbeb173a4c45da21a",
+   "purpose": "Social media operating policy (the only production skill held in Git)"
+  },
+  {
+   "path": "policy/FOUNDING_PRINCIPLES.md",
+   "bytes": 2557,
+   "sha256": "95a6245a37a0e21a2c59c15b7ef6640322ed58e1fdc01ee0b1dd8581650380e7",
+   "purpose": "Founding principles (mandatory)"
+  },
+  {
+   "path": "policy/FINANCIAL_CONTENT_RULES.md",
+   "bytes": 14151,
+   "sha256": "4cf072c985b15156c8ee30c83d6256e1dc0ab73f5b5de22108d89c6a3b4a71e8",
+   "purpose": "Financial content rules (mandatory)"
+  },
+  {
+   "path": "policy/EDITORIAL_POLICY.md",
+   "bytes": 3425,
+   "sha256": "076f5b0cef2579528e8eb824a687ad8e606733f9a6eaa252a871ef4ae7a15352",
+   "purpose": "Editorial policy"
+  },
+  {
+   "path": "brand/LOGO_USAGE.md",
+   "bytes": 1105,
+   "sha256": "748776bcd3b1b17f4fa6acdd25fe1d346e509efd18df04c4472d176067dc19cd",
+   "purpose": "Logo rules"
+  },
+  {
+   "path": "brand/PLATFORM_DISCLOSURES.md",
+   "bytes": 1951,
+   "sha256": "d64d941f3a06eae6a2da877fb16e1db5a30999f48e7f01e8d31d85adf73726a5",
+   "purpose": "Standing disclosures"
+  },
+  {
+   "path": "ops/MEDIA_STRATEGY_V3.md",
+   "bytes": 12361,
+   "sha256": "8c60f3e12621128b01883e97ef40ebb4af283b78b9ade10b0506cbff4fc3cb54",
+   "purpose": "Governing media strategy (schedules; section 7 standards summary)"
+  },
+  {
+   "path": "ops/PUBLISHING_POLICY.md",
+   "bytes": 15473,
+   "sha256": "bb484843c53c37630dc2260f293a068ae38913d840302a570678a459c4972518",
+   "purpose": "Publishing and evidence policy"
+  },
+  {
+   "path": "ops/MEDIA_STUDIO_HANDOFF.md",
+   "bytes": 7365,
+   "sha256": "37fa39419dccb987a66fc4bf2accf16324c399d0f16c689265f91670fbb7ccbf",
+   "purpose": "Export contract, manifest, content IDs, file limits"
+  },
+  {
+   "path": "ops/MODEL_EXPLAINER.md",
+   "bytes": 1932,
+   "sha256": "a94e785bce382313ce967474a03b06cd43a1898b3558ee73b71b34917efa767a",
+   "purpose": "Model explainer graphic"
+  },
+  {
+   "path": "ops/templates/video_script.md",
+   "bytes": 1369,
+   "sha256": "1c723c6b7492d2008cd1aa77efd08fb8fa09383b72146c55bc16d83e8adf7aa7",
+   "purpose": "Video script template"
+  },
+  {
+   "path": "ops/series/everydayai.md",
+   "bytes": 2605,
+   "sha256": "0fc7f4a0450221c4260fb71fecabd05a2cc0efc0dad63da2ae1e5ecaf8eb52ff",
+   "purpose": "Everyday AI series (owned by Windows)"
+  },
+  {
+   "path": "ops/series/techvideo.md",
+   "bytes": 7055,
+   "sha256": "93da02b90a2aac1ab6f299603c4048bee0b9e611b3365e801283a5e66ee4e85e",
+   "purpose": "Tech Update series"
+  },
+  {
+   "path": "production/README.md",
+   "bytes": 7190,
+   "sha256": "c64f9ddc2c0cbd1ab10ebc5b8347447a38c476d7cef45f9efd0c42864343df93",
+   "purpose": "Production queue protocol, quality gate, provisional audio standard"
+  },
+  {
+   "path": "production/WORK_ORDERS.md",
+   "bytes": 4239,
+   "sha256": "3b99106a6e0f90b38ccf04b599980fc7c5e4a6b5b793f24a574052860d00ce89",
+   "purpose": "Open work orders"
+  },
+  {
+   "path": "production/agents.json",
+   "bytes": 1457,
+   "sha256": "96f22371e0eeb0d20aa87a6b94014f25aa515732f7988f898987f958ac7b4190",
+   "purpose": "Agents, devices, series ownership"
+  },
+  {
+   "path": "production/plans/2026-12_ACCELERATED_PLAN.md",
+   "bytes": 11941,
+   "sha256": "663e12046074dc112d8d02f01f2004b5b379e221a28347cf0f45dbc6723a3ea1",
+   "purpose": "Plan to 19 Dec + December roadmap"
+  },
+  {
+   "path": "tools/prodqueue.py",
+   "bytes": 10534,
+   "sha256": "15455de6b35f11b4c70b8cd927b658041ec818ddddd770c6b0b3b8573f9c9a13",
+   "purpose": "Claim/lock tool"
+  },
+  {
+   "path": "tools/video_qc.py",
+   "bytes": 7983,
+   "sha256": "b69aa9b7abb90e44f00dfd272d3ee1db73f7735b5694f036e2ff5c2a6ab9cbb0",
+   "purpose": "Technical video QC"
+  },
+  {
+   "path": "tools/master_audio.py",
+   "bytes": 2739,
+   "sha256": "30f6036c64f7c61322cffd8a7f42c14b868f046d8676373d86d19fdbff26d70f",
+   "purpose": "Reference mastering (provisional)"
+  },
+  {
+   "path": "tools/narration_bench.py",
+   "bytes": 6446,
+   "sha256": "b2711d089efa39b3cec0597bd681af3899a69fe91040638b09d3f609f78a7023",
+   "purpose": "Narration benchmark"
+  },
+  {
+   "path": "tools/hw_audit.ps1",
+   "bytes": 2705,
+   "sha256": "d0c7e6e43a022c4ab44d11e5e9f11d87d2c354a805915a5f2436c659ca6e3c0d",
+   "purpose": "Windows read-only audit"
+  },
+  {
+   "path": "tools/render.py",
+   "bytes": 15167,
+   "sha256": "ab4d8a7c31ace48d9b05c80d44337209b282886220ed8f04cac0a5458e52c101",
+   "purpose": "Branded graphic renderer (layout source)"
+  },
+  {
+   "path": "tools/render_video.py",
+   "bytes": 3594,
+   "sha256": "e6deddf8a821480bc8707e90b40972638de6048f168c5a92f278fa058e19fa23",
+   "purpose": "Branded slide video renderer (silent draft)"
+  },
+  {
+   "path": "tools/build_cards.py",
+   "bytes": 2445,
+   "sha256": "ddb53ed2f41aa752671b4d74716bc2071488e219739ea94b313be93b3d0eacd4",
+   "purpose": "Topic card builder"
+  },
+  {
+   "path": "production/benchmark/narration_test_script.txt",
+   "bytes": 804,
+   "sha256": "7c6cbc6e14f00df6baaf3caeec332ba2caf60c8d9038b13c4e5e5a01e04aea32",
+   "purpose": "Benchmark script"
+  },
+  {
+   "path": "production/windows-kit/narration-profile.TEMPLATE.json",
+   "bytes": 1255,
+   "sha256": "75dbd93854a3d757f8eb8176aea4a3c21130330ba71fea33abb4544fa7c0d481",
+   "purpose": "Emma profile template (values from the Mac)"
+  },
+  {
+   "path": "production/windows-kit/AGENTS_MEDIA_EXTRACT.md",
+   "bytes": 1279,
+   "sha256": "2906f69632833bfb433ee3606be170cf2ff631311ae3905ff8f17087bdf2be6d",
+   "purpose": "AGENTS.md media extract"
+  }
+ ],
+ "assetsZip": {
+  "name": "TML-Windows-Kit-1.0.0-assets.zip",
+  "sha256": "6a5696d6d8ac52b06aa0d7d0f482747464dadaf55476c965f384bf3fbc26c489",
+  "bytes": 4464350,
+  "contents": "brand-kit (official SVG/PNG/JPEG/icons/social incl. white single-colour, symbol, horizontal with and without tagline), fonts (Inter + OFL), primary logo + usage, approved example graphics, topic-card samples, YouTube Studio manual upload checklist + Week 1 handoff; own ASSETS_MANIFEST.json inside",
+  "delivery": "sent to the founder in the Claude app (not committed: brand-kit sources come from the private repository); Windows Claude can also take brand/ directly from two-market-ledger"
+ },
+ "missingFromMac": [
+  "Emma narration settings (fill narration-profile.TEMPLATE.json)",
+  "ten shared production skills + their scripts",
+  "central visual originality registry",
+  "Media Studio master rulebook",
+  "VISUAL_QUALITY_GATE.md",
+  "professional layout, thumbnail and reference-frame templates",
+  "Tech Update episode registry EP01-EP05",
+  "approved music and sound effects + licences",
+  "representative approved thumbnails and video examples",
+  "other Media Studio master MD files"
+ ]
+}

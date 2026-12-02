@@ -1,0 +1,17 @@
+{
+ "_about": "Approved Emma narration profile (Voice C, Humanised Emma). TEMPLATE: Claude Code on the Mac copies the APPROVED values from the Media Studio narration configuration into production/windows-kit/narration-profile.json (WO-06). Never guess or tune these on Windows; Mac and Windows must use identical values.",
+ "profileId": "voice-c-humanised-emma",
+ "engine": "kokoro",
+ "kokoroPackageVersion": "FILL FROM MAC (pip show kokoro)",
+ "modelRepoAndRevision": "FILL FROM MAC (model id + revision or file SHA-256)",
+ "backend": "FILL FROM MAC (e.g. torch CPU/MPS/CUDA or onnx)",
+ "voice": "bf_emma",
+ "langCode": "FILL FROM MAC",
+ "speed": "FILL FROM MAC",
+ "sentenceSplitting": "FILL FROM MAC (split pattern / max characters)",
+ "pauses": {"sentenceMs": "FILL", "paragraphMs": "FILL", "commaMs": "FILL", "scriptedPauseMarker": "FILL"},
+ "pronunciationRules": "FILL FROM MAC (lexicon file path in this repo, e.g. production/windows-kit/pronunciation.tsv)",
+ "nativeSampleRate": "FILL FROM MAC",
+ "mastering": "FILL FROM MAC (current approved chain); the 3 Dec proposal tools/master_audio.py stays provisional until WO-03 passes",
+ "approvedBy": "founder", "approvedOn": "FILL", "source": "TML Media Studio approved narration configuration (Mac)"
+}

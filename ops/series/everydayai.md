@@ -1,6 +1,6 @@
 # Everyday AI: Sunday 7:30 PM (founder approval 2 Dec 2026; first episode Sun 6 Dec 2026)
 
-A **separate** practical education series (never merged with Tech Update, and not the "AI Skills: Side Income & Your Second Career" series): how ordinary people can use existing AI tools in daily life. Audience: people without a technology background, parents, busy workers, older viewers, migrant families. English-first.
+**Owner: Windows Claude Code** (founder, 3 Dec 2026; enforced by `production/agents.json`; the Mac never duplicates these episodes). A **separate** practical education series (never merged with Tech Update, and not the "AI Skills: Side Income & Your Second Career" series): how ordinary people can use existing AI tools in daily life. Audience: people without a technology background, parents, busy workers, older viewers, migrant families. English-first.
 
 - **Cadence:** one useful video a week, Sunday 7:30 PM Melbourne; a second only when capacity allows. Each episode: one YouTube video (16:9, about 4–6 min, `-02`) and one vertical cut-down (1080×1920, 60–90 s, `-01`) for Shorts, Reels, X and TikTok.
 - **Preparation:** the Wednesday Tech Update package run also writes the following Sunday's Everyday AI package to `production/queue/PKG-everydayai-<YYYYMMDD>/` (evergreen, no expiry). Episode 1 was prepared interactively on 2 Dec 2026.

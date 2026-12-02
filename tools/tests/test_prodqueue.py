@@ -80,5 +80,16 @@ def test_video_qc():
         assert p.returncode == 5 and any("resolution" in f for f in out["fails"]) and any("frame rate" in f for f in out["fails"])
 
 
+def test_series_ownership():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = setup(tmp)
+        pkg = root / "production/queue/PKG-techvideo-20261204/package.json"
+        data = json.loads(pkg.read_text()); data["series"] = "everydayai"; pkg.write_text(json.dumps(data))
+        code, out = run(root, "claim", "TML-EN-20261204-02", "--agent", "claude-code", "--device", "mac", "--rules-read")
+        assert code == 3 and "owned by windows" in out["reason"], "Mac never duplicates the Windows-owned series"
+        code, out = run(root, "claim", "TML-EN-20261204-02", "--agent", "claude-code", "--device", "windows", "--rules-read")
+        assert code == 0 and out["claimed"], "the owning device may claim even before general qualification"
+
+
 if __name__ == "__main__":
-    test_queue(); test_video_qc(); print("ok")
+    test_queue(); test_video_qc(); test_series_ownership(); print("ok")
