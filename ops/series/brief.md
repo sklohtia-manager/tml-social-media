@@ -33,7 +33,7 @@ At most **10 page fetches and 4 web searches**. No parallel agents, no deep rese
 - Optional closing line "Learn. Understand. Stay Informed."; no automatic disclaimer (§6A). A specific note only where warranted (hypothetical example, our calculation, attributed forecast, tax/super/loan content).
 
 ## Dry runs (lesson of 2 Dec 2026)
-A `MODE: DRY RUN` instruction sent as the extra text of a manual "run now" arrives as a **second turn after** the scheduled prompt, so the first turn runs live. On 2 Dec this published an unplanned education edition at 7:22 PM. A dry run must put `MODE: DRY RUN` **inside the routine prompt itself** (temporarily), never only in the run-now text.
+A `MODE: DRY RUN` instruction sent as the extra text of a manual "run now" arrives as a **second turn after** the scheduled prompt, so the first turn runs live. On 2 Dec this published an unplanned education edition at 7:22 PM. A test therefore uses a first-line flag **inside the routine prompt itself**: temporarily make the prompt's first line exactly `DRYRUN=1`, run it, then remove the line. Never rely on run-now text alone.
 
 ## Duplicates and verification
 A Daily Brief already exists on a channel if a post is scheduled or sent within 45 minutes of 18:30 today or carries `TML DAILY BRIEF` today (ignore `TEST DRAFT`). Then create nothing on that channel. Leftover drafts of today's edition are converted or deleted. `get_post` every post (status `scheduled` or `sent`, no error); one bounded recovery.

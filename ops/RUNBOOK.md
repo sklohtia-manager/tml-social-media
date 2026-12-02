@@ -10,7 +10,7 @@ Never: post to LinkedIn or any channel other than the three in `ops/config.json`
 
 ## 0. Time and mode
 - `mcp__Buffer__get_account` → `currentTime` (Melbourne, with offset). Today = that date.
-- **DRY RUN** only if the task message contains "MODE: DRY RUN": every post is `saveToDraft: true` and starts `TEST DRAFT — DO NOT PUBLISH —`; no notification.
+- **DRY RUN** only if the routine prompt's first line is exactly `DRYRUN=1` (a run-now message cannot make a live run a test; see `ops/series/brief.md`): every post is `saveToDraft: true` and starts `TEST DRAFT — DO NOT PUBLISH —`; no notification.
 - **Deadlines:** the post is scheduled (`customScheduled`) for the series `publish` time, or `shareNow` between `publish` and `lastCatchUp`. After `lastCatchUp` news tiers A/B are not published late; use tier C/D (not time-sensitive) and publish it as a late edition (never another day's news).
 
 ## 1. Setup (once per run, no repeats)
