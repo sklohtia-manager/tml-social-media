@@ -1,4 +1,7 @@
 {
  "_about": "Lapaas Tech videos already reviewed as leads (ops/LAPAAS_MONITORING.md). One row per video: videoId, title, url, published, reviewedAt, leadsUsed (story headlines), tmlEditions. Updated by interactive sessions; scheduled runs also check Buffer history.",
- "videos": []
+ "videos": [],
+ "lastAttempt": "2026-12-02T23:38:02.020128+00:00",
+ "access": "blocked",
+ "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
 }
