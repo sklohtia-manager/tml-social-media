@@ -9,6 +9,7 @@
 4. `ops/templates/video_script.md`: voice, hook, labels, no automatic disclaimers.
 5. `ops/MODEL_EXPLAINER.md`: the model graphic layout.
 6. This file.
+6a. **`production/EDITORIAL_STANDARD_V5.md` (canonical editorial quality standard, effective 3 Dec 2026) and `production/EDITORIAL_QA_CHECKLIST.md`.** V5 wins over earlier editing rules on conflict; the Mac verified technical configuration stays authoritative for technical settings.
 7. On the production machine: the TML Media Studio master rulebook, the shared production skills, the visual originality registry and the approved narration configuration.
 
 **Mac and Windows use identical rules.** Both machines read the same files from this repository and identical copies of the Media Studio rules in item 7; a Windows agent never works from an older or edited copy. Quality control (`tools/video_qc.py` plus a full watch-through) is the same on both. `prodqueue.py claim` refuses to run without `--rules-read` and records which version of each repository file you read.
@@ -44,6 +45,7 @@ python3 tools/prodqueue.py update ... --state qc_passed | qc_failed --note "..."
 1. `tools/video_qc.py` PASS: H.264 yuv420p, constant 30 fps, AAC (48 kHz), short 1080×1920 (15–180 s, target 60–90 s), long ≥ 1920×1080 16:9 (target 4–7 min), faststart, loudness about −14 LUFS (−17 to −11 accepted), true peak ≤ −1 dBFS, no unexplained silences or black gaps.
 2. Watch the whole file plus the contact sheet: brand colours, logo only on warm white, Inter typography, captions accurate and in sync, names and terms pronounced correctly, text inside the safe areas, relevant visuals (no generic slideshow), sources shown where figures appear, no third-party footage, thumbnails or logos.
 3. Narration: natural English. Synthetic narration is disclosed in the description ("This video uses AI-generated narration.") and with the platform's AI-content setting.
+3a. **Editorial QA (V5, separate from technical QA):** pre-render checklist A and independent post-render checklist B in `production/EDITORIAL_QA_CHECKLIST.md`; verdict must be READY_TO_PUBLISH before `qc_passed`. Technical PASS never substitutes.
 4. `update --state qc_passed`, then the founder approves the exact file ("approve <contentId> for <time>"), then `update --state approved`.
 
 ## Audio standard (approved 3 Dec 2026, provisional until the listening test in `production/WORK_ORDERS.md` WO-03)

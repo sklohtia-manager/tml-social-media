@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TML editorial quality report (V5.0)",
+  "description": "One report per video render. Specification only: no writer or validator exists yet (EDITORIAL_STANDARD_V5.md section 15). No secrets, private IDs or licensed asset files.",
+  "type": "object",
+  "required": ["schemaVersion", "contentId", "renderId", "producedBy", "reviewedBy", "independentReview", "createdAt", "checks", "verdict"],
+  "properties": {
+    "schemaVersion": {"const": "5.0"},
+    "contentId": {"type": "string"},
+    "renderId": {"type": "string", "description": "Identifies the exact file reviewed (include SHA-256)."},
+    "fileSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "format": {"enum": ["short", "long"]},
+    "producedBy": {"type": "string", "description": "Agent and device, e.g. claude-code/windows"},
+    "reviewedBy": {"type": "string"},
+    "independentReview": {"type": "boolean", "description": "true only if reviewer is a separate agent or fresh context from the producer"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "technicalQa": {
+      "type": "object",
+      "properties": {"tool": {"const": "tools/video_qc.py"}, "result": {"enum": ["PASS", "FAIL"]}, "note": {"type": "string"}}
+    },
+    "beatSummary": {
+      "type": "object",
+      "properties": {
+        "beatCount": {"type": "integer"},
+        "maxUnchangedSeconds": {"type": "number"},
+        "overThresholdBeats": {"type": "array", "items": {"type": "object", "required": ["beatId", "seconds", "justification"], "properties": {"beatId": {"type": "string"}, "seconds": {"type": "number"}, "justification": {"type": "string"}}}}
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "result", "critical", "method"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[AB][0-9]{1,2}$", "description": "Checklist ID from EDITORIAL_QA_CHECKLIST.md"},
+          "result": {"enum": ["PASS", "FAIL", "NOT_INSPECTED", "N/A"]},
+          "critical": {"type": "boolean"},
+          "method": {"enum": ["automated", "human", "model_review"]},
+          "evidence": {"type": "array", "items": {"type": "string"}, "description": "Timestamps, frame refs, file paths relative to the package"},
+          "failureCategory": {"type": "string", "pattern": "^F[0-9]{2}$"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "defects": {
+      "type": "array",
+      "items": {"type": "object", "required": ["category", "startS", "endS", "status"], "properties": {"category": {"type": "string", "pattern": "^F[0-9]{2}$"}, "startS": {"type": "number"}, "endS": {"type": "number"}, "description": {"type": "string"}, "status": {"enum": ["open", "corrected", "blocked"]}, "attempts": {"type": "integer", "maximum": 2}}}
+    },
+    "blockers": {"type": "array", "items": {"type": "string"}},
+    "verdict": {"enum": ["READY_TO_PUBLISH", "NEEDS_CORRECTION", "BLOCKED"]}
+  },
+  "rules": [
+    "verdict READY_TO_PUBLISH requires every check with critical=true to be PASS (or N/A with a note)",
+    "NOT_INSPECTED on any critical check forces verdict != READY_TO_PUBLISH",
+    "independentReview=false forces verdict != READY_TO_PUBLISH unless the founder has accepted a documented exception",
+    "attempts per defect never exceeds 2; further failure sets status blocked"
+  ]
+}

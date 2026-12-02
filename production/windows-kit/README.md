@@ -40,3 +40,6 @@ Then bump `VERSION` to 1.1.0 and update `MANIFEST.json`.
 
 ## Rules that don't change
 Brand colours, typography, logo, narration profile and output settings are never changed independently on either machine. Quality gate: `tools/video_qc.py` + a full watch-through + founder approval of the exact file. No paid software, no model downloads beyond the approved narration engine, no rendered media or models in Git.
+
+## Kit 1.1.1 requirements added by Standard V5.0 (3 Dec 2026)
+The 1.1.1 kit (assembled by the Mac, WO-06/WO-09) must also contain, in addition to the items above: `production/EDITORIAL_STANDARD_V5.md`, `production/EDITORIAL_QA_CHECKLIST.md`, `production/schemas/*`, `production/regression/*`; the Narration-Driven Editing V4 standard and tools; the beat-manifest and quality-report tools (or a note that none were needed); the Mac-verified Emma and mastering configuration with its stated LUFS standards (narration-only and final mix); the acceptance and qualification tests; and a regression run on PC-06. Windows must pass these before it produces Everyday AI (WO-10). Private assets, licensed media and rendered video are delivered to the founder privately, never to this public repository. Add each file to `MANIFEST.json` with its SHA-256.

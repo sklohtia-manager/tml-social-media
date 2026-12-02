@@ -52,6 +52,8 @@ Ordinary working Australians, Indian-origin migrant families, people born before
 - Playlists: `ops/YOUTUBE_PLAYLISTS.md` (use the existing Tech Update playlist; never create a duplicate).
 
 ## 7. Visual and video production standards (all agents, Mac and Windows alike)
+
+**V5.0 (3 Dec 2026): `production/EDITORIAL_STANDARD_V5.md` is the canonical editorial quality standard and supersedes any conflicting editing or editorial-quality rule in this section.** Branding, licensing and privacy rules here are unchanged.
 Read `brand/LOGO_USAGE.md`, `ops/MODEL_EXPLAINER.md` and `ops/MEDIA_STUDIO_HANDOFF.md` before any render. Mandatory: approved colours (forest #153D2E, charcoal #202622, muted gold #B89A55, warm white #F8F7F2), approved logo and Inter typography, consistent identity, high-resolution sources (PNG/vector masters; no low-resolution JPEG sources), accurate captions and pronunciation, proper pacing, transitions and appropriate movement, safe text margins for vertical platforms (keep top 250 px and bottom 380 px of 1920 clear of key text), natural narration, clean audio, relevant visuals. No distorted imagery, unreadable graphics or repetitive generic slideshow templates; no new visual branding without approval. **Inspect every rendered file (visual, audio, technical) before publishing; reject failed outputs rather than publishing them.**
 
 ## 8. Financial and editorial responsibility
