@@ -12,8 +12,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-SPEC = {"short": {"size": (1080, 1920), "minS": 15, "targetS": (60, 90), "maxS": 180, "videoMbps": (10, 16)},
-        "long": {"size": (1920, 1080), "minS": 60, "targetS": (240, 420), "maxS": 900, "videoMbps": (12, 20)}}
+# File-size ceilings (founder decision 3 Dec 2026): 500 MB for Shorts, up to 2 GB for long-form masters where necessary.
+# Platform upload limits are checked separately per platform; never inflate bitrate to fill the ceiling.
+SPEC = {"short": {"size": (1080, 1920), "minS": 15, "targetS": (60, 90), "maxS": 180, "videoMbps": (10, 16), "maxMB": 500},
+        "long": {"size": (1920, 1080), "minS": 60, "targetS": (240, 420), "maxS": 900, "videoMbps": (12, 20), "maxMB": 2048}}
 AAC_MIN_KBPS = 192  # proposed output profile (Video Production Engine V1): AAC 192-320 kbps
 
 
@@ -126,8 +128,8 @@ def main(argv):
         warns.append(f"video bitrate {vbps / 1e6:.1f} Mbps outside the profile's {lo}-{hi} Mbps (check quality; never pad bitrate)")
     if abps and abps / 1000 < AAC_MIN_KBPS:
         warns.append(f"audio bitrate {abps / 1000:.0f} kbps below {AAC_MIN_KBPS} kbps")
-    if size_mb > 500:
-        fails.append(f"file {size_mb:.0f} MB (max 500)")
+    if size_mb > spec["maxMB"]:
+        fails.append(f"file {size_mb:.0f} MB (max {spec['maxMB']} MB for {fmt})")
     if not faststart(path):
         fails.append("moov atom not at the start (encode with -movflags +faststart)")
     scan = audio_scan(path) if a else {}

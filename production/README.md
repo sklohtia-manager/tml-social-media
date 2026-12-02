@@ -46,6 +46,9 @@ python3 tools/prodqueue.py update ... --state qc_passed | qc_failed --note "..."
 3. Narration: natural English. Synthetic narration is disclosed in the description ("This video uses AI-generated narration.") and with the platform's AI-content setting.
 4. `update --state qc_passed`, then the founder approves the exact file ("approve <contentId> for <time>"), then `update --state approved`.
 
+## Audio standard (approved 3 Dec 2026, provisional until the listening test in `production/WORK_ORDERS.md` WO-03)
+Narrator: Emma (Voice C, Kokoro `bf_emma`), unchanged. Lossless WAV intermediates at 48 kHz/24-bit; integrated loudness about −14 LUFS (−17 to −11 accepted); true peak ≤ −1 dBTP; final AAC 192–320 kbps at 48 kHz (measure the actual output); natural pace; consistent level across scenes (master the whole narration); no clipped sentence endings; no unnecessary or unnatural pauses; music licensed or original only, well below the narration; no aggressive noise reduction or compression. Reference tool: `tools/master_audio.py` (two-pass loudness normalisation, 70 Hz high-pass only). File size: 500 MB maximum for Shorts, up to 2 GB for long-form masters where necessary, enforced by `tools/video_qc.py`.
+
 ## Publishing (record every platform separately; published only when the platform confirms it)
 | Platform | Route today |
 |---|---|
