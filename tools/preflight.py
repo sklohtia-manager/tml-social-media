@@ -45,6 +45,11 @@ def main(series):
     for rel, needles in MUST_CONTAIN.items():
         text = (ROOT / rel).read_text() if (ROOT / rel).is_file() else ""
         check(f"content {rel}", all(n in text for n in needles), ",".join(n for n in needles if n not in text) or "ok")
+    if series == "techvideo":  # package-only run: no images are rendered or posted, so image checks don't apply
+        ok = all(c["ok"] for c in checks)
+        print(json.dumps({"preflight": "PASS" if ok else "FAIL", "series": series, "failed": [c for c in checks if not c["ok"]],
+                          "checked": len(checks), "note": "image checks skipped for the package-only techvideo run"}))
+        return 0 if ok else 2
     try:
         from PIL import Image
         logo = Image.open(ROOT / "brand/tml-logo-primary.png")

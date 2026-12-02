@@ -20,6 +20,9 @@
 | Feed URL via WebFetch | **Blocked**: `www.youtube.com` not resolvable in this session (same network policy). |
 | lapaasvoice.com | **Blocked** (proxy 403). |
 | Parser | Passed on a synthetic Atom fixture in YouTube's format (`tools/tests/test_lapaas_monitor.py`): IDs, titles, URLs, dates, chapters, views, 48 h window, register de-duplication, blocked-feed handling. Not a substitute for a live test. |
-| Scheduled-run access | Tested by the Daily Brief dry run (see the session report). Scheduled runs have reached hosts this interactive session could not (`content/research/sources.json`, 28 Nov note). |
+| Scheduled run, TML Daily Brief (2 Dec, 19:21) | **Blocked**: Python got proxy 403; WebFetch refused the feed with `robots_disallowed`. No leads used, nothing fabricated. |
+| Scheduled run, Tech Update package (2 Dec, 19:22) | **Blocked**: proxy 403 (environment "Two Market Ledger"). |
+
+Note on WebFetch: YouTube's robots rules disallow the feed path for that fetcher, so WebFetch is not a usable route even with the host allowed; the Python monitor (direct HTTP to the documented feed) is the route once `www.youtube.com` is allowed.
 
 **To unblock permanently:** allow `www.youtube.com` (and optionally `lapaasvoice.com`) in the cloud environment's network settings (environment menu → Edit → Network access → Allowed domains, keeping "Allow package managers" ticked). No cost.
