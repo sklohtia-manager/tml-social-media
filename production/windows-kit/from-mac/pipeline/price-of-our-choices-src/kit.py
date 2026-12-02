@@ -125,8 +125,24 @@ class C:
         return font(face, size * self.S, weight).getlength(s) / self.S
 
     def text(self, x, y, s, size, fill=INK, face="Inter", weight="Medium", anchor="mm", a=1.0):
-        if a > 0:
-            self.d.text(tuple(self._p((x, y))), s, font=font(face, int(size * self.S), weight), fill=self._c(fill, a), anchor=anchor)
+        if a <= 0:
+            return
+        col = self._c(fill, a)
+        f, xy = font(face, int(size * self.S), weight), tuple(self._p((x, y)))
+        if col[3] >= 255:
+            self.d.text(xy, s, font=f, fill=col, anchor=anchor)
+            return
+        # 3 Dec 2026: Pillow 11 draws text opaque whatever the fill alpha, so faint placeholders (gh) and fades showed at full
+        # strength. Draw the glyphs into a mask scaled by the alpha and paste the colour through it.
+        x0, y0, x1, y1 = self.d.textbbox(xy, s, font=f, anchor=anchor)
+        x0, y0 = max(int(x0) - 2, 0), max(int(y0) - 2, 0)
+        x1, y1 = min(int(x1) + 2, self.im.width), min(int(y1) + 2, self.im.height)
+        if x1 <= x0 or y1 <= y0:
+            return
+        m = Image.new("L", (x1 - x0, y1 - y0), 0)
+        ImageDraw.Draw(m).text((xy[0] - x0, xy[1] - y0), s, font=f, fill=col[3], anchor=anchor)
+        solid = Image.new(self.im.mode, m.size, col[:3] + ((255,) if self.im.mode == "RGBA" else ()))
+        self.im.paste(solid, (x0, y0), m)
 
     def serif(self, x, y, s, size, fill=INK, weight="SemiBold", anchor="mm", a=1.0):
         self.text(x, y, s, size, fill, "SourceSerif4", weight, anchor, a)

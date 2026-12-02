@@ -56,6 +56,10 @@ def anchored(beat, w, ws):
         if i and "at" in ov:
             starts[i] = max(find(ws, ov["at"], last) - LEAD, last + 0.5)
             last = starts[i] + LEAD
+        elif i and "after_speech" in ov:          # 3 Dec 2026: a shot that follows the beat's last spoken word (e.g. a silent end card)
+            ends = [x[2] for x in ws if x[2] is not None]
+            starts[i] = max((ends[-1] if ends else w["end"]) + float(ov["after_speech"]), last + 0.5)
+            last = starts[i]
     i = 0
     while i < n:                                   # fill unanchored shots between anchors
         j = i + 1

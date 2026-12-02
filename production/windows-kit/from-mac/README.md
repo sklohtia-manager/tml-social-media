@@ -1,6 +1,14 @@
-# From the Mac: TML Media Studio export for Windows (kit 1.1.2, Production Standard V5, 3 December 2026)
+# From the Mac: TML Media Studio export for Windows (kit 1.1.3, 3 December 2026)
 
-**1.1.2 is the current export.** Setup is unchanged: `WINDOWS_SETUP_1.1.1.md` and `setup-studio-1.1.1.ps1` (it copies the whole pipeline, so the V5 tools install with it). Every file below this folder is listed with its SHA-256 in `MANIFEST_1.1.2.csv` and `SHA256SUMS.txt` (`MANIFEST_1.1.1.csv` is kept as the record of 1.1.1).
+**1.1.3 is the current export** (1.1.2 plus two pipeline fixes, below). Setup is unchanged: `WINDOWS_SETUP_1.1.1.md` and `setup-studio-1.1.1.ps1` (it copies the whole pipeline, so the V5 tools install with it). Every file below this folder is listed with its SHA-256 in `MANIFEST_1.1.3.csv` and `SHA256SUMS.txt` (`MANIFEST_1.1.1.csv` and `MANIFEST_1.1.2.csv` are kept as records).
+
+## 1.1.3: two pipeline fixes (3 December 2026)
+| File | What changed |
+|---|---|
+| `pipeline/price-of-our-choices-src/kit.py` | **Bug fix:** Pillow 11 drew text fully opaque whatever its alpha, so faint "not yet said" placeholders (`gh()`) and text fades showed at full strength and progressive reveals showed every item at once. Text with alpha below 1 is now drawn through a mask. Fully opaque text is unchanged. |
+| `pipeline/price-of-our-choices-src/v4.py` | New optional shot option `'after_speech': seconds`: the shot starts that long after the beat's last spoken word (e.g. a silent end card). Existing scripts are unaffected. |
+
+Verified on the Mac: text at alpha 0.2 now renders at 0.2 (RGB and RGBA canvases); OS-01 V8 rendered and passed every V5 gate with both changes. Videos rendered on Windows before 1.1.3 with `gh()` placeholders should be checked by eye.
 
 ## 1.1.2: Production Standard V5 (read `PRODUCTION_STANDARD_V5.md`)
 | File | What changed |
