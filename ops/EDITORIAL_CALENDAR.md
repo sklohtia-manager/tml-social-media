@@ -1,20 +1,21 @@
 # Rolling seven-day editorial calendar
 
 ## Week Thursday 3 – Wednesday 9 December 2026 (strategy v3.0; `ops/MEDIA_STRATEGY_V3.md`)
-Real verified news always takes priority over a planned theme. Times are Melbourne local.
+Real verified news always takes priority. Times are Melbourne local. The 3:15 PM edition is discontinued; the Daily Brief is the only routine daily post.
 
-| Day | 3:15 PM education (unchanged) | 6:30 PM TML Daily Brief | 7:30 PM Tech Update video (A vertical + B YouTube) |
-|---|---|---|---|
-| Thu 3 Dec | Retirement preparedness: super concepts (`retirement-super-concepts`) | 3–5 verified stories (first edition) | — |
-| Fri 4 Dec | How events abroad reach household prices (`global-links-household`) | 3–5 verified stories | **Edition 1**: package 10:37 AM; render, inspect, approve, distribute |
-| Sat 5 Dec | Least recently used theme (`ops/series/ready.md`) | 3–5 verified stories | — |
-| Sun 6 Dec | Least recently used theme | 3–5 verified stories + Sunday weekly report | — (Everyday AI weekly slot proposed: Sunday 7:30 PM, founder to confirm) |
-| Mon 7 Dec | Least recently used theme | 3–5 verified stories | **Edition 2** |
-| Tue 8 Dec | Least recently used theme | 3–5 verified stories | — |
-| Wed 9 Dec | Least recently used theme | 3–5 verified stories | **Edition 3** |
+| Day | 6:30 PM TML Daily Brief (automated) | 7:30 PM video (local render, then publish) |
+|---|---|---|
+| Thu 3 Dec | First edition: 3–5 verified stories | — |
+| Fri 4 Dec | 3–5 verified stories | **Tech Update 1**: package 10:37 AM in `production/queue/`; render, QC, approve, publish |
+| Sat 5 Dec | 3–5 verified stories | — |
+| Sun 6 Dec | 3–5 verified stories + Sunday weekly report | **Everyday AI Ep 1**: Using ChatGPT in everyday life (`PKG-everydayai-20261206`, ready now) |
+| Mon 7 Dec | 3–5 verified stories | **Tech Update 2** |
+| Tue 8 Dec | 3–5 verified stories | — |
+| Wed 9 Dec | 3–5 verified stories | **Tech Update 3** (+ Everyday AI Ep 2 package for Sun 13 Dec) |
 
-- **Hindi videos are paused** (English-first). The trial's Hindi Shorts (Thu 3 and Sat 5 Dec) are not scheduled unless the founder approves; if Hindi resumes, the old 6:30 PM Hindi slot now clashes with the Daily Brief and needs a new time.
-- YouTube conflicts: none known for Mon/Wed/Fri 7:30 PM. Codex's YouTube calendar and the VPS worker queue are not visible from cloud routines; the production agent checks them before scheduling.
+- No video is published unfinished or below the quality gate to meet a slot; a missed slot is reported, not filled.
+- **Hindi videos are paused** (English-first). Previously proposed Hindi Shorts (Thu 3, Sat 5 Dec) are not scheduled.
+- Existing YouTube schedule: Codex's calendar and the VPS worker queue are not visible from the cloud; local agents check YouTube Studio for conflicts before scheduling.
 - 14-day trial 3–16 Dec; review 17 Dec (`ops/TRIAL_2026-12-03_EVALUATION.md`).
 
 ---

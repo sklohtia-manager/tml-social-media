@@ -11,18 +11,18 @@ Quality-first, video-first. Fewer repetitive daily posts, better video quality a
 | Daily 4:30 PM | Research and news collection (previous 24 h, including overnight international developments) | `ops/series/brief.md` | Cloud routine "TML Daily Brief" starts |
 | Daily from ~5:00 PM | Editorial verification, story selection, captions, graphics, quality checks | `ops/series/brief.md` | Same run (one session; no hand-off cost) |
 | **Daily 6:30 PM** | **TML Daily Brief**: one consolidated edition, 3–5 stories (fewer if news is thin) on Instagram, Facebook, X | `ops/series/brief.md` | Buffer `customScheduled` 18:30 |
-| Daily 3:15 PM | Financial education edition (unchanged, "Financial awareness" programme) | `ops/series/ready.md` | Existing routine, unchanged |
-| **Mon, Wed, Fri 7:30 PM** | **TML Tech Update video**: Output A (60–90 s vertical) and Output B (4–7 min YouTube) | `ops/series/techvideo.md` | Cloud routine prepares the verified research + script package (10:37 AM); rendering and approval on the production machine; distribution per §6 |
+| Sunday 7:30 PM | **Everyday AI** video (separate practical series; first episode Sun 6 Dec) | `ops/series/everydayai.md` | Package prepared by the Wednesday package run (Episode 1 prepared 2 Dec); rendered locally; distribution per §6 |
+| **Mon, Wed, Fri 7:30 PM** (subject to existing scheduled content) | **TML Tech Update video**: Output A (60–90 s vertical) and Output B (4–7 min YouTube) | `ops/series/techvideo.md` | Cloud routine prepares the verified package at 10:37 AM and saves it to `production/queue/`; local rendering and QC (`production/README.md`); distribution per §6 |
 | 17 Dec 2026 | 14-day trial review | `ops/TRIAL_2026-12-03_EVALUATION.md` | One-off cloud task |
 
-**Superseded on 3 Dec 2026** (routines disabled after the replacement passed its dry run; not deleted; their series files are kept for history): The Ledger Morning 9:30 AM; Tech Update Daily 1:00 PM; The Ledger Evening Recap 7:30 PM; and the two legacy draft-only "Ledger Daily Morning/Evening Edition" package routines (8:34 AM / 6:34 PM). No separate morning, afternoon and evening versions of the same news.
+**Retired on 3 Dec 2026** (routines disabled or repurposed, never deleted; series files kept for history): The Ledger Morning 9:30 AM; Tech Update Daily 1:00 PM; The Ledger Evening Recap 7:30 PM; the 3:15 PM financial education edition (and its daily WhatsApp status image), discontinued by the founder on 2 Dec 2026; and the two legacy draft-only "Ledger Daily Morning/Evening Edition" routines. **The TML Daily Brief at 6:30 PM is the only routine daily edition.** No additional static posts.
 
 ## 3. Content programmes (kept separate; review existing playlists before creating any; no duplicate playlists)
 - **TML Daily Brief**: what happened today that matters (economy, households, international, India when relevant, one major technology development).
 - **Tech Update** (video, Mon/Wed/Fri): what is happening in technology, for non-technical audiences.
-- **Everyday AI** (separate series, never merged with Tech Update): how ordinary people can use existing AI tools. Target one useful video a week; a second only when capacity allows. Production slot to be confirmed by the founder (proposed Sunday 7:30 PM, see `ops/EDITORIAL_CALENDAR.md`).
-- Continue: financial awareness (3:15 PM), book summaries, Price of Our Choices, documentaries and long-form, phone and consumer technology, car and household financial education.
-- **English-first.** Hindi video production stays paused; never restart it without founder approval.
+- **Everyday AI** (separate series, never merged with Tech Update): how ordinary people can use existing AI tools. One useful video a week, **Sunday 7:30 PM** (approved 2 Dec 2026); a second only when capacity allows. `ops/series/everydayai.md`.
+- Continue (existing approved videos are never deleted, rescheduled or remade unnecessarily): financial awareness videos, book summaries, Price of Our Choices, documentaries and long-form, phone and consumer technology, car and household financial education.
+- **English-first.** Hindi video production stays paused; never restart it without founder approval. Hindi-language sources may still be used for research.
 
 ## 4. Audience and editorial direction
 Ordinary working Australians, Indian-origin migrant families, people born before 2000 without a technology background, parents and busy professionals, small business owners, workers concerned about AI and jobs, people wanting practical AI skills. Every significant technology story answers: (1) what happened; (2) what it means in simple language; (3) why an ordinary person should care; (4) does it affect jobs, businesses, productivity or household life; (5) is there a practical way to learn or adapt. Explain jargon with ordinary examples. Not a developer conference. No fear about AI or jobs; no exaggerated hooks.
@@ -35,18 +35,21 @@ Ordinary working Australians, Indian-origin migrant families, people born before
 - AUD and USD where appropriate; millions and billions (never lakh or crore) in English content; name the original currency; verify any conversion and label it "our calculation".
 - One verified research package per day is reused by the Daily Brief, the Tech Update short and the extended video. Never repeat the same research per platform.
 
-## 6. Distribution and publishing status
-| Platform | Daily Brief | Tech Update video (A vertical / B long) |
+## 6. What is automated and what is not (checked 2 Dec 2026)
+| Stage | Daily Brief | Tech Update video / Everyday AI |
 |---|---|---|
-| Instagram | Buffer, automatic (carousel of TML Daily Brief cards; a Reel when a verified news video with a public file URL exists) | Reel via Buffer once an approved, publicly hosted file exists; otherwise manual-upload package |
-| Facebook | Buffer, automatic | Reel via Buffer as above; otherwise manual package |
-| X | Buffer, automatic (thread or single post) | Native video via Buffer as above; otherwise manual package |
-| YouTube / Shorts | — | VPS worker (official API, private first, `publishAt`) once the founder approves public activation; until then manual package for YouTube Studio's scheduler. Playlist: the existing approved TML Tech Update playlist (ID to be confirmed by the founder; never create a duplicate) |
-| TikTok | — | Manual package (no compliant audited integration) |
+| Research | **Automated** (cloud routine, 4:30 PM) | **Automated** (cloud routine, Mon/Wed/Fri 10:37 AM) |
+| Content preparation | **Automated** (captions, cards, X thread) | **Automated** (verified package, scripts, narration notes, visual plan, subtitles, manifests, upload packages saved to `production/queue/`) |
+| Rendering | not needed (branded cards) | **Local**: Claude Code (primary) or OpenCode (backup) on the Mac or, once qualified, the Windows laptop. Needs a machine to be on |
+| Quality check | automated lint + duplicate check | `tools/video_qc.py` (automated technical check) **plus** a person watching the file; founder approves the exact file |
+| Publishing: Instagram, Facebook, X | **Automated** via Buffer at 6:30 PM | **Manual**: Buffer supports native video (Reels, X video) but needs a public, directly downloadable file URL; no approved free host exists (no media in the public repo, no new hosting), so these are uploaded by hand from the package |
+| Publishing: YouTube / Shorts | — | **Manual** in YouTube Studio for now. Automatable through the existing VPS worker (official API, private first with `publishAt`) once the founder approves public activation after the private test. Playlist placement is always manual (token scope) |
+| Publishing: TikTok | — | **Manual** (no audited integration) |
 
-- **Never claim a video was published unless the platform confirms it** (Buffer `get_post` status `sent`, the worker's verified record, or the founder's link). Track status separately per platform with a unique content ID (`TML-EN-YYYYMMDD-NN`, `ops/MEDIA_STUDIO_HANDOFF.md`) plus platform as the idempotency key; `Ref: <contentId>` in Buffer post text prevents duplicate uploads.
-- **Manual-upload package** (every video): final video file; title; platform-specific caption; hashtags; thumbnail where required; YouTube playlist; suggested publishing time.
+- **Never claim a video was published unless the platform confirms it**; record each platform separately (`tools/prodqueue.py update --platform ... --url ...`). The unique key is content ID + platform; `Ref: <contentId>` prevents duplicates.
+- **Manual-upload package** (every video): final video file; title; platform-specific captions; hashtags; thumbnail where required; YouTube playlist; suggested time (`production/queue/<package>/upload-<contentId>.md`).
 - The video release gate in `SKILL.md` (owner approval of the exact file, rights, captions, playback checks) still applies.
+- Playlists: `ops/YOUTUBE_PLAYLISTS.md` (use the existing Tech Update playlist; never create a duplicate).
 
 ## 7. Visual and video production standards (all agents, Mac and Windows alike)
 Read `brand/LOGO_USAGE.md`, `ops/MODEL_EXPLAINER.md` and `ops/MEDIA_STUDIO_HANDOFF.md` before any render. Mandatory: approved colours (forest #153D2E, charcoal #202622, muted gold #B89A55, warm white #F8F7F2), approved logo and Inter typography, consistent identity, high-resolution sources (PNG/vector masters; no low-resolution JPEG sources), accurate captions and pronunciation, proper pacing, transitions and appropriate movement, safe text margins for vertical platforms (keep top 250 px and bottom 380 px of 1920 clear of key text), natural narration, clean audio, relevant visuals. No distorted imagery, unreadable graphics or repetitive generic slideshow templates; no new visual branding without approval. **Inspect every rendered file (visual, audio, technical) before publishing; reject failed outputs rather than publishing them.**
@@ -58,10 +61,14 @@ Independent financial education, economic news and technology education; no pers
 | Layer | Role |
 |---|---|
 | Python (`tools/lapaas_monitor.py`, `tools/preflight.py`) | Feed monitoring, structured collection, linting |
+| Claude, cloud routines (Sonnet) | Research, verification, scripts, narration instructions, visual plans, packages, Daily Brief publishing |
+| **Claude Code** (local, primary) | Technology and Everyday AI video production, subject to credits and machine availability |
+| **OpenCode** (local, backup) | Takes a package only after its `backupAfter` time if Claude Code hasn't; routine file processing |
 | Ollama (production machine) | First-pass classification and duplicate detection where the machine runs it |
-| OpenCode / Codex Media Studio (production machine) | Routine production, rendering, file processing |
-| Claude (Sonnet for routines) | Editorial verification, script quality, storytelling, final production supervision |
-Claude may directly produce important videos when capacity permits. No subscriptions, API credits or new services without approval. One consolidated daily research run replaces three separate runs.
+| Codex Media Studio | Existing series it already produces (book summaries, documentaries, financial awareness); not duplicated |
+| Windows laptop | Routine short-form technology videos after passing the qualification test (`production/README.md`) |
+| Mac | Higher-quality long-form production |
+Every production agent reads the master branding, editing and media rules first (`production/README.md`, enforced by `prodqueue.py claim --rules-read`). No computer is assumed online; the queue holds packages until an eligible agent claims them, and one claim per content ID prevents double production. No subscriptions, API credits or new services without approval. One consolidated daily research run replaces three separate runs.
 
 ## 10. Trial and review
 14-day trial 3–16 Dec 2026 inclusive; review on 17 Dec: `ops/TRIAL_2026-12-03_EVALUATION.md`. Use real analytics only; never assume video beats static.

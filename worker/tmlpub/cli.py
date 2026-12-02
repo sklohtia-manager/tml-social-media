@@ -1,4 +1,4 @@
-"""tmlpub CLI: run | health | report | status | pause [platform] | resume [platform]."""
+"""tmlpub CLI: run | health | report | status | playlists | pause [platform] | resume [platform]."""
 import json
 import sys
 
@@ -12,6 +12,12 @@ def main(argv=None):
         print(json.dumps(worker.run_once(), default=str))
     elif cmd == "health":
         print(json.dumps(worker.health()))
+    elif cmd == "playlists":  # read-only: list the confirmed channel's playlists (ops/YOUTUBE_PLAYLISTS.md)
+        yt = worker.default_adapters()["youtube"]
+        if yt is None:
+            print(json.dumps({"error": "no YouTube credentials on this host"}))
+            return 2
+        print(json.dumps(yt.playlists(), ensure_ascii=False, indent=1))
     elif cmd == "report":
         text = worker.daily_report()
         print(text)

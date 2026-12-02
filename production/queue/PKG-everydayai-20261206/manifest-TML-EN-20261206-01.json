@@ -1,0 +1,51 @@
+{
+ "contentId": "TML-EN-20261206-01",
+ "language": "en",
+ "format": "short",
+ "title": "4 everyday jobs ChatGPT can help with | Everyday AI",
+ "description": "Emails, the household week, learning and long notices: four everyday ways to use ChatGPT, and what never to share. Full episode on our channel. Examples written for this video; no product endorsement. Learn. Understand. Stay Informed.",
+ "hashtags": [
+  "#EverydayAI",
+  "#TwoMarketLedger",
+  "#ChatGPT",
+  "#AIForBeginners",
+  "#DigitalSkills"
+ ],
+ "sources": [
+  {
+   "publisher": "OpenAI",
+   "title": "ChatGPT pricing (free plan) [F1]",
+   "url": "https://openai.com/chatgpt/pricing",
+   "period": "current",
+   "retrieved": "VERIFY ON PRODUCTION DAY"
+  },
+  {
+   "publisher": "OpenAI",
+   "title": "Terms of use (age requirements) [F2]",
+   "url": "https://openai.com/policies/terms-of-use",
+   "period": "current",
+   "retrieved": "VERIFY ON PRODUCTION DAY"
+  },
+  {
+   "publisher": "OpenAI",
+   "title": "Data controls (help article) [F4]",
+   "url": "https://help.openai.com",
+   "period": "current",
+   "retrieved": "VERIFY ON PRODUCTION DAY"
+  }
+ ],
+ "asset": "video.mp4",
+ "assetSha256": "<fill after render>",
+ "durationSeconds": 72,
+ "targets": [
+  {
+   "platform": "youtube_shorts"
+  }
+ ],
+ "publishAt": "2026-12-06T19:30:00+11:00",
+ "status": "draft",
+ "producedBy": "<claude-code|opencode>@<mac|windows>",
+ "voice": "human | synthetic (disclosed)",
+ "series": "everydayai",
+ "playlist": "Everyday AI (see ops/YOUTUBE_PLAYLISTS.md)"
+}

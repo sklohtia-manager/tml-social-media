@@ -180,6 +180,25 @@ class WorkerTests(unittest.TestCase):
         self.assertIn("not the confirmed TML channel", item["last_error"])
         self.assertFalse([u for m, u in fake.calls if "upload/youtube" in u], "nothing is uploaded to another channel")
 
+    def test_playlists_listing_is_read_only_and_channel_checked(self):
+        fake = Fake()
+        inner = fake.__call__
+        def call(method, url, headers, body):
+            if "youtube/v3/playlists" in url:
+                fake.calls.append((method, url))
+                return 200, {}, json.dumps({"items": [{"id": "PLTECH", "snippet": {"title": "Tech Update"},
+                                                       "status": {"privacyStatus": "public"}, "contentDetails": {"itemCount": 3}}]}).encode()
+            return inner(method, url, headers, body)
+        yt = YouTube(Http(call), {"client_id": "a", "client_secret": "b", "refresh_token": "c", "channel_id": "UCTML"})
+        lists = yt.playlists()
+        self.assertEqual(lists[0]["title"], "Tech Update")
+        self.assertEqual(lists[0]["url"], "https://www.youtube.com/playlist?list=PLTECH")
+        self.assertTrue(all(m == "GET" for m, u in fake.calls if "youtube/v3" in u), "listing makes no write calls")
+        fake.channel = "UCSOMEONEELSE"
+        other = YouTube(Http(call), {"client_id": "a", "client_secret": "b", "refresh_token": "c", "channel_id": "UCTML"})
+        with self.assertRaises(Exception):
+            other.playlists()
+
     def test_unconfirmed_channel_id_blocks(self):
         self.manifest()
         http = Http(Fake())

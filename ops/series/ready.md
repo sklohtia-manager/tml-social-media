@@ -1,5 +1,7 @@
 # 3:15 PM financial education edition (formerly titled "Are You Financially Ready for Tomorrow?"; founder authorisation 26 Nov 2026)
 
+> **DISCONTINUED on 3 Dec 2026** (founder decision 2 Dec 2026): the TML Daily Brief at 6:30 PM is the only routine daily edition. The 3:15 PM routine is disabled (not deleted) and the daily WhatsApp status image stops with it. Kept for history and for the evergreen bank.
+
 A daily financial-education, brand-awareness and preparedness series. Each post explains why Two Market Ledger exists: helping everyday people understand how economic change affects their lives, families, savings and future, beyond salary, bills and property. It never recommends products or sells.
 
 **Theme:** use the least recently used theme. No theme is repeated within 12 days (check the series log and recent sent posts). Do not repeat today's Morning story. "Inflation and purchasing power" was covered on 26 Nov 2026.

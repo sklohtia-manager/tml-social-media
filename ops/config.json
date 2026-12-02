@@ -39,7 +39,7 @@
       ],
       "hashtagNote": "#TMLEducation is the standard education hashtag. #AreYouFinanciallyReady is reserved for relevant preparedness campaigns (owner decision, 27 Nov 2026).",
       "duplicateWindowMinutes": 45,
-      "status": "active, unchanged by strategy v3.0 (financial awareness programme)"
+      "status": "DISCONTINUED 3 Dec 2026 (founder decision 2 Dec 2026: the only routine daily edition is the 6:30 PM TML Daily Brief). Routine disabled, not deleted; the daily WhatsApp status image stops with it."
     },
     "evening": {
       "run": "19:00",
@@ -134,14 +134,28 @@
           ]
         }
       },
-      "youtubePlaylist": "existing approved TML Tech Update playlist (ID to be confirmed by the founder; never create a duplicate)",
+      "youtubePlaylist": "Tech Update (existing; ID unverified, see ops/YOUTUBE_PLAYLISTS.md; never create a duplicate)",
       "researchBudget": {
         "pageFetches": 8,
         "webSearches": 3
       },
       "releaseGate": "owner approval of the exact file (SKILL.md); a video counts as published only when the platform confirms it",
-      "status": "package routine active from Fri 4 Dec 2026; rendering on the production machine; distribution per ops/MEDIA_STRATEGY_V3.md section 6",
+      "status": "package routine active (Mon/Wed/Fri 10:37 AM), first package Fri 4 Dec 2026; packages saved to production/queue/; local rendering by Claude Code (primary) or OpenCode (backup); distribution per ops/MEDIA_STRATEGY_V3.md section 6",
       "series": "ops/series/techvideo.md"
+    },
+    "everydayai": {
+      "day": "Sun",
+      "publish": "19:30",
+      "label": "EVERYDAY AI",
+      "hashtag": "#EverydayAI",
+      "firstEpisode": "2026-12-06",
+      "outputs": {
+        "short": "TML-EN-<YYYYMMDD>-01 (1080x1920, 60-90 s)",
+        "long": "TML-EN-<YYYYMMDD>-02 (1920x1080, about 4-6 min)"
+      },
+      "preparedBy": "Wednesday Tech Update package run (production/queue/PKG-everydayai-<date>)",
+      "series": "ops/series/everydayai.md",
+      "authority": "Founder approval 2 Dec 2026 (Sunday 7:30 PM slot)"
     }
   },
   "imageBaseUrl": "https://raw.githubusercontent.com/sklohtia-manager/tml-social-media/main/",
@@ -166,5 +180,21 @@
       "rules": "ops/LAPAAS_MONITORING.md"
     }
   },
-  "strategy": "ops/MEDIA_STRATEGY_V3.md (governs schedules from 3 Dec 2026)"
+  "strategy": "ops/MEDIA_STRATEGY_V3.md (governs schedules from 3 Dec 2026)",
+  "production": {
+    "queue": "production/queue",
+    "claims": "production/claims",
+    "agents": "production/agents.json",
+    "protocol": "production/README.md",
+    "tools": [
+      "tools/prodqueue.py",
+      "tools/video_qc.py"
+    ],
+    "primaryAgent": "claude-code",
+    "backupAgent": "opencode",
+    "devices": {
+      "mac": "qualified: long-form and short-form",
+      "windows": "qualifying: short-form after the qualification test"
+    }
+  }
 }

@@ -5,8 +5,8 @@ Video-first technology series for non-technical audiences. Replaces the daily st
 ## Pipeline (one verified research package, two outputs)
 | Step | Time (Mon/Wed/Fri, Melbourne) | Who | Output |
 |---|---|---|---|
-| 1. Research + verification + scripts | 10:37 AM | Cloud routine "TML Tech Update video package" | Production package (below) sent to the founder; nothing published |
-| 2. Render A and B | Afternoon | Production machine: Codex Media Studio or OpenCode on the Mac/Windows laptop, Ollama for first-pass checks, Claude Code when capacity permits | `exports/<contentId>/` per `ops/MEDIA_STUDIO_HANDOFF.md` (never in this public repository) |
+| 1. Research + verification + scripts | 10:37 AM | Cloud routine "TML Tech Update video package" | Package saved to `production/queue/PKG-techvideo-<YYYYMMDD>/` (and sent to the founder); nothing published |
+| 2. Render A and B | Afternoon | **Claude Code** (primary) or **OpenCode** (backup after 3:00 PM) claiming through `tools/prodqueue.py`; Mac for B, Mac or (once qualified) Windows for A; Ollama for first-pass checks | Rendered files stay on the device (never in this public repository) |
 | 3. Quality inspection | Before approval | Production agent, then the founder | Rendered file inspected for visual, audio and technical errors; failures rejected, never published |
 | 4. Approval | Before 7:00 PM | Founder ("approve <contentId> for <time>") | Approval record |
 | 5. Distribution | 7:30 PM | See `ops/MEDIA_STRATEGY_V3.md` §6 | Per-platform status, confirmed by the platform |
@@ -25,7 +25,7 @@ If there are not enough significant developments, make a shorter video or skip O
 1920×1080 minimum, 16:9, 4–7 min target. The same verified package, but with **added educational value**: plain-language explanation of each development, practical examples, why it matters to ordinary people, any practical way to learn or adapt. Not the short stretched out. Thumbnail 1280×720. Playlist: the existing approved TML Tech Update playlist (ID to be confirmed by the founder; never create a duplicate). Content ID `TML-EN-<YYYYMMDD>-02`.
 
 ## The production package (what the 10:37 AM routine delivers)
-One Markdown file plus attachments, sent to the founder with SendUserFile (`status: proactive`) and a two-line message:
+Written to `production/queue/PKG-techvideo-<YYYYMMDD>/` in the layout of `production/README.md` (`package.json` with `expiresAt` = release day + 48 h and `backupAfter` = 3:00 PM Melbourne on release day, `package.md`, `script-<id>.md`, `<id>.srt`, `manifest-<id>.json`, `upload-<id>.md`), committed and pushed (to `main`; if refused, to the session's own branch, from which `prodqueue.py collect` imports it). Also zipped and sent to the founder with SendUserFile (`status: proactive`) as a backup. Contents:
 1. **Research package:** each development with headline, event date, publication date, original source URLs, verified facts, claim type (fact / company claim / forecast / research / speculation), the five audience answers, and Lapaas lead (video ID, title, URL) if one was used.
 2. **Script A** (timed, ~150–220 spoken words) and **Script B** (timed sections, ~600–1,000 words), English, with pronunciation notes for names and jargon and on-screen text per beat.
 3. **Subtitles:** `TML-EN-<date>-01.srt` and `-02.srt` drafts (UTF-8) aligned to the scripts' timing estimate; the production agent re-times them to the final narration.
@@ -33,6 +33,9 @@ One Markdown file plus attachments, sent to the founder with SendUserFile (`stat
 5. **Manifests:** `manifest.json` drafts per `ops/MEDIA_STUDIO_HANDOFF.md` (status `draft`, sources filled).
 6. **Manual-upload package** for each platform: title; platform-specific caption (YouTube description with sources and chapters for B; Reels/TikTok captions; X text ≤ 280); hashtags (5–8; #TechUpdate #TwoMarketLedger plus topic tags); thumbnail brief; playlist; suggested publishing time (7:30 PM Melbourne today); the `Ref: <contentId>` line.
 Lint the scripts and captions once (`tools/preflight.py --lint`).
+
+## Wednesday: also the Everyday AI package
+The Wednesday run also writes the following Sunday's Everyday AI package (`ops/series/everydayai.md`) to `production/queue/PKG-everydayai-<YYYYMMDD>/` (evergreen, `expiresAt` null, release Sunday 7:30 PM, `backupAfter` Sunday 3:00 PM), after checking the queue, `content/history.json` and Buffer history for repeats. Episode 1 (6 Dec) already exists.
 
 ## Distribution rules (step 5)
 - **YouTube / Shorts:** VPS worker (official API, private first with `publishAt`) once the founder approves public activation (`ops/VIDEO_PUBLISHING_WORKFLOW_PROPOSAL.md`); until then the founder schedules it in YouTube Studio from the manual package.

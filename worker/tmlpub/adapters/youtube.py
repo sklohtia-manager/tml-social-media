@@ -55,6 +55,24 @@ class YouTube:
         return {"ok": bool(found) and found == expected, "channel": found, "title": title,
                 "expected": expected, "match": found == expected}
 
+    def playlists(self):
+        """Read-only list of the confirmed channel's playlists (youtube.readonly scope; no write access needed).
+        Adding a video to a playlist needs the youtube or youtube.force-ssl scope, which this token does not have,
+        so playlist placement stays a YouTube Studio step (ops/YOUTUBE_PLAYLISTS.md)."""
+        self.check_channel()
+        out, page = [], ""
+        while True:
+            data, _ = self.http.call("GET", f"{API}/playlists?part=snippet,contentDetails,status&mine=true&maxResults=50{page}", self._auth())
+            for p in data.get("items") or []:
+                out.append({"id": p["id"], "title": p.get("snippet", {}).get("title"),
+                            "privacy": p.get("status", {}).get("privacyStatus"),
+                            "videos": p.get("contentDetails", {}).get("itemCount"),
+                            "url": "https://www.youtube.com/playlist?list=" + p["id"]})
+            token = data.get("nextPageToken")
+            if not token:
+                return out
+            page = "&pageToken=" + token
+
     def upload(self, item, shorts=False):
         self.check_channel()
         size = os.path.getsize(item["asset_path"])

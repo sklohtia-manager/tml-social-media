@@ -1,6 +1,6 @@
 # Scheduled run procedure: Two Market Ledger social editions (v2, 28 Nov 2026)
 
-> **3 Dec 2026:** series in use are `brief` (6:30 PM Daily Brief, `ops/series/brief.md`) and `ready` (3:15 PM). `ops/MEDIA_STRATEGY_V3.md` governs schedules. The Daily Brief's research budget is 10 page fetches and 4 web searches (one run replaces three).
+> **3 Dec 2026:** the only series in use is `brief` (6:30 PM Daily Brief, `ops/series/brief.md`); `ready` (3:15 PM) was discontinued on 2 Dec 2026. `ops/MEDIA_STRATEGY_V3.md` governs schedules. The Daily Brief's research budget is 10 page fetches and 4 web searches (one run replaces three).
 
 **Authority:** `ops/PUBLISHING_POLICY.md` is the single publishing policy; it overrides anything here or in `ops/series/*.md` that conflicts. Read in this order, once: `.claude/skills/tml-social-media/SKILL.md` (v1.0 plus the 28 Nov owner decision), `ops/PUBLISHING_POLICY.md`, this file, `ops/series/<series>.md`. The founding principles (`policy/FOUNDING_PRINCIPLES.md`) and `policy/FINANCIAL_CONTENT_RULES.md` compliance rules apply in full.
 
@@ -51,7 +51,7 @@ Never: post to LinkedIn or any channel other than the three in `ops/config.json`
 - `get_post` each post: `scheduled` or `sent`, no error. Not so: **one** recovery (check `list_posts` for a duplicate first; fix the cause; recreate once), then verify again.
 - Duplicate self-check: exactly one post of this series per channel today. If two, delete nothing and notify with both IDs.
 - Manual/native posts (`via: "network"`) are logged as MANUAL and never reposted.
-- **Notify the owner only for a genuine technical, factual, compliance or authorisation issue that still stands after recovery.** State the problem, what was tried and the action needed. Routine success is silent (except the Evening daily report and the 3:15 PM WhatsApp image).
+- **Notify the owner only for a genuine technical, factual, compliance or authorisation issue that still stands after recovery.** State the problem, what was tried and the action needed. Routine success is silent (except the Daily Brief's daily report).
 - Final response: tier used and why, headline, per-channel post IDs and statuses, image URLs, sources with dates.
 
 ## 7. Log

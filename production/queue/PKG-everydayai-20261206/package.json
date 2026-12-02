@@ -1,0 +1,18 @@
+{
+ "packageId": "PKG-everydayai-20261206",
+ "series": "everydayai",
+ "title": "Everyday AI, Episode 1: Using ChatGPT in everyday life",
+ "status": "ready",
+ "preparedBy": "Claude (interactive cloud session, 2 Dec 2026)",
+ "preparedAt": "2026-12-02T20:00:00+11:00",
+ "expiresAt": null,
+ "outputs": [
+  {"contentId": "TML-EN-20261206-01", "format": "short", "aspect": "9:16", "size": "1080x1920", "targetSeconds": "60-90",
+   "releaseAt": "2026-12-06T19:30:00+11:00", "backupAfter": "2026-12-06T15:00:00+11:00",
+   "platforms": ["youtube_shorts", "instagram_reels", "facebook_reels", "x", "tiktok_manual"]},
+  {"contentId": "TML-EN-20261206-02", "format": "long", "aspect": "16:9", "size": "1920x1080", "targetSeconds": "240-360",
+   "releaseAt": "2026-12-06T19:30:00+11:00", "backupAfter": "2026-12-06T15:00:00+11:00", "preferredDevice": "mac",
+   "platforms": ["youtube"]}
+ ],
+ "duplicateCheck": "Checked 2 Dec 2026: content/history.json, content/evergreen/tech (T01 AI agents, T02 automation and tasks, T03 judging a free AI course, T04 account security), Buffer history (founder's native X/IG post of 29 Nov 'Learning AI doesn't necessarily require coding...' lists emails, documents, learning, research, productivity as a teaser; no video). No previous ChatGPT how-to video. This episode is the first practical demonstration and may reference the 29 Nov post's idea."
+}

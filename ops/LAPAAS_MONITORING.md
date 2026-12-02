@@ -1,4 +1,6 @@
-# Lapaas Tech monitoring (permanent discovery source; strategy v3.0, 2 Dec 2026)
+# Lapaas Tech monitoring (permanent technology news discovery source; founder approval 2 Dec 2026)
+
+**Verification status:** channel ID, feed URL and transcript availability are **not yet verified live**. Every cloud environment that has tried so far blocks `www.youtube.com`, and web search returned nothing for the channel ID. The first run after the founder allows `www.youtube.com` in the "Two Market Ledger" environment verifies them (the monitor prints the feed's channel title; it must read "Lapaas Tech"). Until then the source is configured but unused, and nothing is relied on.
 
 - **Channel:** https://www.youtube.com/@lapaastech, channel ID `UCfhDCkEAONCjFI_cNzacAmw` (Hindi and mixed Hindi-English technology coverage the founder follows).
 - **Associated business news site:** https://lapaasvoice.com/
@@ -6,7 +8,7 @@
 
 ## Method (low cost, permitted access only)
 1. **Feed:** the public channel feed `https://www.youtube.com/feeds/videos.xml?channel_id=UCfhDCkEAONCjFI_cNzacAmw`, read by `tools/lapaas_monitor.py` (Python standard library; no API key, no watch-page scraping). It returns the latest videos (normally about 15) with video ID, title, URL, publication and update dates, the public description, chapter timestamps found in the description, and the public view count.
-2. **Window:** Daily Brief 30 h, Tech Update package 72 h. Already-registered video IDs are skipped (`content/research/lapaas-register.json`, updated by interactive sessions because scheduled runs cannot push to GitHub; routines also skip leads already used in Buffer history).
+2. **Window:** Tech Update package 72 h (it runs in the environment where YouTube can be allowed, and records every reviewed video in `content/research/lapaas-register.json`, which it commits); Daily Brief 30 h (tries the feed, then reads the register). Already-registered video IDs are skipped.
 3. **Understanding the content:** use the title, description and chapters. Hindi and Hinglish technology terms are translated into plain English; product and company names are kept exactly.
 4. **Transcripts:** use only where an authorised, supported route exists. **None is configured.** The YouTube Data API's caption download works only for videos the API user owns, and we will not use unofficial transcript endpoints or scrapers. So: no transcript. Never fabricate one, never summarise a video as if watched, never claim to have watched an inaccessible video.
 5. **From lead to story:** identify the original reporting or announcement behind each lead (company release, regulator, research paper, credible outlet), verify it against authoritative sources, write original English TML content, record it in the research record with "lead: Lapaas Tech <videoId>", and check Buffer history so it isn't covered twice.

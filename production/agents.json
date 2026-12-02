@@ -1,0 +1,12 @@
+{
+ "_about": "Production agents and devices (founder decision 2 Dec 2026). Devices are never assumed online; the queue waits for an eligible agent. Update a device's status only after its qualification test is recorded in production/qualification/.",
+ "staleClaimHours": 6,
+ "agents": {
+  "claude-code": {"role": "primary", "note": "Primary technology video production agent, subject to available credits and machine availability."},
+  "opencode": {"role": "backup", "note": "Backup agent: may claim an output only after its backupAfter time if it is still unclaimed (or the claim is stale)."}
+ },
+ "devices": {
+  "mac": {"status": "qualified", "formats": ["short", "long"], "note": "Higher-quality long-form production; also short-form until Windows qualifies."},
+  "windows": {"status": "qualifying", "formats": [], "target": ["short"], "note": "Takes over routine short-form technology videos after passing the TML branding and video quality test (production/README.md, Qualification). Until then it may only claim outputs marked qualificationTest."}
+ }
+}

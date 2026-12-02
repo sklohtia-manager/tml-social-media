@@ -1,0 +1,51 @@
+{
+ "contentId": "TML-EN-20261206-02",
+ "language": "en",
+ "format": "long",
+ "title": "Using ChatGPT in Everyday Life: Emails, Home, Learning | Everyday AI Ep 1",
+ "description": "Four everyday ways to use ChatGPT, even if you're not a technology person: writing an email, organising the household week, learning something new, and turning a long notice into a to-do list. Every example shows the check-and-edit step and what never to share.\n\nChapters\n0:00 Four everyday jobs\n0:12 What ChatGPT is\n0:50 Writing an email\n1:50 Organising the household week\n2:50 Learning something new\n3:50 Long notices into to-do lists\n4:35 The habit that keeps you safe\n\nWe use ChatGPT because many people already have it. Other assistants work in a similar way. This is not a recommendation of any product. All prompts and replies shown are examples written for this video; names are invented. Product details checked on <date> on OpenAI's website.\n\nEveryday AI is a weekly Two Market Ledger series on using AI tools in daily life. Learn. Understand. Stay Informed.",
+ "hashtags": [
+  "#EverydayAI",
+  "#TwoMarketLedger",
+  "#ChatGPT",
+  "#AIForBeginners",
+  "#DigitalSkills"
+ ],
+ "sources": [
+  {
+   "publisher": "OpenAI",
+   "title": "ChatGPT pricing (free plan) [F1]",
+   "url": "https://openai.com/chatgpt/pricing",
+   "period": "current",
+   "retrieved": "VERIFY ON PRODUCTION DAY"
+  },
+  {
+   "publisher": "OpenAI",
+   "title": "Terms of use (age requirements) [F2]",
+   "url": "https://openai.com/policies/terms-of-use",
+   "period": "current",
+   "retrieved": "VERIFY ON PRODUCTION DAY"
+  },
+  {
+   "publisher": "OpenAI",
+   "title": "Data controls (help article) [F4]",
+   "url": "https://help.openai.com",
+   "period": "current",
+   "retrieved": "VERIFY ON PRODUCTION DAY"
+  }
+ ],
+ "asset": "video.mp4",
+ "assetSha256": "<fill after render>",
+ "durationSeconds": 310,
+ "targets": [
+  {
+   "platform": "youtube"
+  }
+ ],
+ "publishAt": "2026-12-06T19:30:00+11:00",
+ "status": "draft",
+ "producedBy": "<claude-code|opencode>@<mac|windows>",
+ "voice": "human | synthetic (disclosed)",
+ "series": "everydayai",
+ "playlist": "Everyday AI (see ops/YOUTUBE_PLAYLISTS.md)"
+}

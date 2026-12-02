@@ -1,0 +1,199 @@
+1
+00:00:00,000 --> 00:00:05,964
+You don't need to be good with technology
+to get real help from AI. Today I'll show
+
+2
+00:00:05,964 --> 00:00:12,000
+you four everyday jobs ChatGPT can help
+with, and the one habit that keeps you safe.
+
+3
+00:00:12,000 --> 00:00:17,253
+ChatGPT is a chat assistant. You type what
+you need in plain words, and it writes,
+
+4
+00:00:17,253 --> 00:00:22,443
+explains or organises text for you. Think
+of it as a helpful first draft, not the
+
+5
+00:00:22,443 --> 00:00:27,184
+final word. We're using ChatGPT because
+many people already have it. Other
+
+6
+00:00:27,184 --> 00:00:32,565
+assistants, such as Google Gemini and
+Microsoft Copilot, work in a similar way. This
+
+7
+00:00:32,565 --> 00:00:35,000
+isn't a recommendation of any product.
+
+8
+00:00:35,000 --> 00:00:41,713
+There is a free version , and you can use
+it on your phone or computer. Check the
+
+9
+00:00:41,713 --> 00:00:48,260
+age rules on OpenAI's website: you need to
+be at least 13, and under-18s need a
+
+10
+00:00:48,260 --> 00:00:50,000
+parent's permission .
+
+11
+00:00:50,000 --> 00:01:01,275
+One: writing an email. Say your child was
+sick and you need to tell the school. Type
+
+12
+00:01:01,275 --> 00:01:12,282
+something like: "Write a short, polite
+email to my son's teacher. He was home sick
+
+13
+00:01:12,282 --> 00:01:23,423
+on Monday and Tuesday and will be back on
+Wednesday. Ask if there's any homework he
+
+14
+00:01:23,423 --> 00:01:34,295
+should catch up on." In seconds you get a
+draft. Now the important part: read it.
+
+15
+00:01:34,295 --> 00:01:45,436
+Fix anything that isn't true, change the
+tone if it sounds too formal, and add your
+
+16
+00:01:45,436 --> 00:01:50,000
+own name. You send it, not the AI.
+
+17
+00:01:50,000 --> 00:02:00,544
+Two: organising the household week. Busy
+weeks are easier with a plan. Try: "We're a
+
+18
+00:02:00,544 --> 00:02:11,088
+family of four. Make a simple weekly
+dinner plan with vegetarian meals on Monday and
+
+19
+00:02:11,088 --> 00:02:21,632
+Thursday, quick meals on busy weeknights,
+and a shopping list grouped by supermarket
+
+20
+00:02:21,632 --> 00:02:32,050
+aisle." You can then ask it to change
+things: "Swap Wednesday for something without
+
+21
+00:02:32,050 --> 00:02:42,594
+nuts", or "Make the list shorter". Keep
+asking until it fits your family. You can do
+
+22
+00:02:42,594 --> 00:02:50,000
+the same for a chores roster or a
+school-holiday timetable.
+
+23
+00:02:50,000 --> 00:03:00,000
+Three: learning something new. Maybe your
+daughter is learning fractions a new way
+
+24
+00:03:00,000 --> 00:03:08,659
+and you want to help. Ask: "Explain how to
+add fractions with different
+
+25
+00:03:08,659 --> 00:03:18,780
+denominators, like I'm a parent who
+learned it 30 years ago. Use one simple example
+
+26
+00:03:18,780 --> 00:03:28,415
+and then give me two practice questions."
+You can ask it to explain again, more
+
+27
+00:03:28,415 --> 00:03:37,927
+simply, as many times as you like. It's
+also good for practising: "Ask me five
+
+28
+00:03:37,927 --> 00:03:48,171
+common job-interview questions for a
+retail job, one at a time, and give me feedback
+
+29
+00:03:48,171 --> 00:03:50,000
+on my answers."
+
+30
+00:03:50,000 --> 00:04:01,640
+Four: managing everyday responsibilities.
+Long notices and newsletters are easy to
+
+31
+00:04:01,640 --> 00:04:13,423
+skim past. Paste in the text (with any
+private details removed) and ask: "Turn this
+
+32
+00:04:13,423 --> 00:04:25,347
+into a short list of dates and things I
+need to do." You get a clear checklist. Then
+
+33
+00:04:25,347 --> 00:04:35,000
+compare it with the original, because it
+can miss or misread things.
+
+34
+00:04:35,000 --> 00:04:43,473
+The habit that keeps you safe. Never type
+passwords, PINs, bank or card numbers, tax
+
+35
+00:04:43,473 --> 00:04:51,441
+file, Medicare, passport or Aadhaar
+numbers, or other people's private details.
+
+36
+00:04:51,441 --> 00:04:59,712
+ChatGPT itself reminds you it can make
+mistakes , so check anything important. And
+
+37
+00:04:59,712 --> 00:05:07,882
+look at the privacy settings, where you
+can choose whether your chats are used to
+
+38
+00:05:07,882 --> 00:05:10,000
+improve the service .
+
+39
+00:05:10,000 --> 00:05:17,742
+Start small this week: one email draft or
+one weekly plan. It's a helpful assistant,
+
+40
+00:05:17,742 --> 00:05:25,207
+not an expert. You check it, and you
+decide what to send. That's Everyday AI from
+
+41
+00:05:25,207 --> 00:05:30,000
+Two Market Ledger. Learn. Understand. Stay
+Informed.

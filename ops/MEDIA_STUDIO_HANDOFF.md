@@ -1,5 +1,7 @@
 # Media Studio → publishing workflow: standard export contract (v2, 27 Nov 2026)
 
+> **2 Dec 2026 (founder):** Claude Code is the primary production agent for Tech Update and Everyday AI videos, with OpenCode as backup, through `production/README.md`. Codex Media Studio keeps the series it already produces; nothing is duplicated. The export contract below still applies to every agent.
+
 > **Status (Claude Code, 27 Nov):** Media Studio is at commit `1a74a91`, with 9 videos in `output/`. Its current per-episode manifests use different names (`id`, `duration_seconds`, `formats`, `editorial_status`), and some fields are missing (`asset`, `assetSha256`, `description`, `hashtags`, `publishAt`; `language` on some). **Codex adds an export step** that writes `exports/<contentId>/` in this contract. The files map directly: `vertical.mp4` → `video.mp4`, `subtitles.<lang>.srt` → `captions.srt`, `vertical-thumbnail.jpg` → `thumbnail.jpg`, `short-form-copy.<lang>.txt` → `description`. Claude writes no converter.
 
 - **Media Studio:** a separate local project on the owner's Mac (`~/Documents/Projects/TML-Media-Studio`), owned by **Codex**. It covers English and Hindi production. Claude does **not** recreate or duplicate any rendering, narration, translation or conversion.
