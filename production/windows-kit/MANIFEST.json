@@ -313,8 +313,8 @@
    },
    {
     "path": "production/windows-kit/from-mac/pipeline/price-of-our-choices-src/package.py",
-    "bytes": 8479,
-    "sha256": "ff1ba1f2f5da0e81c55111ffe56599932e76d908c3c08e6c135a367f9715e88c"
+    "bytes": 9062,
+    "sha256": "49444ebdf460dd34302d237cf6dd66f9de819713ed0e2991fe058cddb75b9ef8"
    },
    {
     "path": "production/windows-kit/from-mac/pipeline/price-of-our-choices-src/pershot_sheet.py",

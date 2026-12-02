@@ -72,8 +72,22 @@ def sources(ids):
 
 
 def licence(proj):
+    """the project's licence register, limited to Pixabay clips that appear in the final video's visual_manifest.json
+    (clips fetched but later replaced are left out; 3 Dec 2026)"""
     p = proj / "asset_licence_register.csv"
-    return p.read_text() if p.exists() else ""
+    if not p.exists():
+        return ""
+    lines = p.read_text().splitlines(keepends=True)
+    vm = proj / "visual_manifest.json"
+    if not vm.exists() or not lines:
+        return "".join(lines)
+    used = set(re.findall(r"pixabay-(\d+)", vm.read_text()))
+    keep = [lines[0]]
+    for l in lines[1:]:
+        m = re.search(r"pixabay-(\d+)", l)
+        if m is None or m.group(1) in used:
+            keep.append(l)
+    return "".join(keep)
 
 
 def qa(mp4, srt, tall):
