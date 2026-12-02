@@ -12,8 +12,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-SPEC = {"short": {"size": (1080, 1920), "minS": 15, "targetS": (60, 90), "maxS": 180},
-        "long": {"size": (1920, 1080), "minS": 60, "targetS": (240, 420), "maxS": 900}}
+SPEC = {"short": {"size": (1080, 1920), "minS": 15, "targetS": (60, 90), "maxS": 180, "videoMbps": (10, 16)},
+        "long": {"size": (1920, 1080), "minS": 60, "targetS": (240, 420), "maxS": 900, "videoMbps": (12, 20)}}
+AAC_MIN_KBPS = 192  # proposed output profile (Video Production Engine V1): AAC 192-320 kbps
 
 
 def probe(path):
@@ -118,6 +119,13 @@ def main(argv):
         fails.append(f"duration {dur:.1f}s outside {spec['minS']}-{spec['maxS']}s")
     elif not spec["targetS"][0] <= dur <= spec["targetS"][1]:
         warns.append(f"duration {dur:.1f}s outside target {spec['targetS'][0]}-{spec['targetS'][1]}s")
+    vbps = int((v or {}).get("bit_rate") or 0) or (int(info["format"].get("bit_rate", 0)) - int((a or {}).get("bit_rate") or 0))
+    abps = int((a or {}).get("bit_rate") or 0)
+    lo, hi = spec["videoMbps"]
+    if vbps and not lo <= vbps / 1e6 <= hi:
+        warns.append(f"video bitrate {vbps / 1e6:.1f} Mbps outside the profile's {lo}-{hi} Mbps (check quality; never pad bitrate)")
+    if abps and abps / 1000 < AAC_MIN_KBPS:
+        warns.append(f"audio bitrate {abps / 1000:.0f} kbps below {AAC_MIN_KBPS} kbps")
     if size_mb > 500:
         fails.append(f"file {size_mb:.0f} MB (max 500)")
     if not faststart(path):
@@ -134,7 +142,8 @@ def main(argv):
     if "--sheet" in argv and v:
         sheet(path, dur, argv[argv.index("--sheet") + 1], fmt == "short")
     result = {"file": path, "format": fmt, "qc": "FAIL" if fails else "PASS", "fails": fails, "warnings": warns,
-              "durationS": round(dur, 2), "sizeMB": round(size_mb, 1), "audio": scan,
+              "durationS": round(dur, 2), "sizeMB": round(size_mb, 1), "videoMbps": round(vbps / 1e6, 2) if vbps else None,
+              "audioKbps": round(abps / 1000) if abps else None, "audio": scan,
               "manualChecks": ["brand colours, logo on warm-white only, Inter typography", "captions accurate and in sync",
                                "pronunciation of names and terms", "text inside safe areas", "visuals relevant, not a generic slideshow",
                                "no third-party footage, thumbnails or logos", "sources shown where figures appear"]}
