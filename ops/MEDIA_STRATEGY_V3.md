@@ -74,4 +74,13 @@ Every production agent reads the master branding, editing and media rules first 
 14-day trial 3–16 Dec 2026 inclusive; review on 17 Dec: `ops/TRIAL_2026-12-03_EVALUATION.md`. Use real analytics only; never assume video beats static.
 
 ## 11. Implementation record (2 Dec 2026)
-See `ops/OWNER_ACTIONS.md` for what still needs the founder, and the session report of 2 Dec 2026 for task IDs and test evidence.
+| Routine | ID | State | Tested |
+|---|---|---|---|
+| TML Daily Brief, daily 4:30 PM → 6:30 PM (IG/FB/X) | `trig_01NY3TULwKV9BgRG91qhfqSe` | **Active**, first live run Thu 3 Dec | Dry run passed 2 Dec (3 stories, carousel, X thread; drafts deleted); X thread image fix applied. Lapaas blocked in its built-in environment |
+| Tech Update / Everyday AI package, Mon/Wed/Fri 10:37 AM | `trig_01WXGX4exDUfh5sMUSvGxisf` | **Active**, first run Fri 4 Dec | Test 2 Dec: push to `main` works; research **blocked** by network until the founder allows the hosts (OWNER_ACTIONS A) |
+| The Ledger Morning 9:30 AM | `trig_01CYJmXQrTzB7cJywAcnTps5` | Disabled | — |
+| 3:15 PM financial education | `trig_01VbAYAKk19zNcHoFP9dT4yq` | Disabled (discontinued) | — |
+| Ledger Daily Morning / Evening Edition (draft-only) | `trig_01R645GwFPoepsGoou6bnnQx`, `trig_017M5bmRUrGn82TvdSKcVH1s` | Disabled | — |
+| Trial review | one-off, 17 Dec 10:23 AM | Scheduled | — |
+| Verification checks | one-off, 3 Dec 6:45 PM and 4 Dec 11:45 AM | Scheduled | — |
+Unchanged (not media): Master Personal & Business Financial Briefing, Product Builder training, beta trial reminders; "Daily bills and deadlines report" was already disabled. Rollback prompts: `ops/ROUTINE_ARCHIVE_2026-12-02.md`. Open founder items: `ops/OWNER_ACTIONS.md`. The test run left a branch `claude/happy-gates-of7g16` holding only a 2 KB test zip; it is unused and can be deleted in GitHub.
