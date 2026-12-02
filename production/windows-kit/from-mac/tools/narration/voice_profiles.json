@@ -1,0 +1,20 @@
+{
+  "schema": "tml.voice-profiles/1",
+  "approved_profile": "C-emma-humanised",
+  "approval": "Owner chose C on 2 December 2026 after the comparison samples. Applies to new productions.",
+  "note": "Use the approved profile for new productions and record it in the manifest. Other profiles remain available; only the owner changes the approval.",
+  "profiles": {
+    "A-ljspeech-flagship": {"provider": "Piper (local)", "model": "voice/en_US-ljspeech-high.onnx", "voice_id": "en_US-ljspeech-high", "accent": "US English",
+      "settings": {"length_scale": 1.09, "volume": 0.82},
+      "pauses_s": {"lead": 0.07, "sentence": 0.33, "paragraph": 1.0},
+      "processing": "none (no EQ, compression or loudness normalisation in the original)", "origin": "AF-01-S1 (Reference 1)"},
+    "B-emma-current": {"provider": "Kokoro-82M (local, Apache-2.0)", "model": ".tools/kokoro/model.onnx", "voice_id": "bf_emma", "phonemiser": "en-gb-x-rp", "accent": "British English",
+      "settings": {"speed": 0.95},
+      "pauses_s": {"lead": 0.12, "sentence": 0.14, "paragraph": 0.35},
+      "processing": "highpass=f=70,acompressor=threshold=0.125:ratio=2.5:attack=10:release=180, loudnorm -15, then mixed with score to -14 LUFS", "origin": "FWL-S3 (Reference 2)"},
+    "C-emma-humanised": {"provider": "Kokoro-82M (local, Apache-2.0)", "model": ".tools/kokoro/model.onnx", "voice_id": "bf_emma", "phonemiser": "en-gb-x-rp", "accent": "British English",
+      "settings": {"speed": 0.88, "question_speed": 0.86, "figure_speed": 0.84, "short_line_speed": 0.93},
+      "pauses_s": {"lead": 0.25, "sentence": 0.45, "after_question": 0.75, "paragraph": 0.95},
+      "processing": "highpass=f=70 only (no compressor); one gain change to the target loudness; music, if any, kept at least 24 dB under the voice and dipped further in pauses", "origin": "proposed 2 December 2026"}
+  }
+}

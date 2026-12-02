@@ -1,0 +1,54 @@
+{
+ "_about": "Approved Emma narration profile (Voice C, C-emma-humanised), copied from the Mac's approved configuration (tools/narration/voice_profiles.json) by Claude Code on 3 Dec 2026 (WO-06). Do not tune on Windows; Mac and Windows use identical values.",
+ "profileId": "voice-c-humanised-emma",
+ "macProfileKey": "C-emma-humanised",
+ "engine": "kokoro",
+ "implementation": "Kokoro-82M ONNX on onnxruntime (CPUExecutionProvider, 8 intra-op threads), phonemised with Piper's bundled espeak-ng (piper-tts EspeakPhonemizer); wrapper tools/narration/kokoro_tts.py",
+ "kokoroPackageVersion": "not used: the Mac calls the ONNX model directly (no 'kokoro' pip package)",
+ "modelRepoAndRevision": "onnx-community/Kokoro-82M-ONNX (model.onnx, fp32, 325,532,232 bytes). Identity is the SHA-256 below; the exact files are in the private media ZIP",
+ "modelFilesSha256": {
+  "model.onnx": "8fbea51ea711f2af382e88c833d9e288c6dc82ce5e98421ea61c058ce21a34cb",
+  "voices/bf_emma.bin": "669fe0647f9dd04fcab92f1439a40eeb4c8b4ab1f82e4996fe3d918ce4a63b73",
+  "tokenizer.json": "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34",
+  "config.json": "df34b4f930b23447cd4dc410fabfb42eb3f24e803e6c3f97d618fb359380a36f"
+ },
+ "backend": "onnxruntime 1.19.2, CPU",
+ "pythonPackages": {
+  "onnxruntime": "1.19.2",
+  "piper-tts": "1.6.1",
+  "numpy": "2.0.2",
+  "pillow": "11.3.0"
+ },
+ "python": "3.9.6 on the Mac",
+ "voice": "bf_emma",
+ "langCode": "en-gb-x-rp",
+ "accent": "British English",
+ "speed": {
+  "speed": 0.88,
+  "question_speed": 0.86,
+  "figure_speed": 0.84,
+  "short_line_speed": 0.93
+ },
+ "speedRules": "question_speed if the line ends with '?'; figure_speed if the line contains 'percent', 'per cent', 'dollars' or 'thousand' (or large-number words); short_line_speed if 5 words or fewer; otherwise speed (tools/narration/narrate_profile.py speed_for, price-of-our-choices/src/audio.py line_speed)",
+ "sentenceSplitting": "regex split on sentence ends outside {a|b} markup: (?<=[.?!])\\s+(?=[A-Z{“\"]) ; dotted initialisms have their dots removed before phonemising",
+ "pauses": {
+  "seconds": {
+   "lead": 0.25,
+   "sentence": 0.45,
+   "after_question": 0.75,
+   "paragraph": 0.95
+  },
+  "chapterChange": "paragraph pause x 1.55",
+  "beatPause": "max(script beat pause, paragraph) at beat ends",
+  "scriptedPauseMarker": "none: ‖ marks are stripped; pauses come from the profile"
+ },
+ "trimming": "each synthesised line trimmed to 30 ms before the first and 100 ms after the last loud sample",
+ "pronunciationRules": "no lexicon file; fixes are made by rewording the script (e.g. 'room' at a phrase end blurred, 3 Dec 2026). Machine-transcription check: price-of-our-choices/src/asr_check.py (faster-whisper base.en)",
+ "nativeSampleRate": 24000,
+ "outputSampleRate": 48000,
+ "mastering": "narration: highpass=f=70 only (no compressor), one gain change to -16 LUFS integrated. Ambience bed (code-synthesised by tools/editing-toolkit/mixer.py via mix_ambience.py; no music, no score) at -34 dB, ducked a further -9 dB under speech. Final mix: two-pass ffmpeg loudnorm I=-16, TP=-1.5, LRA=11, linear.",
+ "approvedBy": "founder",
+ "approvedOn": "2026-12-02",
+ "approvalNote": "Owner chose C on 2 December 2026 after the comparison samples. Applies to new productions.",
+ "source": "TML Media Studio approved narration configuration (Mac), exported 3 Dec 2026"
+}

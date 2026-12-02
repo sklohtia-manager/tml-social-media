@@ -1,0 +1,4 @@
+case,income,expenses,expected_left
+typical,10000,9950,50
+zero_income,0,0,0
+shortfall,5000,5200,-200

@@ -1,5 +1,5 @@
-TML Windows Production Kit 1.0.0 (3 Dec 2026)
-Repository part: sklohtia-manager/tml-social-media production/windows-kit/ (this folder) + the files listed in MANIFEST.json
-Assets part: TML-Windows-Kit-1.0.0-assets.zip, sha256 6a5696d6d8ac52b06aa0d7d0f482747464dadaf55476c965f384bf3fbc26c489 (4,464,350 bytes; 82 files)
-Sources: tml-social-media@14960a8, two-market-ledger@0011930 (main), two-market-ledger@9b6a9fd (claude/editorial-batch2)
-Status: PARTIAL. The Mac-only items in README.md "Still missing" are not included because they exist only in TML Media Studio on the Mac.
+TML Windows Production Kit 1.1.0 (3 Dec 2026)
+Repository part: production/windows-kit/ (this folder, including from-mac/ and narration-profile.json) + the files listed in MANIFEST.json
+Assets part (1.0.0, unchanged): TML-Windows-Kit-1.0.0-assets.zip, sha256 6a5696d6d8ac52b06aa0d7d0f482747464dadaf55476c965f384bf3fbc26c489
+Media part (new, private, founder only): TML-Windows-Kit-1.1.0-media.zip, sha256 8395ad7a4670c1d8f20357600ec2616e16df2f93158796a0e2c53ea5cb4df60b (354,661,874 bytes; 162 files + MEDIA_MANIFEST.csv)
+Status: COMPLETE ON THE MAC SIDE. Migration is NOT complete until the acceptance test in from-mac/WINDOWS_SETUP.md passes on the Windows laptop.

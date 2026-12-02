@@ -32,7 +32,8 @@ Excluded: credentials, API keys, confidential founder files, private financial r
 | 11 | Representative approved thumbnails and video examples | **Partial:** approved static graphics in the ZIP. **Missing (Mac):** video thumbnails and video examples (rendered media is never in Git) |
 | 12 | All master MD files and creative instructions | **Included** from Git (`MANIFEST.json`); Media Studio master files missing (items 2–4, 6) |
 
-## Still missing: one export from the Mac (WO-06)
+## Mac export (WO-06): delivered 3 Dec 2026 in 1.1.0 (see `from-mac/README.md`)
+_Original request kept below for reference._
 Claude Code on the Mac exports items 1–4, 5 (if it exists), 6, 8, 9 and 11 **between renders only (about 15 minutes, no rendering, no interruption to active production)**:
 - **Text, skills and scripts** (no secrets, no founder-private files): commit to `production/windows-kit/from-mac/` in this repository, plus `narration-profile.json`.
 - **Media** (music and sound effects with licence files, templates, reference frames, example thumbnails and short example clips): a second ZIP `TML-Windows-Kit-1.1.0-media.zip`, delivered to the founder privately (not to the public repository). List each file's licence.
