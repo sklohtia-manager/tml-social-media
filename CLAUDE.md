@@ -31,3 +31,20 @@ No automatic disclaimers on ordinary content; standing disclosures in profiles/A
 
 ## YouTube playlist register (owner, 3 Dec 2026; all agents: Claude Cloud, Windows and Mac Claude Code, OpenCode)
 `ops/YOUTUBE_PLAYLISTS.md` on `main` (data `ops/youtube_playlists.json`, tool `tools/playlists.py`) is the single canonical playlist register. **Mandatory:** `python3 tools/playlists.py check` must pass before any new video production or publishing task (`tools/prodqueue.py` enforces it on `claim` and on `approved`/`published`/`manual_pending`). Use the exact verified names in upload packages, manifests, titles, descriptions and publishing inventories (`python3 tools/playlists.py resolve <series>`). The 20 public playlists were verified with their IDs on 3 Dec 2026. Unverified: the founder's five new names, which are not on the channel yet (TML Originals — Documentary Series; Financial Awareness — English; Digital Safety & AI Scam Awareness; Everyday AI Tools — AI Made Simple; Future of Work & AI), plus Phone Series, Car Series and Start Here. They may be private; WO-12 checks with the VPS listing. Never create a playlist automatically or a duplicate; never rename, delete or move anything; never upload or publish automatically; scheduled videos and publishing schedules are unchanged.
+
+## Permanent branding update (founder, 3 Dec 2026; all agents: Claude Cloud, Mac and Windows Claude Code, Codex, OpenCode)
+`brand/VIDEO_ENDING_STANDARD.md` governs every video ending (an addendum to Production Standard V5).
+- **Tagline retired:** "Two Nations. One Financial Future." is permanently retired from all future video production:
+  - narration, closing sequences, outro animations and end cards;
+  - subtitles;
+  - video and thumbnail templates and reusable assets;
+  - publishing descriptions.
+- **Logo files without the tagline:** `brand/tml-logo-primary-no-tagline.png` (light backgrounds) and `brand/tml-logo-white-no-tagline-1200.png` (dark backgrounds). The masters with the tagline are kept only as the historical record.
+- **Mandatory spoken ending, every English and Hindi video, Short, documentary and series:** "This is Two Market Ledger."
+  - It is followed by a clean, premium, cinematic logo animation of about 2–3 seconds.
+  - No other spoken tagline after it.
+- **No replacement tagline** until the founder approves one.
+- **No automatic re-renders** of published or scheduled videos. Historical records and archives are preserved.
+- **PC-21-S V5** stays the visual quality benchmark, but its old ending is no longer the approved branding standard.
+- **Gate:** `python3 tools/brand_check.py check <package|srt|script>` (also run by `tools/prodqueue.py`); `python3 tools/brand_check.py scan` keeps active files clean.
+- **Mac pipeline and Windows kit:** updated from their source by work order WO-13 (`production/WORK_ORDERS.md`).

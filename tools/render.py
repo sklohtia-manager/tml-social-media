@@ -30,7 +30,8 @@ graphic; text large enough for a phone (body 30 px or more at 1080 px wide); any
 source and date on the image; hypothetical examples are labelled; the signature line ("Are you financially ready for tomorrow?") is an approved optional line:
 once per piece, only when the topic fits, and in the caption rather than the image unless the image is the only text.
 Writes <date>-<edition>-<slug>-feed.jpg (1080x1350), -x.jpg (1600x900) and, for the ready series, -story.jpg (1080x1920).
-Uses the approved logo brand/tml-logo-primary.png on a warm-white band only (brand/LOGO_USAGE.md).
+Uses the approved logo without the retired tagline, brand/tml-logo-primary-no-tagline.png, on a warm-white band only
+(brand/LOGO_USAGE.md; founder, 3 Dec 2026: brand/VIDEO_ENDING_STANDARD.md).
 """
 import json
 import re
@@ -80,7 +81,7 @@ def fit(draw, text, name, start, minimum, width, max_lines):
 
 
 def paste_logo(canvas, box_w, y, band_h):
-    logo = Image.open(ROOT / "brand" / "tml-logo-primary.png").convert("RGBA")
+    logo = Image.open(ROOT / "brand" / "tml-logo-primary-no-tagline.png").convert("RGBA")
     width = max(360, min(480, box_w))
     height = round(logo.height * width / logo.width)
     if height > band_h - 40:

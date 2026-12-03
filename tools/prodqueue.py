@@ -10,7 +10,9 @@ produce the same video. Devices are never assumed online: packages wait in the q
   python3 tools/prodqueue.py collect [--push]     # import packages that routines pushed to claude/* branches
 States: claimed -> rendering -> rendered -> qc_passed | qc_failed -> approved -> published (per platform) | manual_pending
         | rejected | released (back to the queue). claim and approved/published/manual_pending first pass the mandatory
-        playlist register validation (tools/playlists.py gate; ops/YOUTUBE_PLAYLISTS.md). Every change is a git commit pushed to origin/main; a lost push race
+        playlist register validation (tools/playlists.py gate; ops/YOUTUBE_PLAYLISTS.md); claim and qc_passed/approved/published/
+        manual_pending also pass the branding gate (tools/brand_check.py; brand/VIDEO_ENDING_STANDARD.md: no retired tagline, the
+        narration ends with "This is Two Market Ledger."). Every change is a git commit pushed to origin/main; a lost push race
         means another agent got there first, and this agent backs off. PRODQUEUE_NO_GIT=1 disables git (tests only).
 """
 import hashlib
@@ -26,10 +28,11 @@ ROOT = Path(os.environ.get("PRODQUEUE_ROOT", Path(__file__).resolve().parent.par
 QUEUE, CLAIMS = ROOT / "production/queue", ROOT / "production/claims"
 AGENTS = ROOT / "production/agents.json"
 RULES = ["brand/LOGO_USAGE.md", "ops/MEDIA_STRATEGY_V3.md", "ops/MEDIA_STUDIO_HANDOFF.md", "ops/templates/video_script.md",
-         "ops/MODEL_EXPLAINER.md", "production/README.md", "ops/YOUTUBE_PLAYLISTS.md"]
+         "ops/MODEL_EXPLAINER.md", "production/README.md", "ops/YOUTUBE_PLAYLISTS.md", "brand/VIDEO_ENDING_STANDARD.md"]
 NO_GIT = os.environ.get("PRODQUEUE_NO_GIT") == "1"
 DONE = {"published", "rejected", "manual_pending"}
 PUBLISHING_STATES = {"approved", "published", "manual_pending"}
+BRAND_STATES = PUBLISHING_STATES | {"qc_passed"}
 
 
 def playlist_gate(package_id, content_id):
@@ -43,6 +46,18 @@ def playlist_gate(package_id, content_id):
     if problems:
         sys.exit("playlist register validation failed (python3 tools/playlists.py check); pull main and fix before "
                  "producing or publishing:\n  " + "\n  ".join(problems))
+
+
+def brand_gate(package_id, content_id):
+    """Mandatory branding gate (brand/VIDEO_ENDING_STANDARD.md, founder 3 Dec 2026) on the package's script, subtitles and upload text."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("tml_brand_check", Path(__file__).resolve().parent / "brand_check.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    problems = mod.package_gate(QUEUE / package_id, content_id)
+    if problems:
+        sys.exit("branding gate failed (python3 tools/brand_check.py check <package>; brand/VIDEO_ENDING_STANDARD.md):\n  "
+                 + "\n  ".join(problems))
 
 
 def now():
@@ -179,6 +194,7 @@ def main(argv):
         if "--rules-read" not in args:
             sys.exit("read the required rules first (production/README.md), then pass --rules-read")
         playlist_gate(data["packageId"], content_id)
+        brand_gate(data["packageId"], content_id)
         ok, why = eligible(data, out, agent, device, agents)
         if not ok:
             print(json.dumps({"claimed": False, "reason": why}))
@@ -207,6 +223,8 @@ def main(argv):
             sys.exit(f"--state must be one of {sorted(allowed)}")
         if state in PUBLISHING_STATES:
             playlist_gate(claim["package"], content_id)
+        if state in BRAND_STATES:
+            brand_gate(claim["package"], content_id)
         if state == "published" and not opt(args, "--url"):
             sys.exit("published needs --platform and --url confirmed on the platform")
         entry = {"at": now().isoformat(), "state": state, "by": f"{agent}@{device}", "note": opt(args, "--note", "")}

@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REQUIRED = [".claude/skills/tml-social-media/SKILL.md", "CLAUDE.md", "policy/FINANCIAL_CONTENT_RULES.md", "policy/FOUNDING_PRINCIPLES.md", "policy/AUTHORISATIONS.md",
-            "policy/EDITORIAL_POLICY.md", "brand/LOGO_USAGE.md", "brand/tml-logo-primary.png", "ops/RUNBOOK.md",
+            "policy/EDITORIAL_POLICY.md", "brand/LOGO_USAGE.md", "brand/tml-logo-primary-no-tagline.png", "ops/RUNBOOK.md",
             "ops/config.json", "ops/topic-cards.json", "tools/render.py",
             "fonts/Inter-Regular.otf", "fonts/Inter-SemiBold.otf", "fonts/Inter-Bold.otf", "fonts/InterDisplay-Bold.otf"]
 MUST_CONTAIN = {"policy/FINANCIAL_CONTENT_RULES.md": ["FE-01", "R02", "R08"],
@@ -52,7 +52,7 @@ def main(series):
         return 0 if ok else 2
     try:
         from PIL import Image
-        logo = Image.open(ROOT / "brand/tml-logo-primary.png")
+        logo = Image.open(ROOT / "brand/tml-logo-primary-no-tagline.png")
         check("logo decodes", logo.size[0] >= 1000 and logo.mode in ("RGBA", "LA"), f"{logo.size} {logo.mode}")
     except Exception as error:  # noqa: BLE001
         check("logo decodes", False, str(error))

@@ -3,7 +3,9 @@
 
   python3 tools/render_video.py spec.json out.mp4
 spec = {"series": "TWO MARKET LEDGER · FINANCIAL EDUCATION", "slides": [{"headline": "...", "body": "...", "seconds": 4}, ...],
-        "source": "Source: ABS, CPI, October 2026", "closing": "Learn. Understand. Stay Informed."}
+        "source": "Source: ABS, CPI, October 2026", "closing": "optional closing line, shown before the ending"}
+Every video ends with the mandatory branded ending (brand/VIDEO_ENDING_STANDARD.md, founder 3 Dec 2026): a final slide
+"This is Two Market Ledger." of about 2.5 s with the no-tagline logo, and nothing after it. The retired tagline is refused.
 Output is a SILENT DRAFT for owner review: never publish it automatically (owner release gate: narration, captions,
 rights and playback must be approved). Text stays inside mobile safe areas (top 250 px and bottom 380 px are kept clear).
 """
@@ -17,6 +19,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from render import BANNED, FOREST, GOLD, WARM, font, paste_logo, wrap  # noqa: E402
+from brand_check import ENDING, RETIRED  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
 
@@ -53,11 +56,13 @@ def frame(slide, spec, progress):
 
 def main(spec_path, out):
     spec = json.loads(Path(spec_path).read_text())
-    text = " ".join(s["headline"] + " " + s.get("body", "") for s in spec["slides"])
+    text = " ".join(s["headline"] + " " + s.get("body", "") for s in spec["slides"]) + " " + spec.get("closing", "")
     if BANNED.search(text):
         raise SystemExit(f"BLOCKED: prohibited wording ({BANNED.search(text).group(0)})")
-    slides = spec["slides"] + [{"headline": spec.get("closing", "Learn. Understand. Stay Informed."),
-                                "body": "Are you financially ready for tomorrow?", "seconds": 3}]
+    if RETIRED.search(json.dumps(spec)):
+        raise SystemExit("BLOCKED: the retired tagline (brand/VIDEO_ENDING_STANDARD.md)")
+    closing = [{"headline": spec["closing"], "seconds": 3}] if spec.get("closing") else []
+    slides = spec["slides"] + closing + [{"headline": ENDING, "body": "", "seconds": 2.5}]  # mandatory ending, nothing after it
     with tempfile.TemporaryDirectory() as tmp:
         n = 0
         for slide in slides:

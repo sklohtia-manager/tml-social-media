@@ -10,6 +10,7 @@
 | 0:31–0:44 | Three: learning. "Explain adding fractions like I learned it 30 years ago." Or practise job-interview questions with feedback. | Fraction bars 1/2 + 1/3 = 5/6 · interview-question bubble |
 | 0:44–0:55 | Four: long notices. Paste a newsletter, without private details, and ask for a list of dates and to-dos. Then check it against the original. | Newsletter → checklist with gold ticks |
 | 0:55–1:08 | Never share passwords, bank details, or tax file, Medicare or Aadhaar numbers. It can make mistakes, so check anything important. Other assistants work in a similar way; this isn't a product recommendation. | Lock-icon checklist · "It can be wrong: check it" · small text "No product endorsement" |
-| 1:08–1:12 | Start with one small task this week. Full guide on our YouTube channel. | Warm-white end card, TML logo, "Everyday AI · Full episode on YouTube" |
+| 1:08–1:12 | Start with one small task this week. Full guide on our YouTube channel. | "Everyday AI · Full episode on YouTube" |
+| 1:12–1:16 | This is Two Market Ledger. | Branded ending (`brand/VIDEO_ENDING_STANDARD.md`): clean cinematic animation of the no-tagline TML logo, about 2–3 s, then cut. No other words spoken or shown after this line |
 
-About 165 spoken words. Captions burned in. No signature line. Verify F2/F3 wording per `package.md` (Script A uses only F3 in general form).
+About 170 spoken words. Captions burned in. No signature line. Verify F2/F3 wording per `package.md` (Script A uses only F3 in general form).

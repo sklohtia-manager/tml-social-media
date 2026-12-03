@@ -5,6 +5,12 @@ A **transfer** of existing TML production files to the Windows laptop, not a red
 2. **Assets ZIP** `TML-Windows-Kit-1.0.0-assets.zip` (4.5 MB, 82 files, SHA-256 in `VERSION`), sent to the founder in the Claude app. It is not committed, because the brand-kit sources come from the private repository.
 Excluded: credentials, API keys, confidential founder files, private financial records, rendered videos, AI models.
 
+## Branding update (founder, 3 Dec 2026, permanent): read before any render
+The former tagline is retired. Every video ends with the spoken "This is Two Market Ledger." and a 2–3 s cinematic animation of the logo without the tagline. Nothing is spoken after it. Full rule: `brand/VIDEO_ENDING_STANDARD.md`.
+- **Until kit 1.1.4 arrives:** kit 1.1.3's `kit.py` end cards still load `from-mac/brand/tml-logo-primary-white-1200.png`, which contains the tagline. Do not use those end cards as they are.
+- **Use these logo files instead:** `brand/tml-logo-white-no-tagline-1200.png` (dark backgrounds) or `brand/tml-logo-primary-no-tagline.png` (light backgrounds).
+- **Kit 1.1.4:** the Mac updates its live pipeline and re-exports the kit with new hashes (WO-13). Don't edit `from-mac/` files by hand.
+
 ## Ownership (founder, 3 Dec 2026)
 - **Windows Claude Code owns the Everyday AI Sunday series.** The production queue enforces it (`production/agents.json` `seriesOwnership`): the Mac cannot claim Everyday AI outputs. Episode 1 (`production/queue/PKG-everydayai-20261206/`) is ready for Windows. Its OpenAI facts must be verified first (`verification-openai.md`), then QC and founder approval of the exact file.
 - **The Mac remains the primary workstation until 20 Dec 2026.** Both computers produce independent assignments in parallel; Windows never interrupts or duplicates active Mac production.
