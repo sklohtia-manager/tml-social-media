@@ -2,7 +2,7 @@
 
 Suggested time for every platform: **Sunday 6 Dec 2026, 7:30 PM Melbourne**. Hashtags: #EverydayAI #TwoMarketLedger #ChatGPT #AIForBeginners #DigitalSkills. After each platform, record it: `prodqueue.py update TML-EN-20261206-01 --state published --platform <p> --url <link> ...` (or `manual_pending`).
 
-**YouTube Shorts:** title "4 everyday jobs ChatGPT can help with | Everyday AI"; description from the manifest; playlist Everyday AI; Shorts frame thumbnail.
+**YouTube Shorts:** title "4 everyday jobs ChatGPT can help with | Everyday AI"; description from the manifest; playlist **Everyday AI Tools — AI Made Simple (playlist ID not yet verified: confirm in YouTube Studio)** (`ops/YOUTUBE_PLAYLISTS.md`; add it in Studio, never create a new playlist); Shorts frame thumbnail.
 
 **Instagram Reel (manual):**
 EVERYDAY AI | EDUCATION

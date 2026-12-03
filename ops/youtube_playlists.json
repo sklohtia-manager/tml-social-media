@@ -1,0 +1,218 @@
+{
+ "_about": "Canonical TML YouTube playlist register (Two Market Ledger channel). Machine-readable source for ops/YOUTUBE_PLAYLISTS.md (regenerate with: python3 tools/playlists.py render). Shared by every agent through this repository: Claude Cloud routines, Windows Claude Code, Mac Claude Code and OpenCode. Status 'reported' = name supplied by the founder or found in a record, existence and ID NOT verified; 'verified' = seen in a read-only listing of the confirmed TML channel (tmlpub.cli playlists) or copied from YouTube Studio by the founder, with ID and date; 'not_found' = absent from a complete channel listing (do not use; ask the founder). Only 'verified' entries are active. Nothing here creates, renames, deletes or reorders playlists, moves videos, uploads or publishes.",
+ "channel": "https://www.youtube.com/@TwoMarketLedger",
+ "updated": "2026-12-03",
+ "rules": [
+  "Never create a playlist that is already in this register, under any status. A 'reported' playlist is assumed to exist until a complete channel listing shows otherwise.",
+  "Upload packages, manifests, titles, descriptions and publishing inventories use the exact 'title' below. While an entry is 'reported', add ' (playlist ID not yet verified: confirm in YouTube Studio)' after the title.",
+  "Playlist placement is a manual YouTube Studio step by the founder; the worker's token cannot edit playlists. No automatic uploading or publishing.",
+  "IDs of private playlists are not committed (this repository is public); their entries record privacy only.",
+  "Series mappings marked 'proposed' need the founder's confirmation before a package uses them."
+ ],
+ "playlists": [
+  {
+   "key": "tml-originals",
+   "title": "TML Originals — Documentary Series",
+   "group": "founder-2026-12-03",
+   "status": "reported",
+   "source": "Founder instruction, 3 Dec 2026 (playlist being organised)",
+   "series": ["documentary"],
+   "mapping": "proposed",
+   "notes": "TML documentaries other than The Price of Our Choices, which keeps its own existing playlists."
+  },
+  {
+   "key": "financial-awareness-en",
+   "title": "Financial Awareness — English",
+   "group": "founder-2026-12-03",
+   "status": "reported",
+   "source": "Founder instruction, 3 Dec 2026 (playlist being organised)",
+   "series": ["financial-awareness"],
+   "mapping": "proposed",
+   "notes": "May be the existing 'Awareness (English)' playlist renamed (site.js series list). Confirm from the listing before treating them as two playlists; never create a second."
+  },
+  {
+   "key": "digital-safety",
+   "title": "Digital Safety & AI Scam Awareness",
+   "group": "founder-2026-12-03",
+   "status": "reported",
+   "source": "Founder instruction, 3 Dec 2026 (playlist being organised)",
+   "series": ["digital-safety"],
+   "mapping": "proposed",
+   "notes": "Online safety, scams and AI-enabled fraud awareness. No current series package uses it."
+  },
+  {
+   "key": "everyday-ai",
+   "title": "Everyday AI Tools — AI Made Simple",
+   "group": "founder-2026-12-03",
+   "status": "reported",
+   "source": "Founder instruction, 3 Dec 2026 (playlist being organised)",
+   "series": ["everydayai"],
+   "mapping": "founder",
+   "notes": "Everyday AI Sunday series (ops/series/everydayai.md; Windows Claude Code). Replaces the earlier 'create an Everyday AI playlist if none exists' instruction: no new Everyday AI playlist is created."
+  },
+  {
+   "key": "future-of-work",
+   "title": "Future of Work & AI",
+   "group": "founder-2026-12-03",
+   "status": "reported",
+   "source": "Founder instruction, 3 Dec 2026 (playlist being organised)",
+   "series": ["future-of-work"],
+   "mapping": "proposed",
+   "notes": "Proposed home for Future of Your Working Life (FWL) and Future of AI topics. Whether AI Career (AI-C) episodes move here or stay in 'AI Skills: Side Income & Your Second Career' is the founder's decision; nothing is moved."
+  },
+  {
+   "key": "price-of-our-choices-en",
+   "title": "The Price of Our Choices — Everyday Financial Awareness",
+   "group": "existing",
+   "status": "reported",
+   "source": "Mac pipeline price-of-our-choices-src/package.py and upload_specs.py ('existing playlist'); founder plan 3 Dec 2026 (English playlist)",
+   "series": ["price-of-our-choices"],
+   "mapping": "founder",
+   "notes": "Preserved. New Price of Our Choices documentaries use this English playlist."
+  },
+  {
+   "key": "price-of-our-choices-hi",
+   "title": null,
+   "label": "The Price of Our Choices (Hindi playlist; exact title to record)",
+   "group": "existing",
+   "status": "reported",
+   "source": "Founder plan, 3 Dec 2026",
+   "series": ["price-of-our-choices-hi"],
+   "mapping": "founder",
+   "notes": "Preserved. Hindi production is paused; no new uploads planned."
+  },
+  {
+   "key": "tech-update",
+   "title": "Tech Update",
+   "group": "existing",
+   "status": "reported",
+   "source": "two-market-ledger web/public/site.js series list; founder screenshots, 3 Dec 2026",
+   "series": ["techvideo"],
+   "mapping": "founder",
+   "notes": "Preserved. The channel has two overlapping Tech Update playlists; until the founder chooses (OWNER_ACTIONS item E), packages name both and the founder picks at upload."
+  },
+  {
+   "key": "tech-update-2",
+   "title": null,
+   "label": "Second, overlapping Tech Update playlist (exact title to record)",
+   "group": "existing",
+   "status": "reported",
+   "source": "Founder screenshots, 3 Dec 2026",
+   "series": ["techvideo"],
+   "mapping": "founder",
+   "notes": "Preserved. Delete, merge or rename nothing without founder approval."
+  },
+  {
+   "key": "book-summaries",
+   "title": "Book Summaries",
+   "group": "existing",
+   "status": "reported",
+   "source": "two-market-ledger web/public/site.js series list",
+   "series": ["book-summaries"],
+   "mapping": "founder",
+   "notes": "Preserved."
+  },
+  {
+   "key": "phone",
+   "title": "Phone Series",
+   "group": "existing",
+   "status": "reported",
+   "source": "two-market-ledger web/public/site.js series list",
+   "series": ["phone"],
+   "mapping": "founder",
+   "notes": "Preserved. Phone and consumer tech."
+  },
+  {
+   "key": "car",
+   "title": "Car Series",
+   "group": "existing",
+   "status": "reported",
+   "source": "two-market-ledger web/public/site.js series list",
+   "series": ["car"],
+   "mapping": "founder",
+   "notes": "Preserved. Car and household finance."
+  },
+  {
+   "key": "ai-skills",
+   "title": "AI Skills: Side Income & Your Second Career",
+   "group": "existing",
+   "status": "reported",
+   "source": "two-market-ledger web/public/site.js series list",
+   "series": ["ai-career"],
+   "mapping": "founder",
+   "notes": "Preserved. AI Career (AI-C) episodes; scheduled uploads are not touched."
+  },
+  {
+   "key": "start-here",
+   "title": "Start Here: Everyday Money Explained",
+   "group": "existing",
+   "status": "reported",
+   "source": "Codex public reconciliation, issue #17 (27 Nov 2026)",
+   "series": ["start-here"],
+   "mapping": "founder",
+   "notes": "Preserved."
+  },
+  {
+   "key": "awareness-en",
+   "title": null,
+   "label": "Awareness (English) (site.js series label; exact playlist title to record)",
+   "group": "existing",
+   "status": "reported",
+   "source": "two-market-ledger web/public/site.js series list",
+   "series": [],
+   "mapping": "founder",
+   "notes": "Possibly the same playlist as 'Financial Awareness — English'."
+  },
+  {
+   "key": "awareness-hi",
+   "title": null,
+   "label": "Awareness (Hindi) (site.js series label; exact playlist title to record)",
+   "group": "existing",
+   "status": "reported",
+   "source": "two-market-ledger web/public/site.js series list",
+   "series": [],
+   "mapping": "founder",
+   "notes": "Preserved. Hindi production paused."
+  },
+  {
+   "key": "australian-economy",
+   "title": "Australian Economy Explained",
+   "group": "existing",
+   "status": "reported",
+   "source": "Founder accelerated plan, 3 Dec 2026 (existing playlists to strengthen)",
+   "series": [],
+   "mapping": "founder",
+   "notes": "Preserved."
+  },
+  {
+   "key": "living-in-australia",
+   "title": "Living in Australia",
+   "group": "existing",
+   "status": "reported",
+   "source": "Founder accelerated plan, 3 Dec 2026 (existing playlists to strengthen)",
+   "series": [],
+   "mapping": "founder",
+   "notes": "Preserved."
+  },
+  {
+   "key": "inflation",
+   "title": "Inflation and Purchasing Power",
+   "group": "existing",
+   "status": "reported",
+   "source": "Founder accelerated plan, 3 Dec 2026 (existing playlists to strengthen)",
+   "series": [],
+   "mapping": "founder",
+   "notes": "Preserved."
+  },
+  {
+   "key": "financial-education",
+   "title": "Financial Education",
+   "group": "existing",
+   "status": "reported",
+   "source": "Founder accelerated plan, 3 Dec 2026 (existing playlists to strengthen)",
+   "series": [],
+   "mapping": "founder",
+   "notes": "Preserved."
+  }
+ ]
+}

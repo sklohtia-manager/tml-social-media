@@ -25,7 +25,7 @@ ROOT = Path(os.environ.get("PRODQUEUE_ROOT", Path(__file__).resolve().parent.par
 QUEUE, CLAIMS = ROOT / "production/queue", ROOT / "production/claims"
 AGENTS = ROOT / "production/agents.json"
 RULES = ["brand/LOGO_USAGE.md", "ops/MEDIA_STRATEGY_V3.md", "ops/MEDIA_STUDIO_HANDOFF.md", "ops/templates/video_script.md",
-         "ops/MODEL_EXPLAINER.md", "production/README.md"]
+         "ops/MODEL_EXPLAINER.md", "production/README.md", "ops/YOUTUBE_PLAYLISTS.md"]
 NO_GIT = os.environ.get("PRODQUEUE_NO_GIT") == "1"
 DONE = {"published", "rejected", "manual_pending"}
 

@@ -1,38 +1,77 @@
 # YouTube playlist register (Two Market Ledger channel, https://www.youtube.com/@TwoMarketLedger)
 
-**Rule:** use existing playlists; never create a duplicate. A playlist is used by ID only after its ID is recorded here from a verified source (YouTube Studio, or `python3 -m tmlpub.cli playlists` on the VPS, which lists the confirmed channel's playlists with the existing read-only token).
+**Canonical register for every agent** (Claude Cloud routines, Windows Claude Code, Mac Claude Code, OpenCode). The data lives in `ops/youtube_playlists.json`; the table below is generated from it (`python3 tools/playlists.py render`). Never edit one without the other: `python3 tools/playlists.py check` fails if they differ.
 
-## What the records show (checked 2 Dec 2026)
-| Source | Finding |
-|---|---|
-| `tml-social-media` (all files) | No playlist IDs or names recorded. |
-| Private repo `two-market-ledger` (main and `claude/public-site-release-2026-12-01`) | `web/public/site.js` lists the channel's series: Awareness (English), Awareness (Hindi), **Tech Update**, AI Skills: Side Income & Your Second Career, Book Summaries, Phone Series, Car Series. `YOUTUBE.playlists` is empty: "filled after each playlist is verified". |
-| Issue #17 (Codex, 27–28 Nov) | Codex's public reconciliation found **nine playlists** on the channel; one is named "Start Here: Everyday Money Explained". The other names and all IDs were not recorded. Playlist URLs are listed as "unverified" (30 Nov). |
-| Upload records (`queue/manual/`, `content/history.json`) | No playlist placement recorded for TML-YT-001/002 or the English wages episode (`dldwN1ELwIE`). |
-| Live check from cloud sessions | Not possible: `www.youtube.com` is blocked by the cloud network policy. |
+## Rules (founder, 3 Dec 2026)
+1. **Never create a duplicate playlist.** Every playlist in this register is assumed to exist, whatever its status, until a complete channel listing shows otherwise. If a series has no playlist here, ask the founder; don't create one.
+2. **Only VERIFIED entries are active.** An entry is verified when its title and ID were read from the confirmed TML channel (read-only `tmlpub.cli playlists` on the VPS) or copied by the founder from YouTube Studio, with the date. Names the founder supplied but that no listing has confirmed stay `reported`.
+3. **Use the exact register title** in upload packages (`upload-<contentId>.md`), manifests (`"playlist"`), YouTube titles and descriptions where a series or playlist is named, and publishing inventories (`tools/upload_register.py`). Get the line with `python3 tools/playlists.py resolve <series>`. While the entry is `reported`, the line ends with "(playlist ID not yet verified: confirm in YouTube Studio)"; mappings marked *proposed* need the founder's confirmation before use.
+4. **Preserved, unchanged:** The Price of Our Choices (English and Hindi), Book Summaries, Tech Update (both overlapping playlists), Phone Series, Car Series and every other existing playlist. Nothing is deleted, renamed, merged, reordered or changed in visibility, and no video is moved, without the founder's approval.
+5. **No automatic uploading or publishing.** Placing a video in a playlist is a manual YouTube Studio step by the founder (the worker's token has `youtube.upload` and `youtube.readonly` only). Publishing schedules are not changed by this register.
+6. IDs of **private** playlists are not committed (this repository is public); the entry records the privacy only.
 
-## Owner information (3 Dec 2026)
-The owner's screenshots show **18 distinct playlists**, including **two overlapping Tech Update playlists**; The Price of Our Choices has an English and a Hindi playlist (new documentaries use the English one). Record every playlist from the listing; recommend a consolidated structure; delete nothing, move nothing, change no visibility without approval. Until the owner chooses between the two Tech Update playlists, upload packages name both and the owner picks at upload.
+## Verification status (3 Dec 2026)
+**None of the playlists is verified yet**, including the five the founder is organising. This register records them as `reported`, not active:
+- Cloud sessions cannot reach `www.youtube.com` (blocked by the environment's network policy), and the YouTube Data API needs the channel's OAuth token, which exists only on the VPS.
+- No computer was attached to the cloud session, and no channel listing or Studio link has been committed to any repository.
+- Earlier records: Codex's public check (issue #17, 27 Nov) counted nine playlists and recorded one name; the founder's screenshots (3 Dec) show 18, including two overlapping Tech Update playlists. No IDs were recorded.
+
+### To verify (either is enough; about 2 minutes)
+**A. Any Claude Code session with the VPS SSH access (Mac or Windows; read-only, nothing installed or restarted):**
+```
+ssh <vps> 'sudo -u tmlsocial git -C /var/lib/tml-social/repo pull --ff-only -q && sudo -u tmlsocial env TMLPUB_SECRETS=/etc/tml-social PYTHONPATH=/var/lib/tml-social/repo/worker python3 -B -m tmlpub.cli playlists' > youtube-playlists.json
+python3 tools/playlists.py import youtube-playlists.json --by "Claude Code (<device>) via VPS listing" --dry-run
+python3 tools/playlists.py import youtube-playlists.json --by "Claude Code (<device>) via VPS listing"
+python3 tools/playlists.py check
+```
+Then commit `ops/youtube_playlists.json` and `ops/YOUTUBE_PLAYLISTS.md` and push to `main`. Keep `youtube-playlists.json` itself out of Git. The listing (`playlists.list`, mine=true, `youtube.readonly`) checks that the token belongs to the confirmed TML channel first. It creates and changes nothing.
+
+**B. Founder, in YouTube Studio:** Content → Playlists → open each playlist → copy its link. For each one:
+```
+python3 tools/playlists.py record everyday-ai --url "https://www.youtube.com/playlist?list=PL…" --title "<exact title as shown in Studio>" --by founder
+```
+(or paste the links in the chat to a Claude session, which runs the command).
+
+When the import runs, titles that differ only in dash style, spacing, letter case or "&"/"and" match the founder's names. The channel's exact title is then recorded as the verified name. Channel playlists not yet in the register are added for the founder to map. Register titles missing from the channel are marked `not_found` and are not used.
 
 ## Register
-| Series | Playlist name | Playlist ID / URL | Verified | Notes |
-|---|---|---|---|---|
-| Tech Update | Tech Update (name from site.js) | **unknown** | no | **Blocker**: ID not recorded anywhere. Use this playlist only; do not create another |
-| Everyday AI | none known | — | — | New series approved 2 Dec 2026. Create once in Studio when Episode 1 publishes **only if** the playlist list shows no Everyday AI playlist |
-| Start Here | Start Here: Everyday Money Explained | unknown | name only (Codex, 27 Nov) | |
+<!-- register:start (generated by tools/playlists.py render; edit ops/youtube_playlists.json) -->
+| Key | Playlist (exact title) | Status | Playlist ID / URL | Verified | Series (mapping) | Notes |
+|---|---|---|---|---|---|---|
+| `tml-originals` | TML Originals — Documentary Series | reported | unknown | no | documentary (proposed) | TML documentaries other than The Price of Our Choices, which keeps its own existing playlists. |
+| `financial-awareness-en` | Financial Awareness — English | reported | unknown | no | financial-awareness (proposed) | May be the existing 'Awareness (English)' playlist renamed (site.js series list). Confirm from the listing before treating them as two playlists; never create a second. |
+| `digital-safety` | Digital Safety & AI Scam Awareness | reported | unknown | no | digital-safety (proposed) | Online safety, scams and AI-enabled fraud awareness. No current series package uses it. |
+| `everyday-ai` | Everyday AI Tools — AI Made Simple | reported | unknown | no | everydayai (founder) | Everyday AI Sunday series (ops/series/everydayai.md; Windows Claude Code). Replaces the earlier 'create an Everyday AI playlist if none exists' instruction: no new Everyday AI playlist is created. |
+| `future-of-work` | Future of Work & AI | reported | unknown | no | future-of-work (proposed) | Proposed home for Future of Your Working Life (FWL) and Future of AI topics. Whether AI Career (AI-C) episodes move here or stay in 'AI Skills: Side Income & Your Second Career' is the founder's decision; nothing is moved. |
+| `price-of-our-choices-en` | The Price of Our Choices — Everyday Financial Awareness | reported | unknown | no | price-of-our-choices (founder) | Preserved. New Price of Our Choices documentaries use this English playlist. |
+| `price-of-our-choices-hi` | _The Price of Our Choices (Hindi playlist; exact title to record)_ | reported | unknown | no | price-of-our-choices-hi (founder) | Preserved. Hindi production is paused; no new uploads planned. |
+| `tech-update` | Tech Update | reported | unknown | no | techvideo (founder) | Preserved. The channel has two overlapping Tech Update playlists; until the founder chooses (OWNER_ACTIONS item E), packages name both and the founder picks at upload. |
+| `tech-update-2` | _Second, overlapping Tech Update playlist (exact title to record)_ | reported | unknown | no | techvideo (founder) | Preserved. Delete, merge or rename nothing without founder approval. |
+| `book-summaries` | Book Summaries | reported | unknown | no | book-summaries (founder) | Preserved. |
+| `phone` | Phone Series | reported | unknown | no | phone (founder) | Preserved. Phone and consumer tech. |
+| `car` | Car Series | reported | unknown | no | car (founder) | Preserved. Car and household finance. |
+| `ai-skills` | AI Skills: Side Income & Your Second Career | reported | unknown | no | ai-career (founder) | Preserved. AI Career (AI-C) episodes; scheduled uploads are not touched. |
+| `start-here` | Start Here: Everyday Money Explained | reported | unknown | no | start-here (founder) | Preserved. |
+| `awareness-en` | _Awareness (English) (site.js series label; exact playlist title to record)_ | reported | unknown | no | — (founder) | Possibly the same playlist as 'Financial Awareness — English'. |
+| `awareness-hi` | _Awareness (Hindi) (site.js series label; exact playlist title to record)_ | reported | unknown | no | — (founder) | Preserved. Hindi production paused. |
+| `australian-economy` | Australian Economy Explained | reported | unknown | no | — (founder) | Preserved. |
+| `living-in-australia` | Living in Australia | reported | unknown | no | — (founder) | Preserved. |
+| `inflation` | Inflation and Purchasing Power | reported | unknown | no | — (founder) | Preserved. |
+| `financial-education` | Financial Education | reported | unknown | no | — (founder) | Preserved. |
+<!-- register:end -->
 
-## Request to Claude Code (posted on issue #17, 3 Dec 2026)
-Claude Code on the VPS (the worker's repository checkout pulls `main` automatically; nothing is installed or restarted):
-```
-sudo -u tmlsocial git -C /var/lib/tml-social/repo pull --ff-only --quiet
-sudo -u tmlsocial env TMLPUB_SECRETS=/etc/tml-social PYTHONPATH=/var/lib/tml-social/repo/worker \
-  python3 -B -m tmlpub.cli playlists
-```
-Read-only (`playlists.list`, mine=true, `youtube.readonly`); it first checks the token belongs to the confirmed TML channel. Then record **every** playlist's title, ID and URL in the register table above (mark the Tech Update row Verified = yes, with the date), commit and push. Create nothing, change nothing on YouTube.
-
-## How to fill it (either is enough)
-1. **Founder, 1 minute:** YouTube Studio → Content → Playlists → open "Tech Update" → copy the link (`https://www.youtube.com/playlist?list=PL…`) and send it, or paste it into this table.
-2. **Claude Code on the VPS:** update the worker checkout to this commit, then run `sudo -u tml-social python3 -m tmlpub.cli playlists` (read-only; no uploads, no changes) and record every playlist's title and URL here.
+## Series → playlist (what packages use)
+| Series (file) | Playlist | Mapping |
+|---|---|---|
+| Everyday AI, Sunday (`ops/series/everydayai.md`) | Everyday AI Tools — AI Made Simple | founder. Replaces the earlier "create an Everyday AI playlist if none exists": no new playlist is created |
+| Tech Update video (`ops/series/techvideo.md`) | Tech Update (and the second, overlapping Tech Update playlist) | founder; the founder picks one at upload until consolidation (OWNER_ACTIONS E) |
+| The Price of Our Choices | The Price of Our Choices — Everyday Financial Awareness (English); the Hindi playlist for Hindi | founder |
+| Book summaries / Phone / Car | Book Summaries / Phone Series / Car Series | founder |
+| AI Career (AI-C) | AI Skills: Side Income & Your Second Career | founder (existing; scheduled uploads untouched) |
+| Other TML documentaries | TML Originals — Documentary Series | proposed |
+| English financial awareness | Financial Awareness — English (may be "Awareness (English)" renamed) | proposed |
+| Online safety and scams | Digital Safety & AI Scam Awareness | proposed |
+| Future of Your Working Life, Future of AI | Future of Work & AI | proposed |
 
 ## Why playlist placement is manual
 The worker's token has `youtube.upload` and `youtube.readonly` only. Adding a video to a playlist needs `youtube` or `youtube.force-ssl`, which would mean re-authorising. So placement is done in YouTube Studio after upload, from the manual package. Re-authorising for a wider scope is optional and not planned.

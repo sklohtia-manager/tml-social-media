@@ -134,7 +134,7 @@
           ]
         }
       },
-      "youtubePlaylist": "Tech Update (existing; ID unverified, see ops/YOUTUBE_PLAYLISTS.md; never create a duplicate)",
+      "youtubePlaylist": "Tech Update (existing; register ops/youtube_playlists.json, `python3 tools/playlists.py resolve techvideo`; never create a duplicate)",
       "researchBudget": {
         "pageFetches": 8,
         "webSearches": 3

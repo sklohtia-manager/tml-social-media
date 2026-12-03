@@ -9,9 +9,10 @@
 4. `ops/templates/video_script.md`: voice, hook, labels, no automatic disclaimers.
 5. `ops/MODEL_EXPLAINER.md`: the model graphic layout.
 6. This file.
-7. On the production machine: the TML Media Studio master rulebook, the shared production skills, the visual originality registry and the approved narration configuration.
+7. `ops/YOUTUBE_PLAYLISTS.md`: the canonical playlist register. Use exact register names (`python3 tools/playlists.py resolve <series>`); never create a playlist.
+8. On the production machine: the TML Media Studio master rulebook, the shared production skills, the visual originality registry and the approved narration configuration.
 
-**Mac and Windows use identical rules.** Both machines read the same files from this repository and identical copies of the Media Studio rules in item 7; a Windows agent never works from an older or edited copy. Quality control (`tools/video_qc.py` plus a full watch-through) is the same on both. `prodqueue.py claim` refuses to run without `--rules-read` and records which version of each repository file you read.
+**Mac and Windows use identical rules.** Both machines read the same files from this repository and identical copies of the Media Studio rules in item 8; a Windows agent never works from an older or edited copy. Quality control (`tools/video_qc.py` plus a full watch-through) is the same on both. `prodqueue.py claim` refuses to run without `--rules-read` and records which version of each repository file you read.
 
 **Verification gate:** if a package has `verification-*.md` with any item not marked VERIFIED (with source URL and date), do not record narration until it is completed from the official sources it names.
 
@@ -23,7 +24,7 @@
 | `script-<contentId>.md` | timed script, narration instructions (pace, tone, pronunciation), on-screen text per beat, visual plan |
 | `<contentId>.srt` | subtitle draft; re-time it to the final narration |
 | `manifest-<contentId>.json` | `ops/MEDIA_STUDIO_HANDOFF.md` manifest draft (status `draft`) |
-| `upload-<contentId>.md` | manual publishing package: title, captions per platform, hashtags, thumbnail brief, playlist, suggested time, `Ref:` line |
+| `upload-<contentId>.md` | manual publishing package: title, captions per platform, hashtags, thumbnail brief, playlist (exact register name, `tools/playlists.py resolve`), suggested time, `Ref:` line |
 Research is never repeated locally. If a fact looks wrong, stop and flag it (`update --state rejected --note ...`); don't re-research silently.
 
 ## Claim, produce, record (git is the lock)
