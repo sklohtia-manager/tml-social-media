@@ -1,9 +1,9 @@
 {
- "_about": "Canonical TML YouTube playlist register (Two Market Ledger channel). Machine-readable source for ops/YOUTUBE_PLAYLISTS.md (regenerate with: python3 tools/playlists.py render). Shared by every agent through this repository: Claude Cloud routines, Windows Claude Code, Mac Claude Code and OpenCode. Status 'reported' = name supplied by the founder or found in a record, existence and ID NOT verified; 'verified' = seen in a read-only listing of the confirmed TML channel (tmlpub.cli playlists) or copied from YouTube Studio by the founder, with ID and date; 'not_found' = absent from a complete channel listing (do not use; ask the founder). Only 'verified' entries are active. Nothing here creates, renames, deletes or reorders playlists, moves videos, uploads or publishes.",
+ "_about": "Canonical TML YouTube playlist register (Two Market Ledger channel). Machine-readable source for ops/YOUTUBE_PLAYLISTS.md (regenerate with: python3 tools/playlists.py render). Shared by every agent through this repository: Claude Cloud routines, Windows Claude Code, Mac Claude Code and OpenCode. Status 'reported' = name supplied by the founder or found in a record, existence and ID NOT verified; 'verified' = seen on the confirmed TML channel (UCP8tSrTIHsV9sGeuXlkJe2Q) in a read-only listing (tmlpub.cli playlists) or on its public playlists page or copied from YouTube Studio by the founder, with ID and date; 'not_found' = absent from a complete channel listing (do not use; ask the founder). Only 'verified' entries are active. Nothing here creates, renames, deletes or reorders playlists, moves videos, uploads or publishes.",
  "channel": "https://www.youtube.com/@TwoMarketLedger",
  "updated": "2026-12-03",
  "rules": [
-  "Never create a playlist that is already in this register, under any status. A 'reported' playlist is assumed to exist until a complete channel listing shows otherwise.",
+  "Never create a playlist that is already in this register, under any status. A 'reported' playlist may exist privately; it is never created automatically.",
   "Upload packages, manifests, titles, descriptions and publishing inventories use the exact 'title' below. While an entry is 'reported', add ' (playlist ID not yet verified: confirm in YouTube Studio)' after the title.",
   "Playlist placement is a manual YouTube Studio step by the founder; the worker's token cannot edit playlists. No automatic uploading or publishing.",
   "IDs of private playlists are not committed (this repository is public); their entries record privacy only.",
@@ -11,208 +11,473 @@
  ],
  "playlists": [
   {
-   "key": "tml-originals",
-   "title": "TML Originals — Documentary Series",
-   "group": "founder-2026-12-03",
-   "status": "reported",
-   "source": "Founder instruction, 3 Dec 2026 (playlist being organised)",
-   "series": ["documentary"],
-   "mapping": "proposed",
-   "notes": "TML documentaries other than The Price of Our Choices, which keeps its own existing playlists."
-  },
-  {
-   "key": "financial-awareness-en",
-   "title": "Financial Awareness — English",
-   "group": "founder-2026-12-03",
-   "status": "reported",
-   "source": "Founder instruction, 3 Dec 2026 (playlist being organised)",
-   "series": ["financial-awareness"],
-   "mapping": "proposed",
-   "notes": "May be the existing 'Awareness (English)' playlist renamed (site.js series list). Confirm from the listing before treating them as two playlists; never create a second."
-  },
-  {
-   "key": "digital-safety",
-   "title": "Digital Safety & AI Scam Awareness",
-   "group": "founder-2026-12-03",
-   "status": "reported",
-   "source": "Founder instruction, 3 Dec 2026 (playlist being organised)",
-   "series": ["digital-safety"],
-   "mapping": "proposed",
-   "notes": "Online safety, scams and AI-enabled fraud awareness. No current series package uses it."
-  },
-  {
    "key": "everyday-ai",
-   "title": "Everyday AI Tools — AI Made Simple",
-   "group": "founder-2026-12-03",
-   "status": "reported",
-   "source": "Founder instruction, 3 Dec 2026 (playlist being organised)",
-   "series": ["everydayai"],
-   "mapping": "founder",
-   "notes": "Everyday AI Sunday series (ops/series/everydayai.md; Windows Claude Code). Replaces the earlier 'create an Everyday AI playlist if none exists' instruction: no new Everyday AI playlist is created."
+   "title": "Everyday AI | Practical Tools for Real Life",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLV6xW5lNFWVU",
+   "url": "https://www.youtube.com/playlist?list=PLV6xW5lNFWVU",
+   "privacy": "public",
+   "videos": 13,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [
+    "everydayai"
+   ],
+   "mapping": "title",
+   "notes": "Everyday AI series (Windows Claude Code). The founder's intended name 'Everyday AI Tools — AI Made Simple' is not on the channel yet (entry everyday-ai-tools-planned); until the founder renames this playlist in Studio, packages use this verified title. Never create a second Everyday AI playlist."
   },
   {
-   "key": "future-of-work",
-   "title": "Future of Work & AI",
-   "group": "founder-2026-12-03",
-   "status": "reported",
-   "source": "Founder instruction, 3 Dec 2026 (playlist being organised)",
-   "series": ["future-of-work"],
-   "mapping": "proposed",
-   "notes": "Proposed home for Future of Your Working Life (FWL) and Future of AI topics. Whether AI Career (AI-C) episodes move here or stay in 'AI Skills: Side Income & Your Second Career' is the founder's decision; nothing is moved."
+   "key": "tech-update-automation",
+   "title": "Tech Update | AI, Automation & the Future of Work",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLHbVmLDRtydA",
+   "url": "https://www.youtube.com/playlist?list=PLHbVmLDRtydA",
+   "privacy": "public",
+   "videos": 6,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [
+    "techvideo",
+    "future-of-work"
+   ],
+   "mapping": "title",
+   "notes": "DUPLICATE PAIR with tech-update-future-of-work (both Tech Update; 6 vs 12 videos). Founder chooses which one new episodes use (OWNER_ACTIONS E); packages name both until then. Nothing merged, renamed or moved.",
+   "reportedTitle": "Tech Update"
+  },
+  {
+   "key": "tech-update-future-of-work",
+   "title": "Tech Update | AI & Future of Work",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLImnRXbA829I",
+   "url": "https://www.youtube.com/playlist?list=PLImnRXbA829I",
+   "privacy": "public",
+   "videos": 12,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [
+    "techvideo",
+    "future-of-work"
+   ],
+   "mapping": "title",
+   "notes": "DUPLICATE PAIR with tech-update-automation. See that entry.",
+   "reportedTitle": "Tech Update"
+  },
+  {
+   "key": "ai-skills",
+   "title": "AI Skills — Side Income & Your Second Career",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLD6Yvukn9XEE",
+   "url": "https://www.youtube.com/playlist?list=PLD6Yvukn9XEE",
+   "privacy": "public",
+   "videos": 16,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [
+    "ai-career"
+   ],
+   "mapping": "exact",
+   "notes": "AI Career (AI-C) episodes. site.js writes it with a colon; the channel uses an em dash: use the channel title. Scheduled AI-C uploads are not touched.",
+   "reportedTitle": "AI Skills: Side Income & Your Second Career"
   },
   {
    "key": "price-of-our-choices-en",
    "title": "The Price of Our Choices — Everyday Financial Awareness",
-   "group": "existing",
-   "status": "reported",
-   "source": "Mac pipeline price-of-our-choices-src/package.py and upload_specs.py ('existing playlist'); founder plan 3 Dec 2026 (English playlist)",
-   "series": ["price-of-our-choices"],
-   "mapping": "founder",
-   "notes": "Preserved. New Price of Our Choices documentaries use this English playlist."
+   "group": "channel",
+   "status": "verified",
+   "id": "PLG3EyUxItGe0",
+   "url": "https://www.youtube.com/playlist?list=PLG3EyUxItGe0",
+   "privacy": "public",
+   "videos": 4,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [
+    "price-of-our-choices"
+   ],
+   "mapping": "exact",
+   "notes": "Preserved. New Price of Our Choices documentaries use this English playlist (founder, 3 Dec)."
   },
   {
    "key": "price-of-our-choices-hi",
-   "title": null,
-   "label": "The Price of Our Choices (Hindi playlist; exact title to record)",
-   "group": "existing",
-   "status": "reported",
-   "source": "Founder plan, 3 Dec 2026",
-   "series": ["price-of-our-choices-hi"],
-   "mapping": "founder",
-   "notes": "Preserved. Hindi production is paused; no new uploads planned."
+   "title": "The Price of Our Choices – Hindi | वित्तीय जागरूकता",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLW58xNcGnRvo",
+   "url": "https://www.youtube.com/playlist?list=PLW58xNcGnRvo",
+   "privacy": "public",
+   "videos": 3,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [
+    "price-of-our-choices-hi"
+   ],
+   "mapping": "exact",
+   "notes": "Preserved. Hindi production paused. Note the en dash (–) here vs em dash (—) in the English title."
   },
   {
-   "key": "tech-update",
-   "title": "Tech Update",
-   "group": "existing",
-   "status": "reported",
-   "source": "two-market-ledger web/public/site.js series list; founder screenshots, 3 Dec 2026",
-   "series": ["techvideo"],
-   "mapping": "founder",
-   "notes": "Preserved. The channel has two overlapping Tech Update playlists; until the founder chooses (OWNER_ACTIONS item E), packages name both and the founder picks at upload."
+   "key": "book-insights-en",
+   "title": "Financial Literacy & Book Insights – English",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLKvCZ1k4ARhc",
+   "url": "https://www.youtube.com/playlist?list=PLKvCZ1k4ARhc",
+   "privacy": "public",
+   "videos": 12,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [
+    "book-summaries"
+   ],
+   "mapping": "title",
+   "notes": "Book summaries (site.js 'Book Summaries'). No playlist titled 'Book Summaries' exists publicly.",
+   "reportedTitle": "Book Summaries"
   },
   {
-   "key": "tech-update-2",
-   "title": null,
-   "label": "Second, overlapping Tech Update playlist (exact title to record)",
-   "group": "existing",
-   "status": "reported",
-   "source": "Founder screenshots, 3 Dec 2026",
-   "series": ["techvideo"],
-   "mapping": "founder",
-   "notes": "Preserved. Delete, merge or rename nothing without founder approval."
+   "key": "book-insights-hi",
+   "title": "Financial Literacy & Book Insights – Hindi | वित्तीय शिक्षा",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLJ0KbWdueKJo",
+   "url": "https://www.youtube.com/playlist?list=PLJ0KbWdueKJo",
+   "privacy": "public",
+   "videos": 2,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [
+    "book-summaries-hi"
+   ],
+   "mapping": "title",
+   "notes": "Hindi pair of book-insights-en. Hindi production paused."
   },
   {
-   "key": "book-summaries",
-   "title": "Book Summaries",
-   "group": "existing",
-   "status": "reported",
-   "source": "two-market-ledger web/public/site.js series list",
-   "series": ["book-summaries"],
-   "mapping": "founder",
+   "key": "fin-awareness-shorts-en",
+   "title": "Financial Awareness & Education Shorts – English",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLKXPnIyhdHEI",
+   "url": "https://www.youtube.com/playlist?list=PLKXPnIyhdHEI",
+   "privacy": "public",
+   "videos": 6,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [
+    "financial-awareness"
+   ],
+   "mapping": "title",
+   "notes": "Closest existing playlist to the founder's 'Financial Awareness — English' (entry financial-awareness-en-planned). OVERLAPS fin-literacy-shorts-en.",
+   "reportedTitle": "Awareness (English)"
+  },
+  {
+   "key": "fin-awareness-shorts-hi",
+   "title": "Financial Awareness & Education Shorts – Hindi | वित्तीय जागरूकता",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLHnWCnd1LUUw",
+   "url": "https://www.youtube.com/playlist?list=PLHnWCnd1LUUw",
+   "privacy": "public",
+   "videos": 4,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [
+    "financial-awareness-hi"
+   ],
+   "mapping": "title",
+   "notes": "Hindi pair. OVERLAPS fin-literacy-shorts-hi. Hindi production paused.",
+   "reportedTitle": "Awareness (Hindi)"
+  },
+  {
+   "key": "fin-literacy-shorts-en",
+   "title": "Financial Literacy Shorts — English",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLebIsCMFvKnU",
+   "url": "https://www.youtube.com/playlist?list=PLebIsCMFvKnU",
+   "privacy": "public",
+   "videos": 5,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [],
+   "mapping": "none",
+   "notes": "OVERLAPS fin-awareness-shorts-en (both English financial Shorts). Founder to say which one new Shorts use."
+  },
+  {
+   "key": "fin-literacy-shorts-hi",
+   "title": "Financial Literacy Shorts — Hindi",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLZZSwrrI3HDQ",
+   "url": "https://www.youtube.com/playlist?list=PLZZSwrrI3HDQ",
+   "privacy": "public",
+   "videos": 4,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [],
+   "mapping": "none",
+   "notes": "OVERLAPS fin-awareness-shorts-hi."
+  },
+  {
+   "key": "money-wealth",
+   "title": "Money, Wealth & Financial Literacy | Understanding Your Money",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLLOjnzMOwVTE",
+   "url": "https://www.youtube.com/playlist?list=PLLOjnzMOwVTE",
+   "privacy": "public",
+   "videos": 4,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [],
+   "mapping": "none",
+   "notes": "Overlaps in theme with fin-education-market and book-insights-en."
+  },
+  {
+   "key": "fin-education-market",
+   "title": "Financial Education & Market Insights",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLCiGJUabIEYs",
+   "url": "https://www.youtube.com/playlist?list=PLCiGJUabIEYs",
+   "privacy": "public",
+   "videos": 2,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [],
+   "mapping": "none",
+   "notes": "Overlaps in theme with money-wealth.",
+   "reportedTitle": "Financial Education"
+  },
+  {
+   "key": "inflation",
+   "title": "Inflation, Economy & Purchasing Power",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLawYLmEfIf1Y",
+   "url": "https://www.youtube.com/playlist?list=PLawYLmEfIf1Y",
+   "privacy": "public",
+   "videos": 4,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [
+    "inflation"
+   ],
+   "mapping": "title",
+   "notes": "Preserved.",
+   "reportedTitle": "Inflation and Purchasing Power"
+  },
+  {
+   "key": "australian-economy-en",
+   "title": "Australian Economy Explained — English",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLI2w1tABMuXA",
+   "url": "https://www.youtube.com/playlist?list=PLI2w1tABMuXA",
+   "privacy": "public",
+   "videos": 1,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [
+    "australian-economy"
+   ],
+   "mapping": "title",
+   "notes": "Australian flagship documentaries until a documentary playlist exists (founder to confirm).",
+   "reportedTitle": "Australian Economy Explained"
+  },
+  {
+   "key": "living-in-australia",
+   "title": "Living in Australia | Money, Economy & Future Readiness",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLdVmZ8XSKO10",
+   "url": "https://www.youtube.com/playlist?list=PLdVmZ8XSKO10",
+   "privacy": "public",
+   "videos": 3,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [
+    "living-in-australia"
+   ],
+   "mapping": "title",
+   "notes": "Preserved.",
+   "reportedTitle": "Living in Australia"
+  },
+  {
+   "key": "self-improvement",
+   "title": "Self-Improvement & Personal Growth | Build a Better Future",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLRzqNFSa6kNQ",
+   "url": "https://www.youtube.com/playlist?list=PLRzqNFSa6kNQ",
+   "privacy": "public",
+   "videos": 3,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [],
+   "mapping": "none",
    "notes": "Preserved."
+  },
+  {
+   "key": "skill-building",
+   "title": "Skill Building & Lifelong Learning | Prepare for the Future",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLLs7h1wh6Ges",
+   "url": "https://www.youtube.com/playlist?list=PLLs7h1wh6Ges",
+   "privacy": "public",
+   "videos": 4,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [],
+   "mapping": "none",
+   "notes": "Preserved."
+  },
+  {
+   "key": "productivity",
+   "title": "Productivity & Time Management | Work Smarter, Live Better",
+   "group": "channel",
+   "status": "verified",
+   "id": "PLM-4lVV5n0RA",
+   "url": "https://www.youtube.com/playlist?list=PLM-4lVV5n0RA",
+   "privacy": "public",
+   "videos": 6,
+   "verifiedOn": "2026-12-03",
+   "verifiedBy": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "source": "Public playlists page of channel UCP8tSrTIHsV9sGeuXlkJe2Q (@TwoMarketLedger), read 3 Dec 2026",
+   "series": [],
+   "mapping": "none",
+   "notes": "Preserved."
+  },
+  {
+   "key": "tml-originals-planned",
+   "title": "TML Originals — Documentary Series",
+   "group": "founder-2026-12-03",
+   "status": "reported",
+   "publicListing": "absent 2026-12-03",
+   "source": "Founder instruction, 3 Dec 2026",
+   "series": [
+    "documentary"
+   ],
+   "mapping": "founder",
+   "notes": "No documentary playlist exists publicly. Not on the channel's public playlists page on 3 Dec 2026: may be private or unlisted, not yet created, or the founder's planned rename of an existing playlist. Not active. Never create it automatically."
+  },
+  {
+   "key": "financial-awareness-en-planned",
+   "title": "Financial Awareness — English",
+   "group": "founder-2026-12-03",
+   "status": "reported",
+   "publicListing": "absent 2026-12-03",
+   "source": "Founder instruction, 3 Dec 2026",
+   "series": [],
+   "mapping": "none",
+   "notes": "Probably the planned rename of 'Financial Awareness & Education Shorts – English'. Not on the channel's public playlists page on 3 Dec 2026: may be private or unlisted, not yet created, or the founder's planned rename of an existing playlist. Not active. Never create it automatically.",
+   "closest": "fin-awareness-shorts-en"
+  },
+  {
+   "key": "digital-safety-planned",
+   "title": "Digital Safety & AI Scam Awareness",
+   "group": "founder-2026-12-03",
+   "status": "reported",
+   "publicListing": "absent 2026-12-03",
+   "source": "Founder instruction, 3 Dec 2026",
+   "series": [
+    "digital-safety"
+   ],
+   "mapping": "founder",
+   "notes": "No existing playlist covers it. Not on the channel's public playlists page on 3 Dec 2026: may be private or unlisted, not yet created, or the founder's planned rename of an existing playlist. Not active. Never create it automatically."
+  },
+  {
+   "key": "everyday-ai-tools-planned",
+   "title": "Everyday AI Tools — AI Made Simple",
+   "group": "founder-2026-12-03",
+   "status": "reported",
+   "publicListing": "absent 2026-12-03",
+   "source": "Founder instruction, 3 Dec 2026",
+   "series": [],
+   "mapping": "none",
+   "notes": "Probably the planned rename of 'Everyday AI | Practical Tools for Real Life' (13 videos). Not on the channel's public playlists page on 3 Dec 2026: may be private or unlisted, not yet created, or the founder's planned rename of an existing playlist. Not active. Never create it automatically.",
+   "closest": "everyday-ai"
+  },
+  {
+   "key": "future-of-work-planned",
+   "title": "Future of Work & AI",
+   "group": "founder-2026-12-03",
+   "status": "reported",
+   "publicListing": "absent 2026-12-03",
+   "source": "Founder instruction, 3 Dec 2026",
+   "series": [],
+   "mapping": "none",
+   "notes": "Both Tech Update playlists carry 'Future of Work' in their titles; may be a planned rename of one of them. Not on the channel's public playlists page on 3 Dec 2026: may be private or unlisted, not yet created, or the founder's planned rename of an existing playlist. Not active. Never create it automatically.",
+   "closest": "tech-update-automation"
   },
   {
    "key": "phone",
    "title": "Phone Series",
-   "group": "existing",
+   "group": "existing-record",
    "status": "reported",
+   "publicListing": "absent 2026-12-03",
    "source": "two-market-ledger web/public/site.js series list",
-   "series": ["phone"],
+   "series": [
+    "phone"
+   ],
    "mapping": "founder",
-   "notes": "Preserved. Phone and consumer tech."
+   "notes": "Founder asked to preserve it. Not on the channel's public playlists page on 3 Dec 2026: may be private or unlisted, not yet created, or the founder's planned rename of an existing playlist. Not active. Never create it automatically."
   },
   {
    "key": "car",
    "title": "Car Series",
-   "group": "existing",
+   "group": "existing-record",
    "status": "reported",
+   "publicListing": "absent 2026-12-03",
    "source": "two-market-ledger web/public/site.js series list",
-   "series": ["car"],
+   "series": [
+    "car"
+   ],
    "mapping": "founder",
-   "notes": "Preserved. Car and household finance."
-  },
-  {
-   "key": "ai-skills",
-   "title": "AI Skills: Side Income & Your Second Career",
-   "group": "existing",
-   "status": "reported",
-   "source": "two-market-ledger web/public/site.js series list",
-   "series": ["ai-career"],
-   "mapping": "founder",
-   "notes": "Preserved. AI Career (AI-C) episodes; scheduled uploads are not touched."
+   "notes": "Founder asked to preserve it. Not on the channel's public playlists page on 3 Dec 2026: may be private or unlisted, not yet created, or the founder's planned rename of an existing playlist. Not active. Never create it automatically."
   },
   {
    "key": "start-here",
    "title": "Start Here: Everyday Money Explained",
-   "group": "existing",
+   "group": "existing-record",
    "status": "reported",
-   "source": "Codex public reconciliation, issue #17 (27 Nov 2026)",
-   "series": ["start-here"],
+   "publicListing": "absent 2026-12-03",
+   "source": "Codex public reconciliation, 27 Nov 2026",
+   "series": [
+    "start-here"
+   ],
    "mapping": "founder",
-   "notes": "Preserved."
-  },
-  {
-   "key": "awareness-en",
-   "title": null,
-   "label": "Awareness (English) (site.js series label; exact playlist title to record)",
-   "group": "existing",
-   "status": "reported",
-   "source": "two-market-ledger web/public/site.js series list",
-   "series": [],
-   "mapping": "founder",
-   "notes": "Possibly the same playlist as 'Financial Awareness — English'."
-  },
-  {
-   "key": "awareness-hi",
-   "title": null,
-   "label": "Awareness (Hindi) (site.js series label; exact playlist title to record)",
-   "group": "existing",
-   "status": "reported",
-   "source": "two-market-ledger web/public/site.js series list",
-   "series": [],
-   "mapping": "founder",
-   "notes": "Preserved. Hindi production paused."
-  },
-  {
-   "key": "australian-economy",
-   "title": "Australian Economy Explained",
-   "group": "existing",
-   "status": "reported",
-   "source": "Founder accelerated plan, 3 Dec 2026 (existing playlists to strengthen)",
-   "series": [],
-   "mapping": "founder",
-   "notes": "Preserved."
-  },
-  {
-   "key": "living-in-australia",
-   "title": "Living in Australia",
-   "group": "existing",
-   "status": "reported",
-   "source": "Founder accelerated plan, 3 Dec 2026 (existing playlists to strengthen)",
-   "series": [],
-   "mapping": "founder",
-   "notes": "Preserved."
-  },
-  {
-   "key": "inflation",
-   "title": "Inflation and Purchasing Power",
-   "group": "existing",
-   "status": "reported",
-   "source": "Founder accelerated plan, 3 Dec 2026 (existing playlists to strengthen)",
-   "series": [],
-   "mapping": "founder",
-   "notes": "Preserved."
-  },
-  {
-   "key": "financial-education",
-   "title": "Financial Education",
-   "group": "existing",
-   "status": "reported",
-   "source": "Founder accelerated plan, 3 Dec 2026 (existing playlists to strengthen)",
-   "series": [],
-   "mapping": "founder",
-   "notes": "Preserved."
+   "notes": "Was public on 27 Nov (Codex). Not on the channel's public playlists page on 3 Dec 2026: may be private or unlisted, not yet created, or the founder's planned rename of an existing playlist. Not active. Never create it automatically."
   }
- ]
+ ],
+ "channelId": "UCP8tSrTIHsV9sGeuXlkJe2Q",
+ "verification": {
+  "public": {
+   "date": "2026-12-03",
+   "by": "Claude Cloud: public channel playlists page (3 sort orders, same 20)",
+   "count": 20,
+   "method": "python3 tools/playlists.py parse-page <saved playlists page> (sort orders dd, da, lad all gave the same 20)"
+  },
+  "privateAndUnlisted": "NOT VERIFIED: only the VPS worker's read-only token can list them (WO-12)."
+ }
 }

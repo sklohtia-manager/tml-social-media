@@ -28,7 +28,27 @@ def setup(tmp):
                         "backupAfter": "2026-12-04T04:00:00+00:00"},
                        {"contentId": "TML-EN-20261204-02", "format": "long", "releaseAt": "2026-12-04T08:30:00+00:00"}]}
     (root / "production/queue/PKG-techvideo-20261204/package.json").write_text(json.dumps(pkg))
+    (root / "ops").mkdir(exist_ok=True)
+    for r in ("ops/youtube_playlists.json", "ops/YOUTUBE_PLAYLISTS.md"):
+        shutil.copy(REPO / r, root / r)
     return root
+
+
+def test_playlist_gate_is_mandatory():
+    with tempfile.TemporaryDirectory() as tmp:
+        root = setup(tmp)
+        args = ("claim", "TML-EN-20261204-01", "--agent", "claude-code", "--device", "mac", "--rules-read")
+        (root / "ops/youtube_playlists.json").rename(root / "ops/register.bak")
+        code, out = run(root, *args)
+        assert code != 0 and "playlist register" in out, out
+        (root / "ops/register.bak").rename(root / "ops/youtube_playlists.json")
+        manifest = root / "production/queue/PKG-techvideo-20261204/manifest-TML-EN-20261204-01.json"
+        manifest.write_text(json.dumps({"playlist": "A Brand New Playlist"}))
+        code, out = run(root, *args)
+        assert code != 0 and "not in the register" in out, out
+        manifest.write_text(json.dumps({"playlist": "Tech Update | AI & Future of Work"}))
+        code, out = run(root, *args)
+        assert code == 0 and out["claimed"], out
 
 
 def test_queue():

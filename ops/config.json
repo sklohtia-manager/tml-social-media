@@ -134,7 +134,7 @@
           ]
         }
       },
-      "youtubePlaylist": "Tech Update (existing; register ops/youtube_playlists.json, `python3 tools/playlists.py resolve techvideo`; never create a duplicate)",
+      "youtubePlaylist": "Verified duplicate pair, founder picks at upload: Tech Update | AI, Automation & the Future of Work (PLHbVmLDRtydA) or Tech Update | AI & Future of Work (PLImnRXbA829I). Always take the current line from `python3 tools/playlists.py resolve techvideo`; never create a playlist",
       "researchBudget": {
         "pageFetches": 8,
         "webSearches": 3

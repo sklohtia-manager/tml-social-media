@@ -31,7 +31,7 @@ Written to `production/queue/PKG-techvideo-<YYYYMMDD>/` in the layout of `produc
 3. **Subtitles:** `TML-EN-<date>-01.srt` and `-02.srt` drafts (UTF-8) aligned to the scripts' timing estimate; the production agent re-times them to the final narration.
 4. **Visual plan:** per beat, which TML brand assets, simple diagrams or our own charts to use; no third-party footage, thumbnails, logos as endorsement, or AI imagery of real people.
 5. **Manifests:** `manifest.json` drafts per `ops/MEDIA_STUDIO_HANDOFF.md` (status `draft`, sources filled).
-6. **Manual-upload package** for each platform: title; platform-specific caption (YouTube description with sources and chapters for B; Reels/TikTok captions; X text ≤ 280); hashtags (5–8; #TechUpdate #TwoMarketLedger plus topic tags); thumbnail brief; playlist (the exact line from `python3 tools/playlists.py resolve techvideo`; `ops/YOUTUBE_PLAYLISTS.md`); suggested publishing time (7:30 PM Melbourne today); the `Ref: <contentId>` line.
+6. **Manual-upload package** for each platform: title; platform-specific caption (YouTube description with sources and chapters for B; Reels/TikTok captions; X text ≤ 280); hashtags (5–8; #TechUpdate #TwoMarketLedger plus topic tags); thumbnail brief; playlist (the exact lines from `python3 tools/playlists.py resolve techvideo`: today the two verified Tech Update playlists, founder picks one; `ops/YOUTUBE_PLAYLISTS.md`); suggested publishing time (7:30 PM Melbourne today); the `Ref: <contentId>` line.
 Lint the scripts and captions once (`tools/preflight.py --lint`).
 
 ## Device for 4 Dec and until Windows qualifies

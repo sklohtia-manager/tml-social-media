@@ -9,7 +9,8 @@ produce the same video. Devices are never assumed online: packages wait in the q
   python3 tools/prodqueue.py heartbeat <contentId> --agent A --device D
   python3 tools/prodqueue.py collect [--push]     # import packages that routines pushed to claude/* branches
 States: claimed -> rendering -> rendered -> qc_passed | qc_failed -> approved -> published (per platform) | manual_pending
-        | rejected | released (back to the queue). Every change is a git commit pushed to origin/main; a lost push race
+        | rejected | released (back to the queue). claim and approved/published/manual_pending first pass the mandatory
+        playlist register validation (tools/playlists.py gate; ops/YOUTUBE_PLAYLISTS.md). Every change is a git commit pushed to origin/main; a lost push race
         means another agent got there first, and this agent backs off. PRODQUEUE_NO_GIT=1 disables git (tests only).
 """
 import hashlib
@@ -28,6 +29,20 @@ RULES = ["brand/LOGO_USAGE.md", "ops/MEDIA_STRATEGY_V3.md", "ops/MEDIA_STUDIO_HA
          "ops/MODEL_EXPLAINER.md", "production/README.md", "ops/YOUTUBE_PLAYLISTS.md"]
 NO_GIT = os.environ.get("PRODQUEUE_NO_GIT") == "1"
 DONE = {"published", "rejected", "manual_pending"}
+PUBLISHING_STATES = {"approved", "published", "manual_pending"}
+
+
+def playlist_gate(package_id, content_id):
+    """Mandatory playlist register validation (ops/YOUTUBE_PLAYLISTS.md) before production and publishing."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("tml_playlists", Path(__file__).resolve().parent / "playlists.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    manifests = sorted((QUEUE / package_id).glob(f"manifest-{content_id}*.json"))
+    problems = mod.gate(ROOT, manifests)
+    if problems:
+        sys.exit("playlist register validation failed (python3 tools/playlists.py check); pull main and fix before "
+                 "producing or publishing:\n  " + "\n  ".join(problems))
 
 
 def now():
@@ -163,6 +178,7 @@ def main(argv):
     if cmd == "claim":
         if "--rules-read" not in args:
             sys.exit("read the required rules first (production/README.md), then pass --rules-read")
+        playlist_gate(data["packageId"], content_id)
         ok, why = eligible(data, out, agent, device, agents)
         if not ok:
             print(json.dumps({"claimed": False, "reason": why}))
@@ -189,6 +205,8 @@ def main(argv):
         allowed = {"rendering", "rendered", "qc_passed", "qc_failed", "approved", "published", "manual_pending", "rejected", "released"}
         if state not in allowed:
             sys.exit(f"--state must be one of {sorted(allowed)}")
+        if state in PUBLISHING_STATES:
+            playlist_gate(claim["package"], content_id)
         if state == "published" and not opt(args, "--url"):
             sys.exit("published needs --platform and --url confirmed on the platform")
         entry = {"at": now().isoformat(), "state": state, "by": f"{agent}@{device}", "note": opt(args, "--note", "")}

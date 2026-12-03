@@ -9,7 +9,7 @@
 - **Neutral:** name the tool being demonstrated, say similar assistants exist, no endorsement, rankings or affiliate links; product facts (free plan, age limits, settings names) are checked on the provider's own page on production day and dated.
 - **No financial, legal, medical or migration advice examples** that could read as personal advice; keep money examples to organisation (lists, budgets as hypothetical examples).
 - **Before each episode:** check `content/history.json`, the production queue and Buffer history so no topic repeats within 21 days.
-- **Playlist (founder, 3 Dec 2026):** **Everyday AI Tools — AI Made Simple**, the founder's playlist in `ops/YOUTUBE_PLAYLISTS.md`. Get the exact package line with `python3 tools/playlists.py resolve everydayai`; it says "ID not yet verified" until the register is verified. No new Everyday AI playlist is created. This replaces the earlier "create once if none exists" instruction.
+- **Playlist (verified 3 Dec 2026):** **Everyday AI | Practical Tools for Real Life** (`PLV6xW5lNFWVU`, `ops/YOUTUBE_PLAYLISTS.md`). Get the exact package line with `python3 tools/playlists.py resolve everydayai`. The founder's planned name "Everyday AI Tools — AI Made Simple" is not on the channel yet; when the founder renames the playlist in Studio, the register is refreshed and packages follow. No new Everyday AI playlist is ever created. This replaces the earlier "create once if none exists" instruction.
 
 ## Planned episodes (adjust after the trial review)
 1. Using ChatGPT in everyday life: emails, household organisation, learning, everyday responsibilities (6 Dec)
