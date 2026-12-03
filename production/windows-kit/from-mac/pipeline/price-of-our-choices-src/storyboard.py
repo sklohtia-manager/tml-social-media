@@ -33,7 +33,7 @@ mod = importlib.import_module(f"script_{kind}")
 T = json.loads((P / f"audio/{kind}/timings.json").read_text())
 words = v4.load_words(P, kind)
 cues = T["cues"]
-BRAND = re.compile(r"\bTwo Market Ledger\b|\bTwo Nations\b", re.I)          # the channel name is not a figure
+BRAND = re.compile(r"\bTwo Market Ledger\b", re.I)          # the channel name is not a figure
 NUM = re.compile(r"\d|\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|"
                  r"ninety|hundred|thousand|million|billion|per cent|percent)\b", re.I)
 EVENT = re.compile(r"\b(announce[sd]?|announcing|declared?s?|signed|signs|said|introduced?s?|ordered|passed|launched)\b", re.I)
