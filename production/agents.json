@@ -4,11 +4,11 @@
  "agents": {
   "claude-code": {
    "role": "primary",
-   "note": "Primary technology video production agent, subject to available credits and machine availability."
+   "note": "Primary production agent, including on the laptop (owner, 4 Dec 2026), subject to available credits and machine availability."
   },
   "opencode": {
    "role": "backup",
-   "note": "Backup agent: may claim an output only after its backupAfter time if it is still unclaimed (or the claim is stale)."
+   "note": "Secondary and backup agent (owner, 4 Dec 2026): may claim an output only after its backupAfter time if it is still unclaimed (or the claim is stale)."
   }
  },
  "devices": {
@@ -18,7 +18,7 @@
     "short",
     "long"
    ],
-   "note": "Primary workstation until 20 Dec 2026; higher-quality long-form; may not claim Everyday AI (owned by Windows)."
+   "note": "Primary workstation until 20 Dec 2026 (owner, 4 Dec); higher-quality long-form; may not claim Everyday AI (owned by Windows)."
   },
   "windows": {
    "status": "qualifying",
@@ -26,11 +26,12 @@
    "target": [
     "short"
    ],
-   "note": "Owns the Everyday AI series (founder, 3 Dec 2026). Other routine short-form after passing the qualification test (production/README.md). Until then, non-Everyday-AI work only via qualificationTest outputs."
+   "note": "ASUS laptop, 32 GB RAM (owner confirmed 4 Dec 2026). Primary production workstation from 21 Dec 2026. Owns the Everyday AI series (founder, 3 Dec 2026). Other routine short-form after passing the qualification test (production/README.md). Until then, non-Everyday-AI work only via qualificationTest outputs."
   }
  },
  "seriesOwnership": {
   "everydayai": "windows",
   "_note": "Founder decision 3 Dec 2026: Windows Claude Code owns the Everyday AI Sunday series. Only the owning device may claim its outputs; the Mac never duplicates them. The quality gate and founder approval of each file still apply."
- }
+ },
+ "_codexNote": "Codex is not a queue agent: website, technical infrastructure and automation. It produced EAI-L2-S01 V4 (owner, 4 Dec 2026); no other agent reproduces it."
 }

@@ -16,6 +16,8 @@
 
 **Verification gate:** if a package has `verification-*.md` with any item not marked VERIFIED (with source URL and date), do not record narration until it is completed from the official sources it names.
 
+**Also required (owner, 4 Dec 2026):** `production/OWNER_DECISIONS_2026-12-04.md` (visual benchmark PC-21-S V5, brand colours, closing line and fade, retired tagline, workstation switch on 21 Dec).
+
 ## What the cloud prepares (one folder per package: `production/queue/<packageId>/`)
 | File | Content |
 |---|---|

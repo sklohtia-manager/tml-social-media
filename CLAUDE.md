@@ -31,3 +31,14 @@ No automatic disclaimers on ordinary content; standing disclosures in profiles/A
 
 ## YouTube playlist register (owner, 3 Dec 2026; all agents: Claude Cloud, Windows and Mac Claude Code, OpenCode)
 `ops/YOUTUBE_PLAYLISTS.md` on `main` (data `ops/youtube_playlists.json`, tool `tools/playlists.py`) is the single canonical playlist register. **Mandatory:** `python3 tools/playlists.py check` must pass before any new video production or publishing task (`tools/prodqueue.py` enforces it on `claim` and on `approved`/`published`/`manual_pending`). Use the exact verified names in upload packages, manifests, titles, descriptions and publishing inventories (`python3 tools/playlists.py resolve <series>`). The 20 public playlists were verified with their IDs on 3 Dec 2026. Unverified: the founder's five new names, which are not on the channel yet (TML Originals — Documentary Series; Financial Awareness — English; Digital Safety & AI Scam Awareness; Everyday AI Tools — AI Made Simple; Future of Work & AI), plus Phone Series, Car Series and Start Here. They may be private; WO-12 checks with the VPS listing. Never create a playlist automatically or a duplicate; never rename, delete or move anything; never upload or publish automatically; scheduled videos and publishing schedules are unchanged.
+
+## Owner decisions, 4 December 2026 (permanent, all media production)
+- ASUS laptop RAM confirmed: **32 GB**.
+- **Claude Code is the primary laptop production agent; OpenCode is secondary and backup.**
+- **Codex produced EAI-L2-S01 V4.** No other agent reproduces it.
+- **PC-21-S V5 is the minimum visual quality benchmark** for all agents (picture quality only; do not copy its ending).
+- Consistent TML green, gold and white in every video; **no blue-only presentation**.
+- **"Two Nations. One Financial Future." is permanently retired.**
+- **Every video ends with "This is Two Market Ledger."**, narrated slowly, calmly and confidently, followed by a premium **4-5 second cinematic fade**.
+- **The Mac is the primary workstation until 20 December 2026; from 21 December the Windows laptop is the primary production workstation.**
+Full rule: `production/OWNER_DECISIONS_2026-12-04.md` (copy of Media Studio rulebook section 24).
