@@ -13,7 +13,7 @@ Strong headline sentence.
 What happened (2–3 sentences, attributed, with dates and units).
 Why it matters (1–2 sentences: confirmed effects first, then "could"/"may" attributed to who says so).
 Source: <publisher>, <date>. <URL>
-Hashtags (3–5). Optional closing: Learn. Understand. Stay Informed.
+Hashtags (3–5). No closing tagline (see ops/templates/video_script.md for the video ending).
 
 ## Instagram
 Label line, headline, 3–5 short points, a takeaway, "Source: <publisher>, <date>.", 5–8 hashtags.

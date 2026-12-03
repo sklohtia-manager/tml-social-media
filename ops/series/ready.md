@@ -54,7 +54,7 @@ A daily financial-education, brand-awareness and preparedness series. Each post 
   - Facebook: a slightly longer plain-language explainer with the source link;
   - X: one fact, one line of context and the source link.
 - **Hashtags:** 5–8 relevant ones on Instagram, mixing broad (#FinancialLiteracy) and specific (#AustralianEconomy, #RBA, #Inflation); 3–5 on Facebook; at most 2 on X. Never trending-bait.
-- **Close** with the line "Learn. Understand. Stay Informed." where it fits; no automatic disclaimer.
+- **Close**: no closing tagline (videos end with "This is Two Market Ledger."); no automatic disclaimer.
 - **Consistency:** publish at the approved times every day. A late post is never better than a held one.
 - **Referrals:** once the public website is live and approved, add the relevant website page link on Facebook and X.
 

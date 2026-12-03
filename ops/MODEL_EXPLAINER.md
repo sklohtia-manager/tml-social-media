@@ -22,6 +22,6 @@ Use this as the pattern for future explainers. The live 27 Nov post stays as pub
 1. One-line framing of the topic's question.
 2. The definitions, attributed to the source in plain words.
 3. The takeaway, then a labelled hypothetical example if useful.
-4. Source line (with link on Facebook and X), then "Learn. Understand. Stay Informed." and the disclaimer.
+4. Source line (with link on Facebook and X), then the disclaimer (no closing tagline; videos end with "This is Two Market Ledger.").
 5. Hashtags: #TwoMarketLedger #TMLEducation plus topic tags.
 6. Close on the topic's own takeaway. The optional signature line goes in only when the topic naturally connects to preparedness, resilience or planning ahead (once, second-last body line, with lead-in and closing), together with #AreYouFinanciallyReady.
