@@ -11,6 +11,7 @@ Reference material only: we never copy a creator's script, footage, voice, thumb
 | REF-004 | https://youtu.be/I-u-A-oisIU | 3 Dec 2026 | Video engine: local AI narration and production | WO-02 (Mac) |
 | REF-005 | https://vt.tiktok.com/ZSsQonRXS/ | 3 Dec 2026 | Topic prompt for the inference-speed documentaries (`production/plans/research/INFERENCE_SPEED_BRIEF.md`); no reuse | Not reviewed |
 | REF-006 | https://youtu.be/-wqf5UqCcP4 | 3 Dec 2026 | Future of AI, Everyday AI and video-production concepts | **Reviewed from public page metadata on the Mac, 3 Dec 2026 (WO-07).** Spoken content not reviewed (auto-captions only). See REF-006 review below |
+| REF-007 | Think School interview with Keshav Reddy (Equal AI): "India's $100 Billion AI Opportunity! / 5 AI Businesses You Can Start With Just ₹10 Lakh" (URL not supplied) | 5 Dec 2026 | AI side income, product building, future of work | Founder-supplied research report (5 Dec) read; video itself not reviewed from the cloud. Findings and duplicates: `content/research/ROADMAP_AI_SKILLS_SIDE_INCOME.md`. Claims unverified until checked against primary sources |
 
 ## REF-006 review template (fill only from accessible material; never invent)
 - **Metadata:** title, channel, publication date, duration, description, chapters, whether an authorised transcript (YouTube captions) is available. Anything inaccessible is written as "inaccessible".
